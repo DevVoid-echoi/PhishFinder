@@ -229,3 +229,7 @@ alerts.jsonl
 data/eval/signals.csv
 data/eval/page_sample.csv
 data/eval/pages.csv
+
+# Extension build
+extension/node_modules/
+extension/dist/
