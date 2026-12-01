@@ -1,0 +1,1252 @@
+[
+ {
+  "url": "http://vietcombank-xacthuc.com/dang-nhap",
+  "parsed": {
+   "original": "http://vietcombank-xacthuc.com/dang-nhap",
+   "scheme": "http",
+   "hostname": "vietcombank-xacthuc.com",
+   "path": "/dang-nhap",
+   "query": "",
+   "registered_domain": "vietcombank-xacthuc.com",
+   "domain_name": "vietcombank-xacthuc",
+   "suffix": "com",
+   "subdomain": ""
+  },
+  "score": 70,
+  "level": "dangerous",
+  "reasons": [
+   [
+    "check_lookalike",
+    40
+   ],
+   [
+    "check_keywords",
+    20
+   ],
+   [
+    "check_no_https",
+    10
+   ]
+  ]
+ },
+ {
+  "url": "https://vietcombank.com.vn",
+  "parsed": {
+   "original": "https://vietcombank.com.vn",
+   "scheme": "https",
+   "hostname": "vietcombank.com.vn",
+   "path": "",
+   "query": "",
+   "registered_domain": "vietcombank.com.vn",
+   "domain_name": "vietcombank",
+   "suffix": "com.vn",
+   "subdomain": ""
+  },
+  "score": 0,
+  "level": "likely_safe",
+  "reasons": []
+ },
+ {
+  "url": "vietcombank.com.vn/login",
+  "parsed": {
+   "original": "vietcombank.com.vn/login",
+   "scheme": "http",
+   "hostname": "vietcombank.com.vn",
+   "path": "/login",
+   "query": "",
+   "registered_domain": "vietcombank.com.vn",
+   "domain_name": "vietcombank",
+   "suffix": "com.vn",
+   "subdomain": ""
+  },
+  "score": 20,
+  "level": "likely_safe",
+  "reasons": [
+   [
+    "check_no_https",
+    10
+   ],
+   [
+    "check_keywords",
+    10
+   ]
+  ]
+ },
+ {
+  "url": "HTTP://Example.COM./",
+  "parsed": {
+   "original": "HTTP://Example.COM./",
+   "scheme": "http",
+   "hostname": "example.com",
+   "path": "/",
+   "query": "",
+   "registered_domain": "example.com",
+   "domain_name": "example",
+   "suffix": "com",
+   "subdomain": ""
+  },
+  "score": 10,
+  "level": "likely_safe",
+  "reasons": [
+   [
+    "check_no_https",
+    10
+   ]
+  ]
+ },
+ {
+  "url": "https://user:pw@VietComBank.com.vn:8443/a;b?c=1#d",
+  "parsed": {
+   "original": "https://user:pw@VietComBank.com.vn:8443/a;b?c=1#d",
+   "scheme": "https",
+   "hostname": "vietcombank.com.vn",
+   "path": "/a",
+   "query": "c=1",
+   "registered_domain": "vietcombank.com.vn",
+   "domain_name": "vietcombank",
+   "suffix": "com.vn",
+   "subdomain": ""
+  },
+  "score": 30,
+  "level": "suspicious",
+  "reasons": [
+   [
+    "check_at_symbol",
+    30
+   ]
+  ]
+ },
+ {
+  "url": "ttps://x.com",
+  "parsed": {
+   "original": "ttps://x.com",
+   "scheme": "ttps",
+   "hostname": "x.com",
+   "path": "",
+   "query": "",
+   "registered_domain": "x.com",
+   "domain_name": "x",
+   "suffix": "com",
+   "subdomain": ""
+  },
+  "score": 0,
+  "level": "likely_safe",
+  "reasons": []
+ },
+ {
+  "url": "javascript:alert(1)",
+  "parsed": {
+   "original": "javascript:alert(1)",
+   "scheme": "http",
+   "hostname": "javascript",
+   "path": "",
+   "query": "",
+   "registered_domain": "javascript",
+   "domain_name": "javascript",
+   "suffix": "",
+   "subdomain": ""
+  },
+  "score": 10,
+  "level": "likely_safe",
+  "reasons": [
+   [
+    "check_no_https",
+    10
+   ]
+  ]
+ },
+ {
+  "url": "http://a..b.com/",
+  "parsed": {
+   "original": "http://a..b.com/",
+   "scheme": "http",
+   "hostname": "a..b.com",
+   "path": "/",
+   "query": "",
+   "registered_domain": "b.com",
+   "domain_name": "b",
+   "suffix": "com",
+   "subdomain": "a."
+  },
+  "score": 10,
+  "level": "likely_safe",
+  "reasons": [
+   [
+    "check_no_https",
+    10
+   ]
+  ]
+ },
+ {
+  "url": "http://[::1]/x",
+  "parsed": {
+   "original": "http://[::1]/x",
+   "scheme": "http",
+   "hostname": "::1",
+   "path": "/x",
+   "query": "",
+   "registered_domain": "::1",
+   "domain_name": "::1",
+   "suffix": "",
+   "subdomain": ""
+  },
+  "score": 40,
+  "level": "suspicious",
+  "reasons": [
+   [
+    "check_ip_host",
+    30
+   ],
+   [
+    "check_no_https",
+    10
+   ]
+  ]
+ },
+ {
+  "url": "http://1.2.3.4/login",
+  "parsed": {
+   "original": "http://1.2.3.4/login",
+   "scheme": "http",
+   "hostname": "1.2.3.4",
+   "path": "/login",
+   "query": "",
+   "registered_domain": "1.2.3.4",
+   "domain_name": "1.2.3.4",
+   "suffix": "",
+   "subdomain": ""
+  },
+  "score": 50,
+  "level": "suspicious",
+  "reasons": [
+   [
+    "check_ip_host",
+    30
+   ],
+   [
+    "check_no_https",
+    10
+   ],
+   [
+    "check_keywords",
+    10
+   ]
+  ]
+ },
+ {
+  "url": "http://localhost",
+  "parsed": {
+   "original": "http://localhost",
+   "scheme": "http",
+   "hostname": "localhost",
+   "path": "",
+   "query": "",
+   "registered_domain": "localhost",
+   "domain_name": "localhost",
+   "suffix": "",
+   "subdomain": ""
+  },
+  "score": 10,
+  "level": "likely_safe",
+  "reasons": [
+   [
+    "check_no_https",
+    10
+   ]
+  ]
+ },
+ {
+  "url": "http://a.b.local",
+  "parsed": {
+   "original": "http://a.b.local",
+   "scheme": "http",
+   "hostname": "a.b.local",
+   "path": "",
+   "query": "",
+   "registered_domain": "a.b.local",
+   "domain_name": "local",
+   "suffix": "",
+   "subdomain": "a.b"
+  },
+  "score": 10,
+  "level": "likely_safe",
+  "reasons": [
+   [
+    "check_no_https",
+    10
+   ]
+  ]
+ },
+ {
+  "url": "http://com.vn",
+  "parsed": {
+   "original": "http://com.vn",
+   "scheme": "http",
+   "hostname": "com.vn",
+   "path": "",
+   "query": "",
+   "registered_domain": "com.vn",
+   "domain_name": "com.vn",
+   "suffix": "com.vn",
+   "subdomain": ""
+  },
+  "score": 10,
+  "level": "likely_safe",
+  "reasons": [
+   [
+    "check_no_https",
+    10
+   ]
+  ]
+ },
+ {
+  "url": "http://github.io",
+  "parsed": {
+   "original": "http://github.io",
+   "scheme": "http",
+   "hostname": "github.io",
+   "path": "",
+   "query": "",
+   "registered_domain": "github.io",
+   "domain_name": "github.io",
+   "suffix": "github.io",
+   "subdomain": ""
+  },
+  "score": 10,
+  "level": "likely_safe",
+  "reasons": [
+   [
+    "check_no_https",
+    10
+   ]
+  ]
+ },
+ {
+  "url": "http://abc.github.io",
+  "parsed": {
+   "original": "http://abc.github.io",
+   "scheme": "http",
+   "hostname": "abc.github.io",
+   "path": "",
+   "query": "",
+   "registered_domain": "abc.github.io",
+   "domain_name": "abc",
+   "suffix": "github.io",
+   "subdomain": ""
+  },
+  "score": 10,
+  "level": "likely_safe",
+  "reasons": [
+   [
+    "check_no_https",
+    10
+   ]
+  ]
+ },
+ {
+  "url": "http://3453463.eu.cc/",
+  "parsed": {
+   "original": "http://3453463.eu.cc/",
+   "scheme": "http",
+   "hostname": "3453463.eu.cc",
+   "path": "/",
+   "query": "",
+   "registered_domain": "3453463.eu.cc",
+   "domain_name": "3453463",
+   "suffix": "eu.cc",
+   "subdomain": ""
+  },
+  "score": 10,
+  "level": "likely_safe",
+  "reasons": [
+   [
+    "check_no_https",
+    10
+   ]
+  ]
+ },
+ {
+  "url": "http://www.ck",
+  "parsed": {
+   "original": "http://www.ck",
+   "scheme": "http",
+   "hostname": "www.ck",
+   "path": "",
+   "query": "",
+   "registered_domain": "www.ck",
+   "domain_name": "www",
+   "suffix": "ck",
+   "subdomain": ""
+  },
+  "score": 10,
+  "level": "likely_safe",
+  "reasons": [
+   [
+    "check_no_https",
+    10
+   ]
+  ]
+ },
+ {
+  "url": "http://foo.bar.ck",
+  "parsed": {
+   "original": "http://foo.bar.ck",
+   "scheme": "http",
+   "hostname": "foo.bar.ck",
+   "path": "",
+   "query": "",
+   "registered_domain": "foo.bar.ck",
+   "domain_name": "foo",
+   "suffix": "bar.ck",
+   "subdomain": ""
+  },
+  "score": 10,
+  "level": "likely_safe",
+  "reasons": [
+   [
+    "check_no_https",
+    10
+   ]
+  ]
+ },
+ {
+  "url": "http://xn--55qx5d.cn",
+  "parsed": {
+   "original": "http://xn--55qx5d.cn",
+   "scheme": "http",
+   "hostname": "xn--55qx5d.cn",
+   "path": "",
+   "query": "",
+   "registered_domain": "xn--55qx5d.cn",
+   "domain_name": "xn--55qx5d.cn",
+   "suffix": "xn--55qx5d.cn",
+   "subdomain": ""
+  },
+  "score": 35,
+  "level": "suspicious",
+  "reasons": [
+   [
+    "check_punycode",
+    25
+   ],
+   [
+    "check_no_https",
+    10
+   ]
+  ]
+ },
+ {
+  "url": "https://mоmо.vn",
+  "parsed": {
+   "original": "https://mоmо.vn",
+   "scheme": "https",
+   "hostname": "xn--mm-fmcb.vn",
+   "path": "",
+   "query": "",
+   "registered_domain": "xn--mm-fmcb.vn",
+   "domain_name": "xn--mm-fmcb",
+   "suffix": "vn",
+   "subdomain": ""
+  },
+  "score": 65,
+  "level": "dangerous",
+  "reasons": [
+   [
+    "check_lookalike",
+    40
+   ],
+   [
+    "check_punycode",
+    25
+   ]
+  ]
+ },
+ {
+  "url": "http://xn--80ak6aa92e.com",
+  "parsed": {
+   "original": "http://xn--80ak6aa92e.com",
+   "scheme": "http",
+   "hostname": "xn--80ak6aa92e.com",
+   "path": "",
+   "query": "",
+   "registered_domain": "xn--80ak6aa92e.com",
+   "domain_name": "xn--80ak6aa92e",
+   "suffix": "com",
+   "subdomain": ""
+  },
+  "score": 35,
+  "level": "suspicious",
+  "reasons": [
+   [
+    "check_punycode",
+    25
+   ],
+   [
+    "check_no_https",
+    10
+   ]
+  ]
+ },
+ {
+  "url": "https://login.vietcombank.com.vn.evil.xyz",
+  "parsed": {
+   "original": "https://login.vietcombank.com.vn.evil.xyz",
+   "scheme": "https",
+   "hostname": "login.vietcombank.com.vn.evil.xyz",
+   "path": "",
+   "query": "",
+   "registered_domain": "evil.xyz",
+   "domain_name": "evil",
+   "suffix": "xyz",
+   "subdomain": "login.vietcombank.com.vn"
+  },
+  "score": 100,
+  "level": "dangerous",
+  "reasons": [
+   [
+    "check_lookalike",
+    35
+   ],
+   [
+    "check_fake_vn_suffix",
+    25
+   ],
+   [
+    "check_many_subdomains",
+    15
+   ],
+   [
+    "check_suspicious_tld",
+    15
+   ],
+   [
+    "check_keywords",
+    10
+   ]
+  ]
+ },
+ {
+  "url": "http://vietcomb4nk.com",
+  "parsed": {
+   "original": "http://vietcomb4nk.com",
+   "scheme": "http",
+   "hostname": "vietcomb4nk.com",
+   "path": "",
+   "query": "",
+   "registered_domain": "vietcomb4nk.com",
+   "domain_name": "vietcomb4nk",
+   "suffix": "com",
+   "subdomain": ""
+  },
+  "score": 50,
+  "level": "suspicious",
+  "reasons": [
+   [
+    "check_lookalike",
+    40
+   ],
+   [
+    "check_no_https",
+    10
+   ]
+  ]
+ },
+ {
+  "url": "http://vietcornbank.com",
+  "parsed": {
+   "original": "http://vietcornbank.com",
+   "scheme": "http",
+   "hostname": "vietcornbank.com",
+   "path": "",
+   "query": "",
+   "registered_domain": "vietcornbank.com",
+   "domain_name": "vietcornbank",
+   "suffix": "com",
+   "subdomain": ""
+  },
+  "score": 50,
+  "level": "suspicious",
+  "reasons": [
+   [
+    "check_lookalike",
+    40
+   ],
+   [
+    "check_no_https",
+    10
+   ]
+  ]
+ },
+ {
+  "url": "http://sh0pee.vn",
+  "parsed": {
+   "original": "http://sh0pee.vn",
+   "scheme": "http",
+   "hostname": "sh0pee.vn",
+   "path": "",
+   "query": "",
+   "registered_domain": "sh0pee.vn",
+   "domain_name": "sh0pee",
+   "suffix": "vn",
+   "subdomain": ""
+  },
+  "score": 50,
+  "level": "suspicious",
+  "reasons": [
+   [
+    "check_lookalike",
+    40
+   ],
+   [
+    "check_no_https",
+    10
+   ]
+  ]
+ },
+ {
+  "url": "http://zalo-nhanqua.com",
+  "parsed": {
+   "original": "http://zalo-nhanqua.com",
+   "scheme": "http",
+   "hostname": "zalo-nhanqua.com",
+   "path": "",
+   "query": "",
+   "registered_domain": "zalo-nhanqua.com",
+   "domain_name": "zalo-nhanqua",
+   "suffix": "com",
+   "subdomain": ""
+  },
+  "score": 60,
+  "level": "dangerous",
+  "reasons": [
+   [
+    "check_lookalike",
+    40
+   ],
+   [
+    "check_no_https",
+    10
+   ],
+   [
+    "check_keywords",
+    10
+   ]
+  ]
+ },
+ {
+  "url": "http://zalora.com",
+  "parsed": {
+   "original": "http://zalora.com",
+   "scheme": "http",
+   "hostname": "zalora.com",
+   "path": "",
+   "query": "",
+   "registered_domain": "zalora.com",
+   "domain_name": "zalora",
+   "suffix": "com",
+   "subdomain": ""
+  },
+  "score": 10,
+  "level": "likely_safe",
+  "reasons": [
+   [
+    "check_no_https",
+    10
+   ]
+  ]
+ },
+ {
+  "url": "http://acb-xacthuc.com",
+  "parsed": {
+   "original": "http://acb-xacthuc.com",
+   "scheme": "http",
+   "hostname": "acb-xacthuc.com",
+   "path": "",
+   "query": "",
+   "registered_domain": "acb-xacthuc.com",
+   "domain_name": "acb-xacthuc",
+   "suffix": "com",
+   "subdomain": ""
+  },
+  "score": 60,
+  "level": "dangerous",
+  "reasons": [
+   [
+    "check_lookalike",
+    40
+   ],
+   [
+    "check_no_https",
+    10
+   ],
+   [
+    "check_keywords",
+    10
+   ]
+  ]
+ },
+ {
+  "url": "http://acbs.com.vn",
+  "parsed": {
+   "original": "http://acbs.com.vn",
+   "scheme": "http",
+   "hostname": "acbs.com.vn",
+   "path": "",
+   "query": "",
+   "registered_domain": "acbs.com.vn",
+   "domain_name": "acbs",
+   "suffix": "com.vn",
+   "subdomain": ""
+  },
+  "score": 10,
+  "level": "likely_safe",
+  "reasons": [
+   [
+    "check_no_https",
+    10
+   ]
+  ]
+ },
+ {
+  "url": "http://bidvietnam.com",
+  "parsed": {
+   "original": "http://bidvietnam.com",
+   "scheme": "http",
+   "hostname": "bidvietnam.com",
+   "path": "",
+   "query": "",
+   "registered_domain": "bidvietnam.com",
+   "domain_name": "bidvietnam",
+   "suffix": "com",
+   "subdomain": ""
+  },
+  "score": 10,
+  "level": "likely_safe",
+  "reasons": [
+   [
+    "check_no_https",
+    10
+   ]
+  ]
+ },
+ {
+  "url": "http://scb.com.vn-ax.xyz",
+  "parsed": {
+   "original": "http://scb.com.vn-ax.xyz",
+   "scheme": "http",
+   "hostname": "scb.com.vn-ax.xyz",
+   "path": "",
+   "query": "",
+   "registered_domain": "vn-ax.xyz",
+   "domain_name": "vn-ax",
+   "suffix": "xyz",
+   "subdomain": "scb.com"
+  },
+  "score": 85,
+  "level": "dangerous",
+  "reasons": [
+   [
+    "check_lookalike",
+    35
+   ],
+   [
+    "check_fake_vn_suffix",
+    25
+   ],
+   [
+    "check_suspicious_tld",
+    15
+   ],
+   [
+    "check_no_https",
+    10
+   ]
+  ]
+ },
+ {
+  "url": "http://techcombank.vn-iy.life",
+  "parsed": {
+   "original": "http://techcombank.vn-iy.life",
+   "scheme": "http",
+   "hostname": "techcombank.vn-iy.life",
+   "path": "",
+   "query": "",
+   "registered_domain": "vn-iy.life",
+   "domain_name": "vn-iy",
+   "suffix": "life",
+   "subdomain": "techcombank"
+  },
+  "score": 70,
+  "level": "dangerous",
+  "reasons": [
+   [
+    "check_lookalike",
+    35
+   ],
+   [
+    "check_fake_vn_suffix",
+    25
+   ],
+   [
+    "check_no_https",
+    10
+   ]
+  ]
+ },
+ {
+  "url": "http://vcb.secure-login.top",
+  "parsed": {
+   "original": "http://vcb.secure-login.top",
+   "scheme": "http",
+   "hostname": "vcb.secure-login.top",
+   "path": "",
+   "query": "",
+   "registered_domain": "secure-login.top",
+   "domain_name": "secure-login",
+   "suffix": "top",
+   "subdomain": "vcb"
+  },
+  "score": 80,
+  "level": "dangerous",
+  "reasons": [
+   [
+    "check_lookalike",
+    35
+   ],
+   [
+    "check_keywords",
+    20
+   ],
+   [
+    "check_suspicious_tld",
+    15
+   ],
+   [
+    "check_no_https",
+    10
+   ]
+  ]
+ },
+ {
+  "url": "http://vietcombank.com.vn@evil.com",
+  "parsed": {
+   "original": "http://vietcombank.com.vn@evil.com",
+   "scheme": "http",
+   "hostname": "evil.com",
+   "path": "",
+   "query": "",
+   "registered_domain": "evil.com",
+   "domain_name": "evil",
+   "suffix": "com",
+   "subdomain": ""
+  },
+  "score": 40,
+  "level": "suspicious",
+  "reasons": [
+   [
+    "check_at_symbol",
+    30
+   ],
+   [
+    "check_no_https",
+    10
+   ]
+  ]
+ },
+ {
+  "url": "http://a.b.c.d.evil.com",
+  "parsed": {
+   "original": "http://a.b.c.d.evil.com",
+   "scheme": "http",
+   "hostname": "a.b.c.d.evil.com",
+   "path": "",
+   "query": "",
+   "registered_domain": "evil.com",
+   "domain_name": "evil",
+   "suffix": "com",
+   "subdomain": "a.b.c.d"
+  },
+  "score": 25,
+  "level": "likely_safe",
+  "reasons": [
+   [
+    "check_many_subdomains",
+    15
+   ],
+   [
+    "check_no_https",
+    10
+   ]
+  ]
+ },
+ {
+  "url": "http://bit.ly/abc",
+  "parsed": {
+   "original": "http://bit.ly/abc",
+   "scheme": "http",
+   "hostname": "bit.ly",
+   "path": "/abc",
+   "query": "",
+   "registered_domain": "bit.ly",
+   "domain_name": "bit",
+   "suffix": "ly",
+   "subdomain": ""
+  },
+  "score": 20,
+  "level": "likely_safe",
+  "reasons": [
+   [
+    "check_no_https",
+    10
+   ],
+   [
+    "check_shortener",
+    10
+   ]
+  ]
+ },
+ {
+  "url": "http://vaytinchap-nganhang24h.net",
+  "parsed": {
+   "original": "http://vaytinchap-nganhang24h.net",
+   "scheme": "http",
+   "hostname": "vaytinchap-nganhang24h.net",
+   "path": "",
+   "query": "",
+   "registered_domain": "vaytinchap-nganhang24h.net",
+   "domain_name": "vaytinchap-nganhang24h",
+   "suffix": "net",
+   "subdomain": ""
+  },
+  "score": 30,
+  "level": "suspicious",
+  "reasons": [
+   [
+    "check_keywords",
+    20
+   ],
+   [
+    "check_no_https",
+    10
+   ]
+  ]
+ },
+ {
+  "url": "http://nhanqua-tiktok.click/xacthuc-otp",
+  "parsed": {
+   "original": "http://nhanqua-tiktok.click/xacthuc-otp",
+   "scheme": "http",
+   "hostname": "nhanqua-tiktok.click",
+   "path": "/xacthuc-otp",
+   "query": "",
+   "registered_domain": "nhanqua-tiktok.click",
+   "domain_name": "nhanqua-tiktok",
+   "suffix": "click",
+   "subdomain": ""
+  },
+  "score": 90,
+  "level": "dangerous",
+  "reasons": [
+   [
+    "check_lookalike",
+    40
+   ],
+   [
+    "check_keywords",
+    25
+   ],
+   [
+    "check_suspicious_tld",
+    15
+   ],
+   [
+    "check_no_https",
+    10
+   ]
+  ]
+ },
+ {
+  "url": "https://garena.co.id",
+  "parsed": {
+   "original": "https://garena.co.id",
+   "scheme": "https",
+   "hostname": "garena.co.id",
+   "path": "",
+   "query": "",
+   "registered_domain": "garena.co.id",
+   "domain_name": "garena",
+   "suffix": "co.id",
+   "subdomain": ""
+  },
+  "score": 0,
+  "level": "likely_safe",
+  "reasons": []
+ },
+ {
+  "url": "http://garena-lienquan.com",
+  "parsed": {
+   "original": "http://garena-lienquan.com",
+   "scheme": "http",
+   "hostname": "garena-lienquan.com",
+   "path": "",
+   "query": "",
+   "registered_domain": "garena-lienquan.com",
+   "domain_name": "garena-lienquan",
+   "suffix": "com",
+   "subdomain": ""
+  },
+  "score": 50,
+  "level": "suspicious",
+  "reasons": [
+   [
+    "check_lookalike",
+    40
+   ],
+   [
+    "check_no_https",
+    10
+   ]
+  ]
+ },
+ {
+  "url": "http://freefire-nhanqua.top",
+  "parsed": {
+   "original": "http://freefire-nhanqua.top",
+   "scheme": "http",
+   "hostname": "freefire-nhanqua.top",
+   "path": "",
+   "query": "",
+   "registered_domain": "freefire-nhanqua.top",
+   "domain_name": "freefire-nhanqua",
+   "suffix": "top",
+   "subdomain": ""
+  },
+  "score": 70,
+  "level": "dangerous",
+  "reasons": [
+   [
+    "check_lookalike",
+    35
+   ],
+   [
+    "check_suspicious_tld",
+    15
+   ],
+   [
+    "check_no_https",
+    10
+   ],
+   [
+    "check_keywords",
+    10
+   ]
+  ]
+ },
+ {
+  "url": "http://evn-credit.life",
+  "parsed": {
+   "original": "http://evn-credit.life",
+   "scheme": "http",
+   "hostname": "evn-credit.life",
+   "path": "",
+   "query": "",
+   "registered_domain": "evn-credit.life",
+   "domain_name": "evn-credit",
+   "suffix": "life",
+   "subdomain": ""
+  },
+  "score": 50,
+  "level": "suspicious",
+  "reasons": [
+   [
+    "check_lookalike",
+    40
+   ],
+   [
+    "check_no_https",
+    10
+   ]
+  ]
+ },
+ {
+  "url": "http://csgt-phatnguoi.com",
+  "parsed": {
+   "original": "http://csgt-phatnguoi.com",
+   "scheme": "http",
+   "hostname": "csgt-phatnguoi.com",
+   "path": "",
+   "query": "",
+   "registered_domain": "csgt-phatnguoi.com",
+   "domain_name": "csgt-phatnguoi",
+   "suffix": "com",
+   "subdomain": ""
+  },
+  "score": 50,
+  "level": "suspicious",
+  "reasons": [
+   [
+    "check_lookalike",
+    40
+   ],
+   [
+    "check_no_https",
+    10
+   ]
+  ]
+ },
+ {
+  "url": "https://locket.camera",
+  "parsed": {
+   "original": "https://locket.camera",
+   "scheme": "https",
+   "hostname": "locket.camera",
+   "path": "",
+   "query": "",
+   "registered_domain": "locket.camera",
+   "domain_name": "locket",
+   "suffix": "camera",
+   "subdomain": ""
+  },
+  "score": 0,
+  "level": "likely_safe",
+  "reasons": []
+ },
+ {
+  "url": "http://locket.vn/android",
+  "parsed": {
+   "original": "http://locket.vn/android",
+   "scheme": "http",
+   "hostname": "locket.vn",
+   "path": "/android",
+   "query": "",
+   "registered_domain": "locket.vn",
+   "domain_name": "locket",
+   "suffix": "vn",
+   "subdomain": ""
+  },
+  "score": 50,
+  "level": "suspicious",
+  "reasons": [
+   [
+    "check_lookalike",
+    40
+   ],
+   [
+    "check_no_https",
+    10
+   ]
+  ]
+ },
+ {
+  "url": "https://dienmayxanh.com",
+  "parsed": {
+   "original": "https://dienmayxanh.com",
+   "scheme": "https",
+   "hostname": "dienmayxanh.com",
+   "path": "",
+   "query": "",
+   "registered_domain": "dienmayxanh.com",
+   "domain_name": "dienmayxanh",
+   "suffix": "com",
+   "subdomain": ""
+  },
+  "score": 0,
+  "level": "likely_safe",
+  "reasons": []
+ },
+ {
+  "url": "http://baohanhdienmayxanh.com",
+  "parsed": {
+   "original": "http://baohanhdienmayxanh.com",
+   "scheme": "http",
+   "hostname": "baohanhdienmayxanh.com",
+   "path": "",
+   "query": "",
+   "registered_domain": "baohanhdienmayxanh.com",
+   "domain_name": "baohanhdienmayxanh",
+   "suffix": "com",
+   "subdomain": ""
+  },
+  "score": 50,
+  "level": "suspicious",
+  "reasons": [
+   [
+    "check_lookalike",
+    40
+   ],
+   [
+    "check_no_https",
+    10
+   ]
+  ]
+ },
+ {
+  "url": "http://vietsbank.com",
+  "parsed": {
+   "original": "http://vietsbank.com",
+   "scheme": "http",
+   "hostname": "vietsbank.com",
+   "path": "",
+   "query": "",
+   "registered_domain": "vietsbank.com",
+   "domain_name": "vietsbank",
+   "suffix": "com",
+   "subdomain": ""
+  },
+  "score": 50,
+  "level": "suspicious",
+  "reasons": [
+   [
+    "check_lookalike",
+    40
+   ],
+   [
+    "check_no_https",
+    10
+   ]
+  ]
+ },
+ {
+  "url": "https://www.google.com/search?q=vietcombank",
+  "parsed": {
+   "original": "https://www.google.com/search?q=vietcombank",
+   "scheme": "https",
+   "hostname": "www.google.com",
+   "path": "/search",
+   "query": "q=vietcombank",
+   "registered_domain": "google.com",
+   "domain_name": "google",
+   "suffix": "com",
+   "subdomain": "www"
+  },
+  "score": 0,
+  "level": "likely_safe",
+  "reasons": []
+ },
+ {
+  "url": "http://example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "parsed": {
+   "original": "http://example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "scheme": "http",
+   "hostname": "example.com",
+   "path": "/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "query": "",
+   "registered_domain": "example.com",
+   "domain_name": "example",
+   "suffix": "com",
+   "subdomain": ""
+  },
+  "score": 20,
+  "level": "likely_safe",
+  "reasons": [
+   [
+    "check_no_https",
+    10
+   ],
+   [
+    "check_long_url",
+    10
+   ]
+  ]
+ }
+]
