@@ -41,7 +41,8 @@ git clone https://github.com/DevVoid-echoi/PhishFinder.git
 cd PhishFinder
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements-dev.txt
-python -m pytest                                    # 350 tests, no network access
+python -m pytest                                    # 352 tests, no network access
+cd extension && npm install && npm test             # 50 vectors: the JavaScript port must match Python
 ```
 
 Check a URL, a domain's registration age, or its TLS certificate:
@@ -68,7 +69,7 @@ page as the browser rendered it (opt-in: yellow URLs or new domains)
                   └─► server: page rules + AI (hostname, never the URL)
 ```
 
-**Parsing.** URLs are split with the Public Suffix List (`tldextract`, bundled snapshot, no runtime download) so that `login.vietcombank.com.vn.evil.xyz` resolves to `evil.xyz`, and user sites on shared hosting (`evil.github.io`) are not merged into the platform domain. Unicode hostnames are converted to punycode, as browsers do.
+**Parsing.** URLs are split with the Public Suffix List, read from a committed copy (`data/public_suffix_list.dat`, refreshed by hand with `python -m scripts.update_psl`, never fetched at run time) that the extension reads too, so that `login.vietcombank.com.vn.evil.xyz` resolves to `evil.xyz`, and user sites on shared hosting (`evil.github.io`) are not merged into the platform domain. Unicode hostnames are converted to punycode, as browsers do.
 
 **Rules.** Each rule returns `(points, reason)` or nothing.
 
@@ -177,14 +178,18 @@ PhishFinder/
 │   ├── update_tranco.py    refresh the allowlist and the benign evaluation set
 │   ├── evaluate.py         false alarms and detection; --calibrate learns weights
 │   ├── measure_pages.py    page analysis on live pages, run in a virtual machine
+│   ├── update_psl.py       refresh the Public Suffix List shared with the extension
+│   ├── export_vectors.py   test vectors the JavaScript port must reproduce
 │   └── evaluate_phishvn.py measurement on Vietnamese phishing (PhishVN)
 ├── data/
+│   ├── public_suffix_list.dat  Public Suffix List shared by Python and the extension
 │   ├── brands.json         66 protected brands, official domains, abbreviations
 │   ├── blacklist_manual.txt domains from Vietnamese government and press advisories, with sources
 │   └── eval/
 │       ├── benign_vn.txt   153 hand-checked sites, mostly Vietnamese
 │       └── tranco_id.txt   Tranco list ID used for the published numbers
-├── tests/                  350 pytest tests; the network is blocked in every test
+├── tests/                  352 pytest tests; the network is blocked in every test
+├── extension/              JavaScript port (src/), checked against the Python test vectors (test/)
 ├── .github/                CI on Python 3.12 and 3.14, coverage, Dependabot
 ├── note.md                 design decisions, limitations, results log
 └── README.md
@@ -201,6 +206,7 @@ PhishFinder/
 ## Data credits
 
 - **PhishVN:** T. N. Vu, *PhishVN: A Time-Stamped Vietnamese URL Phishing Dataset* (2026), [doi:10.17632/b97hxbxtpd](https://doi.org/10.17632/b97hxbxtpd), CC BY 4.0; phishing from the NCSC "Tín Nhiệm Mạng" blacklist, benign from its trusted-organisation registry and Tranco. Used for measurement only, not redistributed.
+- **Public Suffix List** (Mozilla Public License 2.0), committed unmodified as `data/public_suffix_list.dat`.
 - **vn-badsite-filter** (CC0/MIT), **phishing.army**, **OpenPhish** and the **Tranco** list (Le Pochat et al., NDSS 2019).
 
 ## License

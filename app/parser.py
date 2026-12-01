@@ -1,9 +1,14 @@
 from dataclasses import dataclass
+from pathlib import Path
 from urllib.parse import urlparse
 
 import tldextract
 
-_extract = tldextract.TLDExtract(include_psl_private_domains=True, suffix_list_urls=())
+# One Public Suffix List file for Python and the extension, so both split domains the same way.
+# Updated by hand (python -m scripts.update_psl), never fetched at run time.
+PSL_FILE = Path(__file__).resolve().parent.parent / "data" / "public_suffix_list.dat"
+_extract = tldextract.TLDExtract(suffix_list_urls=(PSL_FILE.as_uri(),), cache_dir=None, fallback_to_snapshot=False,
+                                 include_psl_private_domains=True)
 
 
 @dataclass
