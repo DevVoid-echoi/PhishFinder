@@ -4,7 +4,7 @@
 // Without that check, an invalid label such as xn--80ak6aa92evietcombank decodes to Cyrillic noise
 // and hides the brand name that Python still sees.
 import { decode, encode } from "punycode/punycode.es6.js";
-import { B3_EXCEPTIONS, LEFT_TO_RIGHT, MAPPED_TO_NOTHING, NEW_DECOMPOSABLE, PROHIBITED, RAND_AL } from "./stringprep.js";
+import { CASE_FOLD, LEFT_TO_RIGHT, MAPPED_TO_NOTHING, NEW_DECOMPOSABLE, PROHIBITED, RAND_AL } from "./stringprep.js";
 
 const ACE_PREFIX = "xn--";
 
@@ -39,8 +39,9 @@ function nfkc32(s) {
     return out + part.normalize("NFKC");
 }
 
-// stringprep.map_table_b3: case folding
-const mapB3 = (ch) => B3_EXCEPTIONS[ch.codePointAt(0)] ?? ch.toLowerCase();
+// stringprep.map_table_b3: case folding of Unicode 3.2, from the table (never toLowerCase(), which
+// follows the browser's newer Unicode)
+const mapB3 = (ch) => CASE_FOLD[ch.codePointAt(0)] ?? ch;
 
 // stringprep.map_table_b2: case folding with NFKC
 function mapB2(ch) {
