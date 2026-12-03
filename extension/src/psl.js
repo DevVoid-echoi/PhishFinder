@@ -71,6 +71,8 @@ const IPV4 = /^(?:(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(?:25[0-5]|2[0-4]\d|1
 // tldextract's subdomain, domain and suffix of a hostname. With no matching rule the last label
 // is the domain and the suffix is empty (tldts would apply a default "*" rule instead)
 export function splitDomain(hostname, root) {
+    // Ideographic and full-width dots separate labels too
+    hostname = hostname.replace(/[\u3002\uff0e\uff61]/g, ".");
     const labels = hostname.split(".");
     const idx = suffixIndex(labels, root);
     if (idx === null) {

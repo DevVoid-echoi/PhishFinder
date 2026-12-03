@@ -1,1252 +1,2099 @@
-[
- {
-  "url": "http://vietcombank-xacthuc.com/dang-nhap",
-  "parsed": {
-   "original": "http://vietcombank-xacthuc.com/dang-nhap",
-   "scheme": "http",
-   "hostname": "vietcombank-xacthuc.com",
-   "path": "/dang-nhap",
-   "query": "",
-   "registered_domain": "vietcombank-xacthuc.com",
-   "domain_name": "vietcombank-xacthuc",
-   "suffix": "com",
-   "subdomain": ""
-  },
-  "score": 70,
-  "level": "dangerous",
-  "reasons": [
-   [
-    "check_lookalike",
-    40
-   ],
-   [
-    "check_keywords",
-    20
-   ],
-   [
-    "check_no_https",
-    10
-   ]
+{
+ "lists": {
+  "allowlist": [
+   "zalora.com",
+   "vietsbank.com",
+   "acbs.com.vn"
+  ],
+  "blacklist": [
+   "evil.com",
+   "freefire-nhanqua.top"
+  ],
+  "blacklist_urls": [
+   "bit.ly/abc"
+  ],
+  "verified": [
+   "bidvietnam.com"
   ]
  },
- {
-  "url": "https://vietcombank.com.vn",
-  "parsed": {
-   "original": "https://vietcombank.com.vn",
-   "scheme": "https",
-   "hostname": "vietcombank.com.vn",
-   "path": "",
-   "query": "",
-   "registered_domain": "vietcombank.com.vn",
-   "domain_name": "vietcombank",
-   "suffix": "com.vn",
-   "subdomain": ""
+ "model": {
+  "bias": -2.0,
+  "weights": {
+   "check_no_https": 0.7,
+   "check_lookalike": 2.5,
+   "check_keywords": 1.2,
+   "check_suspicious_tld": 0.9
   },
-  "score": 0,
-  "level": "likely_safe",
-  "reasons": []
+  "thresholds": {
+   "red": 70,
+   "yellow": 40
+  }
  },
- {
-  "url": "vietcombank.com.vn/login",
-  "parsed": {
-   "original": "vietcombank.com.vn/login",
-   "scheme": "http",
-   "hostname": "vietcombank.com.vn",
-   "path": "/login",
-   "query": "",
-   "registered_domain": "vietcombank.com.vn",
-   "domain_name": "vietcombank",
-   "suffix": "com.vn",
-   "subdomain": ""
-  },
-  "score": 20,
-  "level": "likely_safe",
-  "reasons": [
-   [
-    "check_no_https",
-    10
+ "vectors": [
+  {
+   "url": "http://vietcombank-xacthuc.com/dang-nhap",
+   "parsed": {
+    "original": "http://vietcombank-xacthuc.com/dang-nhap",
+    "scheme": "http",
+    "hostname": "vietcombank-xacthuc.com",
+    "path": "/dang-nhap",
+    "query": "",
+    "registered_domain": "vietcombank-xacthuc.com",
+    "domain_name": "vietcombank-xacthuc",
+    "suffix": "com",
+    "subdomain": ""
+   },
+   "lookalike": [
+    40,
+    "Domain contains 'vietcombank' but is not an official vietcombank domain"
    ],
-   [
-    "check_keywords",
-    10
-   ]
-  ]
- },
- {
-  "url": "HTTP://Example.COM./",
-  "parsed": {
-   "original": "HTTP://Example.COM./",
-   "scheme": "http",
-   "hostname": "example.com",
-   "path": "/",
-   "query": "",
-   "registered_domain": "example.com",
-   "domain_name": "example",
-   "suffix": "com",
-   "subdomain": ""
-  },
-  "score": 10,
-  "level": "likely_safe",
-  "reasons": [
-   [
-    "check_no_https",
-    10
-   ]
-  ]
- },
- {
-  "url": "https://user:pw@VietComBank.com.vn:8443/a;b?c=1#d",
-  "parsed": {
-   "original": "https://user:pw@VietComBank.com.vn:8443/a;b?c=1#d",
-   "scheme": "https",
-   "hostname": "vietcombank.com.vn",
-   "path": "/a",
-   "query": "c=1",
-   "registered_domain": "vietcombank.com.vn",
-   "domain_name": "vietcombank",
-   "suffix": "com.vn",
-   "subdomain": ""
-  },
-  "score": 30,
-  "level": "suspicious",
-  "reasons": [
-   [
-    "check_at_symbol",
-    30
-   ]
-  ]
- },
- {
-  "url": "ttps://x.com",
-  "parsed": {
-   "original": "ttps://x.com",
-   "scheme": "ttps",
-   "hostname": "x.com",
-   "path": "",
-   "query": "",
-   "registered_domain": "x.com",
-   "domain_name": "x",
-   "suffix": "com",
-   "subdomain": ""
-  },
-  "score": 0,
-  "level": "likely_safe",
-  "reasons": []
- },
- {
-  "url": "javascript:alert(1)",
-  "parsed": {
-   "original": "javascript:alert(1)",
-   "scheme": "http",
-   "hostname": "javascript",
-   "path": "",
-   "query": "",
-   "registered_domain": "javascript",
-   "domain_name": "javascript",
-   "suffix": "",
-   "subdomain": ""
-  },
-  "score": 10,
-  "level": "likely_safe",
-  "reasons": [
-   [
-    "check_no_https",
-    10
-   ]
-  ]
- },
- {
-  "url": "http://a..b.com/",
-  "parsed": {
-   "original": "http://a..b.com/",
-   "scheme": "http",
-   "hostname": "a..b.com",
-   "path": "/",
-   "query": "",
-   "registered_domain": "b.com",
-   "domain_name": "b",
-   "suffix": "com",
-   "subdomain": "a."
-  },
-  "score": 10,
-  "level": "likely_safe",
-  "reasons": [
-   [
-    "check_no_https",
-    10
-   ]
-  ]
- },
- {
-  "url": "http://[::1]/x",
-  "parsed": {
-   "original": "http://[::1]/x",
-   "scheme": "http",
-   "hostname": "::1",
-   "path": "/x",
-   "query": "",
-   "registered_domain": "::1",
-   "domain_name": "::1",
-   "suffix": "",
-   "subdomain": ""
-  },
-  "score": 40,
-  "level": "suspicious",
-  "reasons": [
-   [
-    "check_ip_host",
-    30
+   "score": 70,
+   "level": "dangerous",
+   "reasons": [
+    [
+     "check_lookalike",
+     40,
+     "Domain contains 'vietcombank' but is not an official vietcombank domain"
+    ],
+    [
+     "check_keywords",
+     20,
+     "Contains suspicious keywords: xacthuc, dang-nhap"
+    ],
+    [
+     "check_no_https",
+     10,
+     "Connection is not encrypted (HTTP instead of HTTPS)"
+    ]
    ],
-   [
-    "check_no_https",
-    10
+   "weighted": [
+    92,
+    "dangerous"
    ]
-  ]
- },
- {
-  "url": "http://1.2.3.4/login",
-  "parsed": {
-   "original": "http://1.2.3.4/login",
-   "scheme": "http",
-   "hostname": "1.2.3.4",
-   "path": "/login",
-   "query": "",
-   "registered_domain": "1.2.3.4",
-   "domain_name": "1.2.3.4",
-   "suffix": "",
-   "subdomain": ""
   },
-  "score": 50,
-  "level": "suspicious",
-  "reasons": [
-   [
-    "check_ip_host",
-    30
-   ],
-   [
-    "check_no_https",
-    10
-   ],
-   [
-    "check_keywords",
-    10
+  {
+   "url": "https://vietcombank.com.vn",
+   "parsed": {
+    "original": "https://vietcombank.com.vn",
+    "scheme": "https",
+    "hostname": "vietcombank.com.vn",
+    "path": "",
+    "query": "",
+    "registered_domain": "vietcombank.com.vn",
+    "domain_name": "vietcombank",
+    "suffix": "com.vn",
+    "subdomain": ""
+   },
+   "lookalike": null,
+   "score": 0,
+   "level": "likely_safe",
+   "reasons": [],
+   "weighted": [
+    12,
+    "likely_safe"
    ]
-  ]
- },
- {
-  "url": "http://localhost",
-  "parsed": {
-   "original": "http://localhost",
-   "scheme": "http",
-   "hostname": "localhost",
-   "path": "",
-   "query": "",
-   "registered_domain": "localhost",
-   "domain_name": "localhost",
-   "suffix": "",
-   "subdomain": ""
   },
-  "score": 10,
-  "level": "likely_safe",
-  "reasons": [
-   [
-    "check_no_https",
-    10
+  {
+   "url": "vietcombank.com.vn/login",
+   "parsed": {
+    "original": "vietcombank.com.vn/login",
+    "scheme": "http",
+    "hostname": "vietcombank.com.vn",
+    "path": "/login",
+    "query": "",
+    "registered_domain": "vietcombank.com.vn",
+    "domain_name": "vietcombank",
+    "suffix": "com.vn",
+    "subdomain": ""
+   },
+   "lookalike": null,
+   "score": 20,
+   "level": "likely_safe",
+   "reasons": [
+    [
+     "check_no_https",
+     10,
+     "Connection is not encrypted (HTTP instead of HTTPS)"
+    ],
+    [
+     "check_keywords",
+     10,
+     "Contains suspicious keywords: login"
+    ]
+   ],
+   "weighted": [
+    48,
+    "suspicious"
    ]
-  ]
- },
- {
-  "url": "http://a.b.local",
-  "parsed": {
-   "original": "http://a.b.local",
-   "scheme": "http",
-   "hostname": "a.b.local",
-   "path": "",
-   "query": "",
-   "registered_domain": "a.b.local",
-   "domain_name": "local",
-   "suffix": "",
-   "subdomain": "a.b"
   },
-  "score": 10,
-  "level": "likely_safe",
-  "reasons": [
-   [
-    "check_no_https",
-    10
+  {
+   "url": "HTTP://Example.COM./",
+   "parsed": {
+    "original": "HTTP://Example.COM./",
+    "scheme": "http",
+    "hostname": "example.com",
+    "path": "/",
+    "query": "",
+    "registered_domain": "example.com",
+    "domain_name": "example",
+    "suffix": "com",
+    "subdomain": ""
+   },
+   "lookalike": null,
+   "score": 10,
+   "level": "likely_safe",
+   "reasons": [
+    [
+     "check_no_https",
+     10,
+     "Connection is not encrypted (HTTP instead of HTTPS)"
+    ]
+   ],
+   "weighted": [
+    21,
+    "likely_safe"
    ]
-  ]
- },
- {
-  "url": "http://com.vn",
-  "parsed": {
-   "original": "http://com.vn",
-   "scheme": "http",
-   "hostname": "com.vn",
-   "path": "",
-   "query": "",
-   "registered_domain": "com.vn",
-   "domain_name": "com.vn",
-   "suffix": "com.vn",
-   "subdomain": ""
   },
-  "score": 10,
-  "level": "likely_safe",
-  "reasons": [
-   [
-    "check_no_https",
-    10
+  {
+   "url": "https://user:pw@VietComBank.com.vn:8443/a;b?c=1#d",
+   "parsed": {
+    "original": "https://user:pw@VietComBank.com.vn:8443/a;b?c=1#d",
+    "scheme": "https",
+    "hostname": "vietcombank.com.vn",
+    "path": "/a",
+    "query": "c=1",
+    "registered_domain": "vietcombank.com.vn",
+    "domain_name": "vietcombank",
+    "suffix": "com.vn",
+    "subdomain": ""
+   },
+   "lookalike": null,
+   "score": 30,
+   "level": "suspicious",
+   "reasons": [
+    [
+     "check_at_symbol",
+     30,
+     "URL contains '@' before the host, which can disguise the real domain"
+    ]
+   ],
+   "weighted": [
+    12,
+    "likely_safe"
    ]
-  ]
- },
- {
-  "url": "http://github.io",
-  "parsed": {
-   "original": "http://github.io",
-   "scheme": "http",
-   "hostname": "github.io",
-   "path": "",
-   "query": "",
-   "registered_domain": "github.io",
-   "domain_name": "github.io",
-   "suffix": "github.io",
-   "subdomain": ""
   },
-  "score": 10,
-  "level": "likely_safe",
-  "reasons": [
-   [
-    "check_no_https",
-    10
+  {
+   "url": "ttps://x.com",
+   "parsed": {
+    "original": "ttps://x.com",
+    "scheme": "ttps",
+    "hostname": "x.com",
+    "path": "",
+    "query": "",
+    "registered_domain": "x.com",
+    "domain_name": "x",
+    "suffix": "com",
+    "subdomain": ""
+   },
+   "lookalike": null,
+   "score": 0,
+   "level": "likely_safe",
+   "reasons": [],
+   "weighted": [
+    12,
+    "likely_safe"
    ]
-  ]
- },
- {
-  "url": "http://abc.github.io",
-  "parsed": {
-   "original": "http://abc.github.io",
-   "scheme": "http",
-   "hostname": "abc.github.io",
-   "path": "",
-   "query": "",
-   "registered_domain": "abc.github.io",
-   "domain_name": "abc",
-   "suffix": "github.io",
-   "subdomain": ""
   },
-  "score": 10,
-  "level": "likely_safe",
-  "reasons": [
-   [
-    "check_no_https",
-    10
+  {
+   "url": "javascript:alert(1)",
+   "parsed": {
+    "original": "javascript:alert(1)",
+    "scheme": "http",
+    "hostname": "javascript",
+    "path": "",
+    "query": "",
+    "registered_domain": "javascript",
+    "domain_name": "javascript",
+    "suffix": "",
+    "subdomain": ""
+   },
+   "lookalike": null,
+   "score": 10,
+   "level": "likely_safe",
+   "reasons": [
+    [
+     "check_no_https",
+     10,
+     "Connection is not encrypted (HTTP instead of HTTPS)"
+    ]
+   ],
+   "weighted": [
+    21,
+    "likely_safe"
    ]
-  ]
- },
- {
-  "url": "http://3453463.eu.cc/",
-  "parsed": {
-   "original": "http://3453463.eu.cc/",
-   "scheme": "http",
-   "hostname": "3453463.eu.cc",
-   "path": "/",
-   "query": "",
-   "registered_domain": "3453463.eu.cc",
-   "domain_name": "3453463",
-   "suffix": "eu.cc",
-   "subdomain": ""
   },
-  "score": 10,
-  "level": "likely_safe",
-  "reasons": [
-   [
-    "check_no_https",
-    10
+  {
+   "url": "http://a..b.com/",
+   "parsed": {
+    "original": "http://a..b.com/",
+    "scheme": "http",
+    "hostname": "a..b.com",
+    "path": "/",
+    "query": "",
+    "registered_domain": "b.com",
+    "domain_name": "b",
+    "suffix": "com",
+    "subdomain": "a."
+   },
+   "lookalike": null,
+   "score": 10,
+   "level": "likely_safe",
+   "reasons": [
+    [
+     "check_no_https",
+     10,
+     "Connection is not encrypted (HTTP instead of HTTPS)"
+    ]
+   ],
+   "weighted": [
+    21,
+    "likely_safe"
    ]
-  ]
- },
- {
-  "url": "http://www.ck",
-  "parsed": {
-   "original": "http://www.ck",
-   "scheme": "http",
-   "hostname": "www.ck",
-   "path": "",
-   "query": "",
-   "registered_domain": "www.ck",
-   "domain_name": "www",
-   "suffix": "ck",
-   "subdomain": ""
   },
-  "score": 10,
-  "level": "likely_safe",
-  "reasons": [
-   [
-    "check_no_https",
-    10
+  {
+   "url": "http://[::1]/x",
+   "parsed": {
+    "original": "http://[::1]/x",
+    "scheme": "http",
+    "hostname": "::1",
+    "path": "/x",
+    "query": "",
+    "registered_domain": "::1",
+    "domain_name": "::1",
+    "suffix": "",
+    "subdomain": ""
+   },
+   "lookalike": null,
+   "score": 40,
+   "level": "suspicious",
+   "reasons": [
+    [
+     "check_ip_host",
+     30,
+     "URL uses a raw IP address instead of a domain name"
+    ],
+    [
+     "check_no_https",
+     10,
+     "Connection is not encrypted (HTTP instead of HTTPS)"
+    ]
+   ],
+   "weighted": [
+    21,
+    "likely_safe"
    ]
-  ]
- },
- {
-  "url": "http://foo.bar.ck",
-  "parsed": {
-   "original": "http://foo.bar.ck",
-   "scheme": "http",
-   "hostname": "foo.bar.ck",
-   "path": "",
-   "query": "",
-   "registered_domain": "foo.bar.ck",
-   "domain_name": "foo",
-   "suffix": "bar.ck",
-   "subdomain": ""
   },
-  "score": 10,
-  "level": "likely_safe",
-  "reasons": [
-   [
-    "check_no_https",
-    10
+  {
+   "url": "http://1.2.3.4/login",
+   "parsed": {
+    "original": "http://1.2.3.4/login",
+    "scheme": "http",
+    "hostname": "1.2.3.4",
+    "path": "/login",
+    "query": "",
+    "registered_domain": "1.2.3.4",
+    "domain_name": "1.2.3.4",
+    "suffix": "",
+    "subdomain": ""
+   },
+   "lookalike": null,
+   "score": 50,
+   "level": "suspicious",
+   "reasons": [
+    [
+     "check_ip_host",
+     30,
+     "URL uses a raw IP address instead of a domain name"
+    ],
+    [
+     "check_no_https",
+     10,
+     "Connection is not encrypted (HTTP instead of HTTPS)"
+    ],
+    [
+     "check_keywords",
+     10,
+     "Contains suspicious keywords: login"
+    ]
+   ],
+   "weighted": [
+    48,
+    "suspicious"
    ]
-  ]
- },
- {
-  "url": "http://xn--55qx5d.cn",
-  "parsed": {
-   "original": "http://xn--55qx5d.cn",
-   "scheme": "http",
-   "hostname": "xn--55qx5d.cn",
-   "path": "",
-   "query": "",
-   "registered_domain": "xn--55qx5d.cn",
-   "domain_name": "xn--55qx5d.cn",
-   "suffix": "xn--55qx5d.cn",
-   "subdomain": ""
   },
-  "score": 35,
-  "level": "suspicious",
-  "reasons": [
-   [
-    "check_punycode",
-    25
+  {
+   "url": "http://localhost",
+   "parsed": {
+    "original": "http://localhost",
+    "scheme": "http",
+    "hostname": "localhost",
+    "path": "",
+    "query": "",
+    "registered_domain": "localhost",
+    "domain_name": "localhost",
+    "suffix": "",
+    "subdomain": ""
+   },
+   "lookalike": null,
+   "score": 10,
+   "level": "likely_safe",
+   "reasons": [
+    [
+     "check_no_https",
+     10,
+     "Connection is not encrypted (HTTP instead of HTTPS)"
+    ]
    ],
-   [
-    "check_no_https",
-    10
+   "weighted": [
+    21,
+    "likely_safe"
    ]
-  ]
- },
- {
-  "url": "https://mоmо.vn",
-  "parsed": {
-   "original": "https://mоmо.vn",
-   "scheme": "https",
-   "hostname": "xn--mm-fmcb.vn",
-   "path": "",
-   "query": "",
-   "registered_domain": "xn--mm-fmcb.vn",
-   "domain_name": "xn--mm-fmcb",
-   "suffix": "vn",
-   "subdomain": ""
   },
-  "score": 65,
-  "level": "dangerous",
-  "reasons": [
-   [
-    "check_lookalike",
-    40
+  {
+   "url": "http://a.b.local",
+   "parsed": {
+    "original": "http://a.b.local",
+    "scheme": "http",
+    "hostname": "a.b.local",
+    "path": "",
+    "query": "",
+    "registered_domain": "a.b.local",
+    "domain_name": "local",
+    "suffix": "",
+    "subdomain": "a.b"
+   },
+   "lookalike": null,
+   "score": 10,
+   "level": "likely_safe",
+   "reasons": [
+    [
+     "check_no_https",
+     10,
+     "Connection is not encrypted (HTTP instead of HTTPS)"
+    ]
    ],
-   [
-    "check_punycode",
-    25
+   "weighted": [
+    21,
+    "likely_safe"
    ]
-  ]
- },
- {
-  "url": "http://xn--80ak6aa92e.com",
-  "parsed": {
-   "original": "http://xn--80ak6aa92e.com",
-   "scheme": "http",
-   "hostname": "xn--80ak6aa92e.com",
-   "path": "",
-   "query": "",
-   "registered_domain": "xn--80ak6aa92e.com",
-   "domain_name": "xn--80ak6aa92e",
-   "suffix": "com",
-   "subdomain": ""
   },
-  "score": 35,
-  "level": "suspicious",
-  "reasons": [
-   [
-    "check_punycode",
-    25
+  {
+   "url": "http://com.vn",
+   "parsed": {
+    "original": "http://com.vn",
+    "scheme": "http",
+    "hostname": "com.vn",
+    "path": "",
+    "query": "",
+    "registered_domain": "com.vn",
+    "domain_name": "com.vn",
+    "suffix": "com.vn",
+    "subdomain": ""
+   },
+   "lookalike": null,
+   "score": 10,
+   "level": "likely_safe",
+   "reasons": [
+    [
+     "check_no_https",
+     10,
+     "Connection is not encrypted (HTTP instead of HTTPS)"
+    ]
    ],
-   [
-    "check_no_https",
-    10
+   "weighted": [
+    21,
+    "likely_safe"
    ]
-  ]
- },
- {
-  "url": "https://login.vietcombank.com.vn.evil.xyz",
-  "parsed": {
-   "original": "https://login.vietcombank.com.vn.evil.xyz",
-   "scheme": "https",
-   "hostname": "login.vietcombank.com.vn.evil.xyz",
-   "path": "",
-   "query": "",
-   "registered_domain": "evil.xyz",
-   "domain_name": "evil",
-   "suffix": "xyz",
-   "subdomain": "login.vietcombank.com.vn"
   },
-  "score": 100,
-  "level": "dangerous",
-  "reasons": [
-   [
-    "check_lookalike",
-    35
+  {
+   "url": "http://github.io",
+   "parsed": {
+    "original": "http://github.io",
+    "scheme": "http",
+    "hostname": "github.io",
+    "path": "",
+    "query": "",
+    "registered_domain": "github.io",
+    "domain_name": "github.io",
+    "suffix": "github.io",
+    "subdomain": ""
+   },
+   "lookalike": null,
+   "score": 10,
+   "level": "likely_safe",
+   "reasons": [
+    [
+     "check_no_https",
+     10,
+     "Connection is not encrypted (HTTP instead of HTTPS)"
+    ]
    ],
-   [
-    "check_fake_vn_suffix",
-    25
-   ],
-   [
-    "check_many_subdomains",
-    15
-   ],
-   [
-    "check_suspicious_tld",
-    15
-   ],
-   [
-    "check_keywords",
-    10
+   "weighted": [
+    21,
+    "likely_safe"
    ]
-  ]
- },
- {
-  "url": "http://vietcomb4nk.com",
-  "parsed": {
-   "original": "http://vietcomb4nk.com",
-   "scheme": "http",
-   "hostname": "vietcomb4nk.com",
-   "path": "",
-   "query": "",
-   "registered_domain": "vietcomb4nk.com",
-   "domain_name": "vietcomb4nk",
-   "suffix": "com",
-   "subdomain": ""
   },
-  "score": 50,
-  "level": "suspicious",
-  "reasons": [
-   [
-    "check_lookalike",
-    40
+  {
+   "url": "http://abc.github.io",
+   "parsed": {
+    "original": "http://abc.github.io",
+    "scheme": "http",
+    "hostname": "abc.github.io",
+    "path": "",
+    "query": "",
+    "registered_domain": "abc.github.io",
+    "domain_name": "abc",
+    "suffix": "github.io",
+    "subdomain": ""
+   },
+   "lookalike": null,
+   "score": 10,
+   "level": "likely_safe",
+   "reasons": [
+    [
+     "check_no_https",
+     10,
+     "Connection is not encrypted (HTTP instead of HTTPS)"
+    ]
    ],
-   [
-    "check_no_https",
-    10
+   "weighted": [
+    21,
+    "likely_safe"
    ]
-  ]
- },
- {
-  "url": "http://vietcornbank.com",
-  "parsed": {
-   "original": "http://vietcornbank.com",
-   "scheme": "http",
-   "hostname": "vietcornbank.com",
-   "path": "",
-   "query": "",
-   "registered_domain": "vietcornbank.com",
-   "domain_name": "vietcornbank",
-   "suffix": "com",
-   "subdomain": ""
   },
-  "score": 50,
-  "level": "suspicious",
-  "reasons": [
-   [
-    "check_lookalike",
-    40
+  {
+   "url": "http://3453463.eu.cc/",
+   "parsed": {
+    "original": "http://3453463.eu.cc/",
+    "scheme": "http",
+    "hostname": "3453463.eu.cc",
+    "path": "/",
+    "query": "",
+    "registered_domain": "3453463.eu.cc",
+    "domain_name": "3453463",
+    "suffix": "eu.cc",
+    "subdomain": ""
+   },
+   "lookalike": null,
+   "score": 10,
+   "level": "likely_safe",
+   "reasons": [
+    [
+     "check_no_https",
+     10,
+     "Connection is not encrypted (HTTP instead of HTTPS)"
+    ]
    ],
-   [
-    "check_no_https",
-    10
+   "weighted": [
+    21,
+    "likely_safe"
    ]
-  ]
- },
- {
-  "url": "http://sh0pee.vn",
-  "parsed": {
-   "original": "http://sh0pee.vn",
-   "scheme": "http",
-   "hostname": "sh0pee.vn",
-   "path": "",
-   "query": "",
-   "registered_domain": "sh0pee.vn",
-   "domain_name": "sh0pee",
-   "suffix": "vn",
-   "subdomain": ""
   },
-  "score": 50,
-  "level": "suspicious",
-  "reasons": [
-   [
-    "check_lookalike",
-    40
+  {
+   "url": "http://www.ck",
+   "parsed": {
+    "original": "http://www.ck",
+    "scheme": "http",
+    "hostname": "www.ck",
+    "path": "",
+    "query": "",
+    "registered_domain": "www.ck",
+    "domain_name": "www",
+    "suffix": "ck",
+    "subdomain": ""
+   },
+   "lookalike": null,
+   "score": 10,
+   "level": "likely_safe",
+   "reasons": [
+    [
+     "check_no_https",
+     10,
+     "Connection is not encrypted (HTTP instead of HTTPS)"
+    ]
    ],
-   [
-    "check_no_https",
-    10
+   "weighted": [
+    21,
+    "likely_safe"
    ]
-  ]
- },
- {
-  "url": "http://zalo-nhanqua.com",
-  "parsed": {
-   "original": "http://zalo-nhanqua.com",
-   "scheme": "http",
-   "hostname": "zalo-nhanqua.com",
-   "path": "",
-   "query": "",
-   "registered_domain": "zalo-nhanqua.com",
-   "domain_name": "zalo-nhanqua",
-   "suffix": "com",
-   "subdomain": ""
   },
-  "score": 60,
-  "level": "dangerous",
-  "reasons": [
-   [
-    "check_lookalike",
-    40
+  {
+   "url": "http://foo.bar.ck",
+   "parsed": {
+    "original": "http://foo.bar.ck",
+    "scheme": "http",
+    "hostname": "foo.bar.ck",
+    "path": "",
+    "query": "",
+    "registered_domain": "foo.bar.ck",
+    "domain_name": "foo",
+    "suffix": "bar.ck",
+    "subdomain": ""
+   },
+   "lookalike": null,
+   "score": 10,
+   "level": "likely_safe",
+   "reasons": [
+    [
+     "check_no_https",
+     10,
+     "Connection is not encrypted (HTTP instead of HTTPS)"
+    ]
    ],
-   [
-    "check_no_https",
-    10
-   ],
-   [
-    "check_keywords",
-    10
+   "weighted": [
+    21,
+    "likely_safe"
    ]
-  ]
- },
- {
-  "url": "http://zalora.com",
-  "parsed": {
-   "original": "http://zalora.com",
-   "scheme": "http",
-   "hostname": "zalora.com",
-   "path": "",
-   "query": "",
-   "registered_domain": "zalora.com",
-   "domain_name": "zalora",
-   "suffix": "com",
-   "subdomain": ""
   },
-  "score": 10,
-  "level": "likely_safe",
-  "reasons": [
-   [
-    "check_no_https",
-    10
+  {
+   "url": "http://xn--55qx5d.cn",
+   "parsed": {
+    "original": "http://xn--55qx5d.cn",
+    "scheme": "http",
+    "hostname": "xn--55qx5d.cn",
+    "path": "",
+    "query": "",
+    "registered_domain": "xn--55qx5d.cn",
+    "domain_name": "xn--55qx5d.cn",
+    "suffix": "xn--55qx5d.cn",
+    "subdomain": ""
+   },
+   "lookalike": null,
+   "score": 35,
+   "level": "suspicious",
+   "reasons": [
+    [
+     "check_punycode",
+     25,
+     "Hostname contains punycode (xn--), which may impersonate Latin characters"
+    ],
+    [
+     "check_no_https",
+     10,
+     "Connection is not encrypted (HTTP instead of HTTPS)"
+    ]
+   ],
+   "weighted": [
+    21,
+    "likely_safe"
    ]
-  ]
- },
- {
-  "url": "http://acb-xacthuc.com",
-  "parsed": {
-   "original": "http://acb-xacthuc.com",
-   "scheme": "http",
-   "hostname": "acb-xacthuc.com",
-   "path": "",
-   "query": "",
-   "registered_domain": "acb-xacthuc.com",
-   "domain_name": "acb-xacthuc",
-   "suffix": "com",
-   "subdomain": ""
   },
-  "score": 60,
-  "level": "dangerous",
-  "reasons": [
-   [
-    "check_lookalike",
-    40
+  {
+   "url": "https://mоmо.vn",
+   "parsed": {
+    "original": "https://mоmо.vn",
+    "scheme": "https",
+    "hostname": "xn--mm-fmcb.vn",
+    "path": "",
+    "query": "",
+    "registered_domain": "xn--mm-fmcb.vn",
+    "domain_name": "xn--mm-fmcb",
+    "suffix": "vn",
+    "subdomain": ""
+   },
+   "lookalike": [
+    40,
+    "Domain contains 'momo' but is not an official momo domain"
    ],
-   [
-    "check_no_https",
-    10
+   "score": 65,
+   "level": "dangerous",
+   "reasons": [
+    [
+     "check_lookalike",
+     40,
+     "Domain contains 'momo' but is not an official momo domain"
+    ],
+    [
+     "check_punycode",
+     25,
+     "Hostname contains punycode (xn--), which may impersonate Latin characters"
+    ]
    ],
-   [
-    "check_keywords",
-    10
+   "weighted": [
+    62,
+    "suspicious"
    ]
-  ]
- },
- {
-  "url": "http://acbs.com.vn",
-  "parsed": {
-   "original": "http://acbs.com.vn",
-   "scheme": "http",
-   "hostname": "acbs.com.vn",
-   "path": "",
-   "query": "",
-   "registered_domain": "acbs.com.vn",
-   "domain_name": "acbs",
-   "suffix": "com.vn",
-   "subdomain": ""
   },
-  "score": 10,
-  "level": "likely_safe",
-  "reasons": [
-   [
-    "check_no_https",
-    10
+  {
+   "url": "http://xn--80ak6aa92e.com",
+   "parsed": {
+    "original": "http://xn--80ak6aa92e.com",
+    "scheme": "http",
+    "hostname": "xn--80ak6aa92e.com",
+    "path": "",
+    "query": "",
+    "registered_domain": "xn--80ak6aa92e.com",
+    "domain_name": "xn--80ak6aa92e",
+    "suffix": "com",
+    "subdomain": ""
+   },
+   "lookalike": null,
+   "score": 35,
+   "level": "suspicious",
+   "reasons": [
+    [
+     "check_punycode",
+     25,
+     "Hostname contains punycode (xn--), which may impersonate Latin characters"
+    ],
+    [
+     "check_no_https",
+     10,
+     "Connection is not encrypted (HTTP instead of HTTPS)"
+    ]
+   ],
+   "weighted": [
+    21,
+    "likely_safe"
    ]
-  ]
- },
- {
-  "url": "http://bidvietnam.com",
-  "parsed": {
-   "original": "http://bidvietnam.com",
-   "scheme": "http",
-   "hostname": "bidvietnam.com",
-   "path": "",
-   "query": "",
-   "registered_domain": "bidvietnam.com",
-   "domain_name": "bidvietnam",
-   "suffix": "com",
-   "subdomain": ""
   },
-  "score": 10,
-  "level": "likely_safe",
-  "reasons": [
-   [
-    "check_no_https",
-    10
+  {
+   "url": "https://login.vietcombank.com.vn.evil.xyz",
+   "parsed": {
+    "original": "https://login.vietcombank.com.vn.evil.xyz",
+    "scheme": "https",
+    "hostname": "login.vietcombank.com.vn.evil.xyz",
+    "path": "",
+    "query": "",
+    "registered_domain": "evil.xyz",
+    "domain_name": "evil",
+    "suffix": "xyz",
+    "subdomain": "login.vietcombank.com.vn"
+   },
+   "lookalike": [
+    35,
+    "'vietcombank' appears in the subdomain, but the registered domain is evil.xyz"
+   ],
+   "score": 100,
+   "level": "dangerous",
+   "reasons": [
+    [
+     "check_lookalike",
+     35,
+     "'vietcombank' appears in the subdomain, but the registered domain is evil.xyz"
+    ],
+    [
+     "check_fake_vn_suffix",
+     25,
+     "Hostname imitates a Vietnamese domain, but the real domain is evil.xyz"
+    ],
+    [
+     "check_many_subdomains",
+     15,
+     "Excessive number of subdomains (login.vietcombank.com.vn)"
+    ],
+    [
+     "check_suspicious_tld",
+     15,
+     "Top-level domain '.xyz' is frequently abused for phishing"
+    ],
+    [
+     "check_keywords",
+     10,
+     "Contains suspicious keywords: login"
+    ]
+   ],
+   "weighted": [
+    93,
+    "dangerous"
    ]
-  ]
- },
- {
-  "url": "http://scb.com.vn-ax.xyz",
-  "parsed": {
-   "original": "http://scb.com.vn-ax.xyz",
-   "scheme": "http",
-   "hostname": "scb.com.vn-ax.xyz",
-   "path": "",
-   "query": "",
-   "registered_domain": "vn-ax.xyz",
-   "domain_name": "vn-ax",
-   "suffix": "xyz",
-   "subdomain": "scb.com"
   },
-  "score": 85,
-  "level": "dangerous",
-  "reasons": [
-   [
-    "check_lookalike",
-    35
+  {
+   "url": "http://vietcomb4nk.com",
+   "parsed": {
+    "original": "http://vietcomb4nk.com",
+    "scheme": "http",
+    "hostname": "vietcomb4nk.com",
+    "path": "",
+    "query": "",
+    "registered_domain": "vietcomb4nk.com",
+    "domain_name": "vietcomb4nk",
+    "suffix": "com",
+    "subdomain": ""
+   },
+   "lookalike": [
+    40,
+    "Domain 'vietcomb4nk' closely resembles 'vietcombank' (possible impersonation)"
    ],
-   [
-    "check_fake_vn_suffix",
-    25
+   "score": 50,
+   "level": "suspicious",
+   "reasons": [
+    [
+     "check_lookalike",
+     40,
+     "Domain 'vietcomb4nk' closely resembles 'vietcombank' (possible impersonation)"
+    ],
+    [
+     "check_no_https",
+     10,
+     "Connection is not encrypted (HTTP instead of HTTPS)"
+    ]
    ],
-   [
-    "check_suspicious_tld",
-    15
-   ],
-   [
-    "check_no_https",
-    10
+   "weighted": [
+    77,
+    "dangerous"
    ]
-  ]
- },
- {
-  "url": "http://techcombank.vn-iy.life",
-  "parsed": {
-   "original": "http://techcombank.vn-iy.life",
-   "scheme": "http",
-   "hostname": "techcombank.vn-iy.life",
-   "path": "",
-   "query": "",
-   "registered_domain": "vn-iy.life",
-   "domain_name": "vn-iy",
-   "suffix": "life",
-   "subdomain": "techcombank"
   },
-  "score": 70,
-  "level": "dangerous",
-  "reasons": [
-   [
-    "check_lookalike",
-    35
+  {
+   "url": "http://vietcornbank.com",
+   "parsed": {
+    "original": "http://vietcornbank.com",
+    "scheme": "http",
+    "hostname": "vietcornbank.com",
+    "path": "",
+    "query": "",
+    "registered_domain": "vietcornbank.com",
+    "domain_name": "vietcornbank",
+    "suffix": "com",
+    "subdomain": ""
+   },
+   "lookalike": [
+    40,
+    "Domain contains 'vietcombank' but is not an official vietcombank domain"
    ],
-   [
-    "check_fake_vn_suffix",
-    25
+   "score": 50,
+   "level": "suspicious",
+   "reasons": [
+    [
+     "check_lookalike",
+     40,
+     "Domain contains 'vietcombank' but is not an official vietcombank domain"
+    ],
+    [
+     "check_no_https",
+     10,
+     "Connection is not encrypted (HTTP instead of HTTPS)"
+    ]
    ],
-   [
-    "check_no_https",
-    10
+   "weighted": [
+    77,
+    "dangerous"
    ]
-  ]
- },
- {
-  "url": "http://vcb.secure-login.top",
-  "parsed": {
-   "original": "http://vcb.secure-login.top",
-   "scheme": "http",
-   "hostname": "vcb.secure-login.top",
-   "path": "",
-   "query": "",
-   "registered_domain": "secure-login.top",
-   "domain_name": "secure-login",
-   "suffix": "top",
-   "subdomain": "vcb"
   },
-  "score": 80,
-  "level": "dangerous",
-  "reasons": [
-   [
-    "check_lookalike",
-    35
+  {
+   "url": "http://sh0pee.vn",
+   "parsed": {
+    "original": "http://sh0pee.vn",
+    "scheme": "http",
+    "hostname": "sh0pee.vn",
+    "path": "",
+    "query": "",
+    "registered_domain": "sh0pee.vn",
+    "domain_name": "sh0pee",
+    "suffix": "vn",
+    "subdomain": ""
+   },
+   "lookalike": [
+    40,
+    "Domain contains 'shopee' but is not an official shopee domain"
    ],
-   [
-    "check_keywords",
-    20
+   "score": 50,
+   "level": "suspicious",
+   "reasons": [
+    [
+     "check_lookalike",
+     40,
+     "Domain contains 'shopee' but is not an official shopee domain"
+    ],
+    [
+     "check_no_https",
+     10,
+     "Connection is not encrypted (HTTP instead of HTTPS)"
+    ]
    ],
-   [
-    "check_suspicious_tld",
-    15
-   ],
-   [
-    "check_no_https",
-    10
+   "weighted": [
+    77,
+    "dangerous"
    ]
-  ]
- },
- {
-  "url": "http://vietcombank.com.vn@evil.com",
-  "parsed": {
-   "original": "http://vietcombank.com.vn@evil.com",
-   "scheme": "http",
-   "hostname": "evil.com",
-   "path": "",
-   "query": "",
-   "registered_domain": "evil.com",
-   "domain_name": "evil",
-   "suffix": "com",
-   "subdomain": ""
   },
-  "score": 40,
-  "level": "suspicious",
-  "reasons": [
-   [
-    "check_at_symbol",
-    30
+  {
+   "url": "http://zalo-nhanqua.com",
+   "parsed": {
+    "original": "http://zalo-nhanqua.com",
+    "scheme": "http",
+    "hostname": "zalo-nhanqua.com",
+    "path": "",
+    "query": "",
+    "registered_domain": "zalo-nhanqua.com",
+    "domain_name": "zalo-nhanqua",
+    "suffix": "com",
+    "subdomain": ""
+   },
+   "lookalike": [
+    40,
+    "Domain contains 'zalo' but is not an official zalo domain"
    ],
-   [
-    "check_no_https",
-    10
+   "score": 60,
+   "level": "dangerous",
+   "reasons": [
+    [
+     "check_lookalike",
+     40,
+     "Domain contains 'zalo' but is not an official zalo domain"
+    ],
+    [
+     "check_no_https",
+     10,
+     "Connection is not encrypted (HTTP instead of HTTPS)"
+    ],
+    [
+     "check_keywords",
+     10,
+     "Contains suspicious keywords: nhanqua"
+    ]
+   ],
+   "weighted": [
+    92,
+    "dangerous"
    ]
-  ]
- },
- {
-  "url": "http://a.b.c.d.evil.com",
-  "parsed": {
-   "original": "http://a.b.c.d.evil.com",
-   "scheme": "http",
-   "hostname": "a.b.c.d.evil.com",
-   "path": "",
-   "query": "",
-   "registered_domain": "evil.com",
-   "domain_name": "evil",
-   "suffix": "com",
-   "subdomain": "a.b.c.d"
   },
-  "score": 25,
-  "level": "likely_safe",
-  "reasons": [
-   [
-    "check_many_subdomains",
-    15
+  {
+   "url": "http://zalora.com",
+   "parsed": {
+    "original": "http://zalora.com",
+    "scheme": "http",
+    "hostname": "zalora.com",
+    "path": "",
+    "query": "",
+    "registered_domain": "zalora.com",
+    "domain_name": "zalora",
+    "suffix": "com",
+    "subdomain": ""
+   },
+   "lookalike": null,
+   "score": 10,
+   "level": "likely_safe",
+   "reasons": [
+    [
+     "check_no_https",
+     10,
+     "Connection is not encrypted (HTTP instead of HTTPS)"
+    ]
    ],
-   [
-    "check_no_https",
-    10
+   "weighted": [
+    21,
+    "likely_safe"
    ]
-  ]
- },
- {
-  "url": "http://bit.ly/abc",
-  "parsed": {
-   "original": "http://bit.ly/abc",
-   "scheme": "http",
-   "hostname": "bit.ly",
-   "path": "/abc",
-   "query": "",
-   "registered_domain": "bit.ly",
-   "domain_name": "bit",
-   "suffix": "ly",
-   "subdomain": ""
   },
-  "score": 20,
-  "level": "likely_safe",
-  "reasons": [
-   [
-    "check_no_https",
-    10
+  {
+   "url": "http://acb-xacthuc.com",
+   "parsed": {
+    "original": "http://acb-xacthuc.com",
+    "scheme": "http",
+    "hostname": "acb-xacthuc.com",
+    "path": "",
+    "query": "",
+    "registered_domain": "acb-xacthuc.com",
+    "domain_name": "acb-xacthuc",
+    "suffix": "com",
+    "subdomain": ""
+   },
+   "lookalike": [
+    40,
+    "Domain contains 'acb' but is not an official acb domain"
    ],
-   [
-    "check_shortener",
-    10
+   "score": 60,
+   "level": "dangerous",
+   "reasons": [
+    [
+     "check_lookalike",
+     40,
+     "Domain contains 'acb' but is not an official acb domain"
+    ],
+    [
+     "check_no_https",
+     10,
+     "Connection is not encrypted (HTTP instead of HTTPS)"
+    ],
+    [
+     "check_keywords",
+     10,
+     "Contains suspicious keywords: xacthuc"
+    ]
+   ],
+   "weighted": [
+    92,
+    "dangerous"
    ]
-  ]
- },
- {
-  "url": "http://vaytinchap-nganhang24h.net",
-  "parsed": {
-   "original": "http://vaytinchap-nganhang24h.net",
-   "scheme": "http",
-   "hostname": "vaytinchap-nganhang24h.net",
-   "path": "",
-   "query": "",
-   "registered_domain": "vaytinchap-nganhang24h.net",
-   "domain_name": "vaytinchap-nganhang24h",
-   "suffix": "net",
-   "subdomain": ""
   },
-  "score": 30,
-  "level": "suspicious",
-  "reasons": [
-   [
-    "check_keywords",
-    20
+  {
+   "url": "http://acbs.com.vn",
+   "parsed": {
+    "original": "http://acbs.com.vn",
+    "scheme": "http",
+    "hostname": "acbs.com.vn",
+    "path": "",
+    "query": "",
+    "registered_domain": "acbs.com.vn",
+    "domain_name": "acbs",
+    "suffix": "com.vn",
+    "subdomain": ""
+   },
+   "lookalike": null,
+   "score": 10,
+   "level": "likely_safe",
+   "reasons": [
+    [
+     "check_no_https",
+     10,
+     "Connection is not encrypted (HTTP instead of HTTPS)"
+    ]
    ],
-   [
-    "check_no_https",
-    10
+   "weighted": [
+    21,
+    "likely_safe"
    ]
-  ]
- },
- {
-  "url": "http://nhanqua-tiktok.click/xacthuc-otp",
-  "parsed": {
-   "original": "http://nhanqua-tiktok.click/xacthuc-otp",
-   "scheme": "http",
-   "hostname": "nhanqua-tiktok.click",
-   "path": "/xacthuc-otp",
-   "query": "",
-   "registered_domain": "nhanqua-tiktok.click",
-   "domain_name": "nhanqua-tiktok",
-   "suffix": "click",
-   "subdomain": ""
   },
-  "score": 90,
-  "level": "dangerous",
-  "reasons": [
-   [
-    "check_lookalike",
-    40
-   ],
-   [
-    "check_keywords",
-    25
-   ],
-   [
-    "check_suspicious_tld",
-    15
-   ],
-   [
-    "check_no_https",
-    10
+  {
+   "url": "http://bidvietnam.com",
+   "parsed": {
+    "original": "http://bidvietnam.com",
+    "scheme": "http",
+    "hostname": "bidvietnam.com",
+    "path": "",
+    "query": "",
+    "registered_domain": "bidvietnam.com",
+    "domain_name": "bidvietnam",
+    "suffix": "com",
+    "subdomain": ""
+   },
+   "lookalike": null,
+   "score": 0,
+   "level": "likely_safe",
+   "reasons": [],
+   "weighted": [
+    12,
+    "likely_safe"
    ]
-  ]
- },
- {
-  "url": "https://garena.co.id",
-  "parsed": {
-   "original": "https://garena.co.id",
-   "scheme": "https",
-   "hostname": "garena.co.id",
-   "path": "",
-   "query": "",
-   "registered_domain": "garena.co.id",
-   "domain_name": "garena",
-   "suffix": "co.id",
-   "subdomain": ""
   },
-  "score": 0,
-  "level": "likely_safe",
-  "reasons": []
- },
- {
-  "url": "http://garena-lienquan.com",
-  "parsed": {
-   "original": "http://garena-lienquan.com",
-   "scheme": "http",
-   "hostname": "garena-lienquan.com",
-   "path": "",
-   "query": "",
-   "registered_domain": "garena-lienquan.com",
-   "domain_name": "garena-lienquan",
-   "suffix": "com",
-   "subdomain": ""
-  },
-  "score": 50,
-  "level": "suspicious",
-  "reasons": [
-   [
-    "check_lookalike",
-    40
+  {
+   "url": "http://scb.com.vn-ax.xyz",
+   "parsed": {
+    "original": "http://scb.com.vn-ax.xyz",
+    "scheme": "http",
+    "hostname": "scb.com.vn-ax.xyz",
+    "path": "",
+    "query": "",
+    "registered_domain": "vn-ax.xyz",
+    "domain_name": "vn-ax",
+    "suffix": "xyz",
+    "subdomain": "scb.com"
+   },
+   "lookalike": [
+    35,
+    "'scb' appears in the subdomain, but the registered domain is vn-ax.xyz"
    ],
-   [
-    "check_no_https",
-    10
+   "score": 85,
+   "level": "dangerous",
+   "reasons": [
+    [
+     "check_lookalike",
+     35,
+     "'scb' appears in the subdomain, but the registered domain is vn-ax.xyz"
+    ],
+    [
+     "check_fake_vn_suffix",
+     25,
+     "Hostname imitates a Vietnamese domain, but the real domain is vn-ax.xyz"
+    ],
+    [
+     "check_suspicious_tld",
+     15,
+     "Top-level domain '.xyz' is frequently abused for phishing"
+    ],
+    [
+     "check_no_https",
+     10,
+     "Connection is not encrypted (HTTP instead of HTTPS)"
+    ]
+   ],
+   "weighted": [
+    89,
+    "dangerous"
    ]
-  ]
- },
- {
-  "url": "http://freefire-nhanqua.top",
-  "parsed": {
-   "original": "http://freefire-nhanqua.top",
-   "scheme": "http",
-   "hostname": "freefire-nhanqua.top",
-   "path": "",
-   "query": "",
-   "registered_domain": "freefire-nhanqua.top",
-   "domain_name": "freefire-nhanqua",
-   "suffix": "top",
-   "subdomain": ""
   },
-  "score": 70,
-  "level": "dangerous",
-  "reasons": [
-   [
-    "check_lookalike",
-    35
+  {
+   "url": "http://techcombank.vn-iy.life",
+   "parsed": {
+    "original": "http://techcombank.vn-iy.life",
+    "scheme": "http",
+    "hostname": "techcombank.vn-iy.life",
+    "path": "",
+    "query": "",
+    "registered_domain": "vn-iy.life",
+    "domain_name": "vn-iy",
+    "suffix": "life",
+    "subdomain": "techcombank"
+   },
+   "lookalike": [
+    35,
+    "'techcombank' appears in the subdomain, but the registered domain is vn-iy.life"
    ],
-   [
-    "check_suspicious_tld",
-    15
+   "score": 70,
+   "level": "dangerous",
+   "reasons": [
+    [
+     "check_lookalike",
+     35,
+     "'techcombank' appears in the subdomain, but the registered domain is vn-iy.life"
+    ],
+    [
+     "check_fake_vn_suffix",
+     25,
+     "Hostname imitates a Vietnamese domain, but the real domain is vn-iy.life"
+    ],
+    [
+     "check_no_https",
+     10,
+     "Connection is not encrypted (HTTP instead of HTTPS)"
+    ]
    ],
-   [
-    "check_no_https",
-    10
-   ],
-   [
-    "check_keywords",
-    10
+   "weighted": [
+    77,
+    "dangerous"
    ]
-  ]
- },
- {
-  "url": "http://evn-credit.life",
-  "parsed": {
-   "original": "http://evn-credit.life",
-   "scheme": "http",
-   "hostname": "evn-credit.life",
-   "path": "",
-   "query": "",
-   "registered_domain": "evn-credit.life",
-   "domain_name": "evn-credit",
-   "suffix": "life",
-   "subdomain": ""
   },
-  "score": 50,
-  "level": "suspicious",
-  "reasons": [
-   [
-    "check_lookalike",
-    40
+  {
+   "url": "http://vcb.secure-login.top",
+   "parsed": {
+    "original": "http://vcb.secure-login.top",
+    "scheme": "http",
+    "hostname": "vcb.secure-login.top",
+    "path": "",
+    "query": "",
+    "registered_domain": "secure-login.top",
+    "domain_name": "secure-login",
+    "suffix": "top",
+    "subdomain": "vcb"
+   },
+   "lookalike": [
+    35,
+    "Domain uses 'vcb', an abbreviation of vietcombank, but is not an official vietcombank domain"
    ],
-   [
-    "check_no_https",
-    10
-   ]
-  ]
- },
- {
-  "url": "http://csgt-phatnguoi.com",
-  "parsed": {
-   "original": "http://csgt-phatnguoi.com",
-   "scheme": "http",
-   "hostname": "csgt-phatnguoi.com",
-   "path": "",
-   "query": "",
-   "registered_domain": "csgt-phatnguoi.com",
-   "domain_name": "csgt-phatnguoi",
-   "suffix": "com",
-   "subdomain": ""
-  },
-  "score": 50,
-  "level": "suspicious",
-  "reasons": [
-   [
-    "check_lookalike",
-    40
+   "score": 80,
+   "level": "dangerous",
+   "reasons": [
+    [
+     "check_lookalike",
+     35,
+     "Domain uses 'vcb', an abbreviation of vietcombank, but is not an official vietcombank domain"
+    ],
+    [
+     "check_keywords",
+     20,
+     "Contains suspicious keywords: login, secure"
+    ],
+    [
+     "check_suspicious_tld",
+     15,
+     "Top-level domain '.top' is frequently abused for phishing"
+    ],
+    [
+     "check_no_https",
+     10,
+     "Connection is not encrypted (HTTP instead of HTTPS)"
+    ]
    ],
-   [
-    "check_no_https",
-    10
+   "weighted": [
+    96,
+    "dangerous"
    ]
-  ]
- },
- {
-  "url": "https://locket.camera",
-  "parsed": {
-   "original": "https://locket.camera",
-   "scheme": "https",
-   "hostname": "locket.camera",
-   "path": "",
-   "query": "",
-   "registered_domain": "locket.camera",
-   "domain_name": "locket",
-   "suffix": "camera",
-   "subdomain": ""
   },
-  "score": 0,
-  "level": "likely_safe",
-  "reasons": []
- },
- {
-  "url": "http://locket.vn/android",
-  "parsed": {
-   "original": "http://locket.vn/android",
-   "scheme": "http",
-   "hostname": "locket.vn",
-   "path": "/android",
-   "query": "",
-   "registered_domain": "locket.vn",
-   "domain_name": "locket",
-   "suffix": "vn",
-   "subdomain": ""
-  },
-  "score": 50,
-  "level": "suspicious",
-  "reasons": [
-   [
-    "check_lookalike",
-    40
+  {
+   "url": "http://vietcombank.com.vn@evil.com",
+   "parsed": {
+    "original": "http://vietcombank.com.vn@evil.com",
+    "scheme": "http",
+    "hostname": "evil.com",
+    "path": "",
+    "query": "",
+    "registered_domain": "evil.com",
+    "domain_name": "evil",
+    "suffix": "com",
+    "subdomain": ""
+   },
+   "lookalike": null,
+   "score": 100,
+   "level": "dangerous",
+   "reasons": [
+    [
+     "check_blacklist",
+     100,
+     "Domain evil.com is on a phishing blocklist"
+    ],
+    [
+     "check_at_symbol",
+     30,
+     "URL contains '@' before the host, which can disguise the real domain"
+    ],
+    [
+     "check_no_https",
+     10,
+     "Connection is not encrypted (HTTP instead of HTTPS)"
+    ]
    ],
-   [
-    "check_no_https",
-    10
+   "weighted": [
+    100,
+    "dangerous"
    ]
-  ]
- },
- {
-  "url": "https://dienmayxanh.com",
-  "parsed": {
-   "original": "https://dienmayxanh.com",
-   "scheme": "https",
-   "hostname": "dienmayxanh.com",
-   "path": "",
-   "query": "",
-   "registered_domain": "dienmayxanh.com",
-   "domain_name": "dienmayxanh",
-   "suffix": "com",
-   "subdomain": ""
   },
-  "score": 0,
-  "level": "likely_safe",
-  "reasons": []
- },
- {
-  "url": "http://baohanhdienmayxanh.com",
-  "parsed": {
-   "original": "http://baohanhdienmayxanh.com",
-   "scheme": "http",
-   "hostname": "baohanhdienmayxanh.com",
-   "path": "",
-   "query": "",
-   "registered_domain": "baohanhdienmayxanh.com",
-   "domain_name": "baohanhdienmayxanh",
-   "suffix": "com",
-   "subdomain": ""
-  },
-  "score": 50,
-  "level": "suspicious",
-  "reasons": [
-   [
-    "check_lookalike",
-    40
+  {
+   "url": "http://a.b.c.d.evil.com",
+   "parsed": {
+    "original": "http://a.b.c.d.evil.com",
+    "scheme": "http",
+    "hostname": "a.b.c.d.evil.com",
+    "path": "",
+    "query": "",
+    "registered_domain": "evil.com",
+    "domain_name": "evil",
+    "suffix": "com",
+    "subdomain": "a.b.c.d"
+   },
+   "lookalike": null,
+   "score": 100,
+   "level": "dangerous",
+   "reasons": [
+    [
+     "check_blacklist",
+     100,
+     "Domain evil.com is on a phishing blocklist"
+    ],
+    [
+     "check_many_subdomains",
+     15,
+     "Excessive number of subdomains (a.b.c.d)"
+    ],
+    [
+     "check_no_https",
+     10,
+     "Connection is not encrypted (HTTP instead of HTTPS)"
+    ]
    ],
-   [
-    "check_no_https",
-    10
+   "weighted": [
+    100,
+    "dangerous"
    ]
-  ]
- },
- {
-  "url": "http://vietsbank.com",
-  "parsed": {
-   "original": "http://vietsbank.com",
-   "scheme": "http",
-   "hostname": "vietsbank.com",
-   "path": "",
-   "query": "",
-   "registered_domain": "vietsbank.com",
-   "domain_name": "vietsbank",
-   "suffix": "com",
-   "subdomain": ""
   },
-  "score": 50,
-  "level": "suspicious",
-  "reasons": [
-   [
-    "check_lookalike",
-    40
+  {
+   "url": "http://bit.ly/abc",
+   "parsed": {
+    "original": "http://bit.ly/abc",
+    "scheme": "http",
+    "hostname": "bit.ly",
+    "path": "/abc",
+    "query": "",
+    "registered_domain": "bit.ly",
+    "domain_name": "bit",
+    "suffix": "ly",
+    "subdomain": ""
+   },
+   "lookalike": null,
+   "score": 100,
+   "level": "dangerous",
+   "reasons": [
+    [
+     "check_blacklist",
+     100,
+     "URL is on a list of reported phishing pages (OpenPhish)"
+    ],
+    [
+     "check_no_https",
+     10,
+     "Connection is not encrypted (HTTP instead of HTTPS)"
+    ],
+    [
+     "check_shortener",
+     10,
+     "URL shortener hides the final destination"
+    ]
    ],
-   [
-    "check_no_https",
-    10
+   "weighted": [
+    100,
+    "dangerous"
    ]
-  ]
- },
- {
-  "url": "https://www.google.com/search?q=vietcombank",
-  "parsed": {
-   "original": "https://www.google.com/search?q=vietcombank",
-   "scheme": "https",
-   "hostname": "www.google.com",
-   "path": "/search",
-   "query": "q=vietcombank",
-   "registered_domain": "google.com",
-   "domain_name": "google",
-   "suffix": "com",
-   "subdomain": "www"
   },
-  "score": 0,
-  "level": "likely_safe",
-  "reasons": []
- },
- {
-  "url": "http://example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  "parsed": {
-   "original": "http://example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-   "scheme": "http",
-   "hostname": "example.com",
-   "path": "/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-   "query": "",
-   "registered_domain": "example.com",
-   "domain_name": "example",
-   "suffix": "com",
-   "subdomain": ""
-  },
-  "score": 20,
-  "level": "likely_safe",
-  "reasons": [
-   [
-    "check_no_https",
-    10
+  {
+   "url": "http://vaytinchap-nganhang24h.net",
+   "parsed": {
+    "original": "http://vaytinchap-nganhang24h.net",
+    "scheme": "http",
+    "hostname": "vaytinchap-nganhang24h.net",
+    "path": "",
+    "query": "",
+    "registered_domain": "vaytinchap-nganhang24h.net",
+    "domain_name": "vaytinchap-nganhang24h",
+    "suffix": "net",
+    "subdomain": ""
+   },
+   "lookalike": null,
+   "score": 30,
+   "level": "suspicious",
+   "reasons": [
+    [
+     "check_keywords",
+     20,
+     "Contains suspicious keywords: nganhang, tinchap"
+    ],
+    [
+     "check_no_https",
+     10,
+     "Connection is not encrypted (HTTP instead of HTTPS)"
+    ]
    ],
-   [
-    "check_long_url",
-    10
+   "weighted": [
+    48,
+    "suspicious"
    ]
-  ]
- }
-]
+  },
+  {
+   "url": "http://nhanqua-tiktok.click/xacthuc-otp",
+   "parsed": {
+    "original": "http://nhanqua-tiktok.click/xacthuc-otp",
+    "scheme": "http",
+    "hostname": "nhanqua-tiktok.click",
+    "path": "/xacthuc-otp",
+    "query": "",
+    "registered_domain": "nhanqua-tiktok.click",
+    "domain_name": "nhanqua-tiktok",
+    "suffix": "click",
+    "subdomain": ""
+   },
+   "lookalike": [
+    40,
+    "Domain contains 'tiktok' but is not an official tiktok domain"
+   ],
+   "score": 90,
+   "level": "dangerous",
+   "reasons": [
+    [
+     "check_lookalike",
+     40,
+     "Domain contains 'tiktok' but is not an official tiktok domain"
+    ],
+    [
+     "check_keywords",
+     25,
+     "Contains suspicious keywords: xacthuc, nhanqua, otp"
+    ],
+    [
+     "check_suspicious_tld",
+     15,
+     "Top-level domain '.click' is frequently abused for phishing"
+    ],
+    [
+     "check_no_https",
+     10,
+     "Connection is not encrypted (HTTP instead of HTTPS)"
+    ]
+   ],
+   "weighted": [
+    96,
+    "dangerous"
+   ]
+  },
+  {
+   "url": "https://garena.co.id",
+   "parsed": {
+    "original": "https://garena.co.id",
+    "scheme": "https",
+    "hostname": "garena.co.id",
+    "path": "",
+    "query": "",
+    "registered_domain": "garena.co.id",
+    "domain_name": "garena",
+    "suffix": "co.id",
+    "subdomain": ""
+   },
+   "lookalike": null,
+   "score": 0,
+   "level": "likely_safe",
+   "reasons": [],
+   "weighted": [
+    12,
+    "likely_safe"
+   ]
+  },
+  {
+   "url": "http://garena-lienquan.com",
+   "parsed": {
+    "original": "http://garena-lienquan.com",
+    "scheme": "http",
+    "hostname": "garena-lienquan.com",
+    "path": "",
+    "query": "",
+    "registered_domain": "garena-lienquan.com",
+    "domain_name": "garena-lienquan",
+    "suffix": "com",
+    "subdomain": ""
+   },
+   "lookalike": [
+    40,
+    "Domain contains 'garena' but is not an official garena domain"
+   ],
+   "score": 50,
+   "level": "suspicious",
+   "reasons": [
+    [
+     "check_lookalike",
+     40,
+     "Domain contains 'garena' but is not an official garena domain"
+    ],
+    [
+     "check_no_https",
+     10,
+     "Connection is not encrypted (HTTP instead of HTTPS)"
+    ]
+   ],
+   "weighted": [
+    77,
+    "dangerous"
+   ]
+  },
+  {
+   "url": "http://freefire-nhanqua.top",
+   "parsed": {
+    "original": "http://freefire-nhanqua.top",
+    "scheme": "http",
+    "hostname": "freefire-nhanqua.top",
+    "path": "",
+    "query": "",
+    "registered_domain": "freefire-nhanqua.top",
+    "domain_name": "freefire-nhanqua",
+    "suffix": "top",
+    "subdomain": ""
+   },
+   "lookalike": [
+    35,
+    "Domain uses 'freefire', an abbreviation of garena, but is not an official garena domain"
+   ],
+   "score": 100,
+   "level": "dangerous",
+   "reasons": [
+    [
+     "check_blacklist",
+     100,
+     "Domain freefire-nhanqua.top is on a phishing blocklist"
+    ],
+    [
+     "check_lookalike",
+     35,
+     "Domain uses 'freefire', an abbreviation of garena, but is not an official garena domain"
+    ],
+    [
+     "check_suspicious_tld",
+     15,
+     "Top-level domain '.top' is frequently abused for phishing"
+    ],
+    [
+     "check_no_https",
+     10,
+     "Connection is not encrypted (HTTP instead of HTTPS)"
+    ],
+    [
+     "check_keywords",
+     10,
+     "Contains suspicious keywords: nhanqua"
+    ]
+   ],
+   "weighted": [
+    100,
+    "dangerous"
+   ]
+  },
+  {
+   "url": "http://evn-credit.life",
+   "parsed": {
+    "original": "http://evn-credit.life",
+    "scheme": "http",
+    "hostname": "evn-credit.life",
+    "path": "",
+    "query": "",
+    "registered_domain": "evn-credit.life",
+    "domain_name": "evn-credit",
+    "suffix": "life",
+    "subdomain": ""
+   },
+   "lookalike": [
+    40,
+    "Domain contains 'evn' but is not an official evn domain"
+   ],
+   "score": 50,
+   "level": "suspicious",
+   "reasons": [
+    [
+     "check_lookalike",
+     40,
+     "Domain contains 'evn' but is not an official evn domain"
+    ],
+    [
+     "check_no_https",
+     10,
+     "Connection is not encrypted (HTTP instead of HTTPS)"
+    ]
+   ],
+   "weighted": [
+    77,
+    "dangerous"
+   ]
+  },
+  {
+   "url": "http://csgt-phatnguoi.com",
+   "parsed": {
+    "original": "http://csgt-phatnguoi.com",
+    "scheme": "http",
+    "hostname": "csgt-phatnguoi.com",
+    "path": "",
+    "query": "",
+    "registered_domain": "csgt-phatnguoi.com",
+    "domain_name": "csgt-phatnguoi",
+    "suffix": "com",
+    "subdomain": ""
+   },
+   "lookalike": [
+    40,
+    "Domain contains 'csgt' but is not an official csgt domain"
+   ],
+   "score": 50,
+   "level": "suspicious",
+   "reasons": [
+    [
+     "check_lookalike",
+     40,
+     "Domain contains 'csgt' but is not an official csgt domain"
+    ],
+    [
+     "check_no_https",
+     10,
+     "Connection is not encrypted (HTTP instead of HTTPS)"
+    ]
+   ],
+   "weighted": [
+    77,
+    "dangerous"
+   ]
+  },
+  {
+   "url": "https://locket.camera",
+   "parsed": {
+    "original": "https://locket.camera",
+    "scheme": "https",
+    "hostname": "locket.camera",
+    "path": "",
+    "query": "",
+    "registered_domain": "locket.camera",
+    "domain_name": "locket",
+    "suffix": "camera",
+    "subdomain": ""
+   },
+   "lookalike": null,
+   "score": 0,
+   "level": "likely_safe",
+   "reasons": [],
+   "weighted": [
+    12,
+    "likely_safe"
+   ]
+  },
+  {
+   "url": "http://locket.vn/android",
+   "parsed": {
+    "original": "http://locket.vn/android",
+    "scheme": "http",
+    "hostname": "locket.vn",
+    "path": "/android",
+    "query": "",
+    "registered_domain": "locket.vn",
+    "domain_name": "locket",
+    "suffix": "vn",
+    "subdomain": ""
+   },
+   "lookalike": [
+    40,
+    "Domain contains 'locket' but is not an official locket domain"
+   ],
+   "score": 50,
+   "level": "suspicious",
+   "reasons": [
+    [
+     "check_lookalike",
+     40,
+     "Domain contains 'locket' but is not an official locket domain"
+    ],
+    [
+     "check_no_https",
+     10,
+     "Connection is not encrypted (HTTP instead of HTTPS)"
+    ]
+   ],
+   "weighted": [
+    77,
+    "dangerous"
+   ]
+  },
+  {
+   "url": "https://dienmayxanh.com",
+   "parsed": {
+    "original": "https://dienmayxanh.com",
+    "scheme": "https",
+    "hostname": "dienmayxanh.com",
+    "path": "",
+    "query": "",
+    "registered_domain": "dienmayxanh.com",
+    "domain_name": "dienmayxanh",
+    "suffix": "com",
+    "subdomain": ""
+   },
+   "lookalike": null,
+   "score": 0,
+   "level": "likely_safe",
+   "reasons": [],
+   "weighted": [
+    12,
+    "likely_safe"
+   ]
+  },
+  {
+   "url": "http://baohanhdienmayxanh.com",
+   "parsed": {
+    "original": "http://baohanhdienmayxanh.com",
+    "scheme": "http",
+    "hostname": "baohanhdienmayxanh.com",
+    "path": "",
+    "query": "",
+    "registered_domain": "baohanhdienmayxanh.com",
+    "domain_name": "baohanhdienmayxanh",
+    "suffix": "com",
+    "subdomain": ""
+   },
+   "lookalike": [
+    40,
+    "Domain contains 'dienmayxanh' but is not an official dienmayxanh domain"
+   ],
+   "score": 50,
+   "level": "suspicious",
+   "reasons": [
+    [
+     "check_lookalike",
+     40,
+     "Domain contains 'dienmayxanh' but is not an official dienmayxanh domain"
+    ],
+    [
+     "check_no_https",
+     10,
+     "Connection is not encrypted (HTTP instead of HTTPS)"
+    ]
+   ],
+   "weighted": [
+    77,
+    "dangerous"
+   ]
+  },
+  {
+   "url": "http://vietsbank.com",
+   "parsed": {
+    "original": "http://vietsbank.com",
+    "scheme": "http",
+    "hostname": "vietsbank.com",
+    "path": "",
+    "query": "",
+    "registered_domain": "vietsbank.com",
+    "domain_name": "vietsbank",
+    "suffix": "com",
+    "subdomain": ""
+   },
+   "lookalike": [
+    40,
+    "Domain 'vietsbank' closely resembles 'vietbank' (possible impersonation)"
+   ],
+   "score": 10,
+   "level": "likely_safe",
+   "reasons": [
+    [
+     "check_no_https",
+     10,
+     "Connection is not encrypted (HTTP instead of HTTPS)"
+    ]
+   ],
+   "weighted": [
+    21,
+    "likely_safe"
+   ]
+  },
+  {
+   "url": "https://www.google.com/search?q=vietcombank",
+   "parsed": {
+    "original": "https://www.google.com/search?q=vietcombank",
+    "scheme": "https",
+    "hostname": "www.google.com",
+    "path": "/search",
+    "query": "q=vietcombank",
+    "registered_domain": "google.com",
+    "domain_name": "google",
+    "suffix": "com",
+    "subdomain": "www"
+   },
+   "lookalike": null,
+   "score": 0,
+   "level": "likely_safe",
+   "reasons": [],
+   "weighted": [
+    12,
+    "likely_safe"
+   ]
+  },
+  {
+   "url": "http://example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "parsed": {
+    "original": "http://example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "scheme": "http",
+    "hostname": "example.com",
+    "path": "/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "query": "",
+    "registered_domain": "example.com",
+    "domain_name": "example",
+    "suffix": "com",
+    "subdomain": ""
+   },
+   "lookalike": null,
+   "score": 20,
+   "level": "likely_safe",
+   "reasons": [
+    [
+     "check_no_https",
+     10,
+     "Connection is not encrypted (HTTP instead of HTTPS)"
+    ],
+    [
+     "check_long_url",
+     10,
+     "URL is unusually long (139 characters)"
+    ]
+   ],
+   "weighted": [
+    21,
+    "likely_safe"
+   ]
+  },
+  {
+   "url": "http://evil.com/login",
+   "parsed": {
+    "original": "http://evil.com/login",
+    "scheme": "http",
+    "hostname": "evil.com",
+    "path": "/login",
+    "query": "",
+    "registered_domain": "evil.com",
+    "domain_name": "evil",
+    "suffix": "com",
+    "subdomain": ""
+   },
+   "lookalike": null,
+   "score": 100,
+   "level": "dangerous",
+   "reasons": [
+    [
+     "check_blacklist",
+     100,
+     "Domain evil.com is on a phishing blocklist"
+    ],
+    [
+     "check_no_https",
+     10,
+     "Connection is not encrypted (HTTP instead of HTTPS)"
+    ],
+    [
+     "check_keywords",
+     10,
+     "Contains suspicious keywords: login"
+    ]
+   ],
+   "weighted": [
+    100,
+    "dangerous"
+   ]
+  },
+  {
+   "url": "http://bit.ly/abc?utm=1",
+   "parsed": {
+    "original": "http://bit.ly/abc?utm=1",
+    "scheme": "http",
+    "hostname": "bit.ly",
+    "path": "/abc",
+    "query": "utm=1",
+    "registered_domain": "bit.ly",
+    "domain_name": "bit",
+    "suffix": "ly",
+    "subdomain": ""
+   },
+   "lookalike": null,
+   "score": 100,
+   "level": "dangerous",
+   "reasons": [
+    [
+     "check_blacklist",
+     100,
+     "URL is on a list of reported phishing pages (OpenPhish)"
+    ],
+    [
+     "check_no_https",
+     10,
+     "Connection is not encrypted (HTTP instead of HTTPS)"
+    ],
+    [
+     "check_shortener",
+     10,
+     "URL shortener hides the final destination"
+    ]
+   ],
+   "weighted": [
+    100,
+    "dangerous"
+   ]
+  },
+  {
+   "url": "http://vietcombank.zalora.com",
+   "parsed": {
+    "original": "http://vietcombank.zalora.com",
+    "scheme": "http",
+    "hostname": "vietcombank.zalora.com",
+    "path": "",
+    "query": "",
+    "registered_domain": "zalora.com",
+    "domain_name": "zalora",
+    "suffix": "com",
+    "subdomain": "vietcombank"
+   },
+   "lookalike": [
+    35,
+    "'vietcombank' appears in the subdomain, but the registered domain is zalora.com"
+   ],
+   "score": 45,
+   "level": "suspicious",
+   "reasons": [
+    [
+     "check_lookalike",
+     35,
+     "'vietcombank' appears in the subdomain, but the registered domain is zalora.com"
+    ],
+    [
+     "check_no_https",
+     10,
+     "Connection is not encrypted (HTTP instead of HTTPS)"
+    ]
+   ],
+   "weighted": [
+    77,
+    "dangerous"
+   ]
+  },
+  {
+   "url": "http://vcb.zalora.com",
+   "parsed": {
+    "original": "http://vcb.zalora.com",
+    "scheme": "http",
+    "hostname": "vcb.zalora.com",
+    "path": "",
+    "query": "",
+    "registered_domain": "zalora.com",
+    "domain_name": "zalora",
+    "suffix": "com",
+    "subdomain": "vcb"
+   },
+   "lookalike": [
+    35,
+    "Domain uses 'vcb', an abbreviation of vietcombank, but is not an official vietcombank domain"
+   ],
+   "score": 45,
+   "level": "suspicious",
+   "reasons": [
+    [
+     "check_lookalike",
+     35,
+     "Domain uses 'vcb', an abbreviation of vietcombank, but is not an official vietcombank domain"
+    ],
+    [
+     "check_no_https",
+     10,
+     "Connection is not encrypted (HTTP instead of HTTPS)"
+    ]
+   ],
+   "weighted": [
+    77,
+    "dangerous"
+   ]
+  },
+  {
+   "url": "http://[::ffff:1.2.3.4]/",
+   "parsed": {
+    "original": "http://[::ffff:1.2.3.4]/",
+    "scheme": "http",
+    "hostname": "::ffff:1.2.3.4",
+    "path": "/",
+    "query": "",
+    "registered_domain": "::ffff:1.2.3.4",
+    "domain_name": "::ffff:1.2.3.4",
+    "suffix": "",
+    "subdomain": ""
+   },
+   "lookalike": null,
+   "score": 40,
+   "level": "suspicious",
+   "reasons": [
+    [
+     "check_ip_host",
+     30,
+     "URL uses a raw IP address instead of a domain name"
+    ],
+    [
+     "check_no_https",
+     10,
+     "Connection is not encrypted (HTTP instead of HTTPS)"
+    ]
+   ],
+   "weighted": [
+    21,
+    "likely_safe"
+   ]
+  },
+  {
+   "url": "http://[fe80::1%25eth0]/",
+   "parsed": {
+    "original": "http://[fe80::1%25eth0]/",
+    "scheme": "http",
+    "hostname": "fe80::1%25eth0",
+    "path": "/",
+    "query": "",
+    "registered_domain": "fe80::1%25eth0",
+    "domain_name": "fe80",
+    "suffix": "",
+    "subdomain": ""
+   },
+   "lookalike": null,
+   "score": 40,
+   "level": "suspicious",
+   "reasons": [
+    [
+     "check_ip_host",
+     30,
+     "URL uses a raw IP address instead of a domain name"
+    ],
+    [
+     "check_no_https",
+     10,
+     "Connection is not encrypted (HTTP instead of HTTPS)"
+    ]
+   ],
+   "weighted": [
+    21,
+    "likely_safe"
+   ]
+  },
+  {
+   "url": "http://01.2.3.4/",
+   "parsed": {
+    "original": "http://01.2.3.4/",
+    "scheme": "http",
+    "hostname": "01.2.3.4",
+    "path": "/",
+    "query": "",
+    "registered_domain": "01.2.3.4",
+    "domain_name": "4",
+    "suffix": "",
+    "subdomain": "01.2.3"
+   },
+   "lookalike": null,
+   "score": 25,
+   "level": "likely_safe",
+   "reasons": [
+    [
+     "check_many_subdomains",
+     15,
+     "Excessive number of subdomains (01.2.3)"
+    ],
+    [
+     "check_no_https",
+     10,
+     "Connection is not encrypted (HTTP instead of HTTPS)"
+    ]
+   ],
+   "weighted": [
+    21,
+    "likely_safe"
+   ]
+  },
+  {
+   "url": "http://1.2.3.256/",
+   "parsed": {
+    "original": "http://1.2.3.256/",
+    "scheme": "http",
+    "hostname": "1.2.3.256",
+    "path": "/",
+    "query": "",
+    "registered_domain": "1.2.3.256",
+    "domain_name": "256",
+    "suffix": "",
+    "subdomain": "1.2.3"
+   },
+   "lookalike": null,
+   "score": 25,
+   "level": "likely_safe",
+   "reasons": [
+    [
+     "check_many_subdomains",
+     15,
+     "Excessive number of subdomains (1.2.3)"
+    ],
+    [
+     "check_no_https",
+     10,
+     "Connection is not encrypted (HTTP instead of HTTPS)"
+    ]
+   ],
+   "weighted": [
+    21,
+    "likely_safe"
+   ]
+  },
+  {
+   "url": "http://straße.de",
+   "parsed": {
+    "original": "http://straße.de",
+    "scheme": "http",
+    "hostname": "strasse.de",
+    "path": "",
+    "query": "",
+    "registered_domain": "strasse.de",
+    "domain_name": "strasse",
+    "suffix": "de",
+    "subdomain": ""
+   },
+   "lookalike": null,
+   "score": 10,
+   "level": "likely_safe",
+   "reasons": [
+    [
+     "check_no_https",
+     10,
+     "Connection is not encrypted (HTTP instead of HTTPS)"
+    ]
+   ],
+   "weighted": [
+    21,
+    "likely_safe"
+   ]
+  },
+  {
+   "url": "http://xn--80ak6aa92evietcombank.com",
+   "parsed": {
+    "original": "http://xn--80ak6aa92evietcombank.com",
+    "scheme": "http",
+    "hostname": "xn--80ak6aa92evietcombank.com",
+    "path": "",
+    "query": "",
+    "registered_domain": "xn--80ak6aa92evietcombank.com",
+    "domain_name": "xn--80ak6aa92evietcombank",
+    "suffix": "com",
+    "subdomain": ""
+   },
+   "lookalike": [
+    40,
+    "Domain contains 'vietcombank' but is not an official vietcombank domain"
+   ],
+   "score": 75,
+   "level": "dangerous",
+   "reasons": [
+    [
+     "check_lookalike",
+     40,
+     "Domain contains 'vietcombank' but is not an official vietcombank domain"
+    ],
+    [
+     "check_punycode",
+     25,
+     "Hostname contains punycode (xn--), which may impersonate Latin characters"
+    ],
+    [
+     "check_no_https",
+     10,
+     "Connection is not encrypted (HTTP instead of HTTPS)"
+    ]
+   ],
+   "weighted": [
+    77,
+    "dangerous"
+   ]
+  },
+  {
+   "url": "foo://x.com/a;xacthuc",
+   "parsed": {
+    "original": "foo://x.com/a;xacthuc",
+    "scheme": "foo",
+    "hostname": "x.com",
+    "path": "/a;xacthuc",
+    "query": "",
+    "registered_domain": "x.com",
+    "domain_name": "x",
+    "suffix": "com",
+    "subdomain": ""
+   },
+   "lookalike": null,
+   "score": 10,
+   "level": "likely_safe",
+   "reasons": [
+    [
+     "check_keywords",
+     10,
+     "Contains suspicious keywords: xacthuc"
+    ]
+   ],
+   "weighted": [
+    31,
+    "likely_safe"
+   ]
+  },
+  {
+   "url": "http://[fe80::1%25ETH0]/",
+   "parsed": {
+    "original": "http://[fe80::1%25ETH0]/",
+    "scheme": "http",
+    "hostname": "fe80::1%25eth0",
+    "path": "/",
+    "query": "",
+    "registered_domain": "fe80::1%25eth0",
+    "domain_name": "fe80",
+    "suffix": "",
+    "subdomain": ""
+   },
+   "lookalike": null,
+   "score": 40,
+   "level": "suspicious",
+   "reasons": [
+    [
+     "check_ip_host",
+     30,
+     "URL uses a raw IP address instead of a domain name"
+    ],
+    [
+     "check_no_https",
+     10,
+     "Connection is not encrypted (HTTP instead of HTTPS)"
+    ]
+   ],
+   "weighted": [
+    21,
+    "likely_safe"
+   ]
+  }
+ ]
+}

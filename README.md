@@ -6,7 +6,7 @@
 
 A phishing link detector aimed at scams that target Vietnamese users: fake bank, e-wallet and e-commerce domains such as `vietcombank-xacthuc.com`, `sh0pee.vn` or `mоmо.vn` (with a Cyrillic `о`).
 
-Every verdict comes with the rules that fired and why, and every change to the rules is measured against a labelled dataset before it is kept. The core runs on Python's standard library plus `tldextract`; a Chrome extension that runs the same rules in the browser is planned (see [Roadmap](#roadmap)).
+Every verdict comes with the rules that fired and why, and every change to the rules is measured against a labelled dataset before it is kept. The core runs on Python's standard library plus `tldextract`; a Chrome extension runs the same rules in the browser: its JavaScript port of the URL rules gives the same result as Python on every one of 333,052 local URLs (see [Roadmap](#roadmap)).
 
 > **Status (November 2026):** URL rules, measurement, reputation checks, SOC alerts and the production API are done. Page analysis runs on the server on what the extension reads, and is measured every day on hand-labelled Vietnamese phishing. The browser extension and the public release are in progress.
 
@@ -69,7 +69,7 @@ page as the browser rendered it (opt-in: yellow URLs or new domains)
                   └─► server: page rules + AI (hostname, never the URL)
 ```
 
-**Parsing.** URLs are split with the Public Suffix List, read from a committed copy (`data/public_suffix_list.dat`, refreshed by hand with `python -m scripts.update_psl`, never fetched at run time) that the extension reads too, so that `login.vietcombank.com.vn.evil.xyz` resolves to `evil.xyz`, and user sites on shared hosting (`evil.github.io`) are not merged into the platform domain. Unicode hostnames are converted to punycode, as browsers do.
+**Parsing.** URLs are split with the Public Suffix List, read from a committed copy (`data/public_suffix_list.dat`, refreshed by hand with `python -m scripts.update_psl`, never fetched at run time) that the extension reads too, so that `login.vietcombank.com.vn.evil.xyz` resolves to `evil.xyz`, and user sites on shared hosting (`evil.github.io`) are not merged into the platform domain. Unicode hostnames are converted to punycode with IDNA 2003 (Python's `idna` codec), and the extension does exactly the same.
 
 **Rules.** Each rule returns `(points, reason)` or nothing.
 
@@ -180,6 +180,7 @@ PhishFinder/
 │   ├── measure_pages.py    page analysis on live pages, run in a virtual machine
 │   ├── update_psl.py       refresh the Public Suffix List shared with the extension
 │   ├── export_vectors.py   test vectors the JavaScript port must reproduce
+│   ├── export_stringprep.py  Python's IDNA tables for the extension (extension/src/stringprep.js)
 │   └── evaluate_phishvn.py measurement on Vietnamese phishing (PhishVN)
 ├── data/
 │   ├── public_suffix_list.dat  Public Suffix List shared by Python and the extension
@@ -189,7 +190,7 @@ PhishFinder/
 │       ├── benign_vn.txt   153 hand-checked sites, mostly Vietnamese
 │       └── tranco_id.txt   Tranco list ID used for the published numbers
 ├── tests/                  352 pytest tests; the network is blocked in every test
-├── extension/              JavaScript port (src/), checked against the Python test vectors (test/)
+├── extension/              JavaScript port of the URL rules (src/), checked against the Python test vectors (test/)
 ├── .github/                CI on Python 3.12 and 3.14, coverage, Dependabot
 ├── note.md                 design decisions, limitations, results log
 └── README.md
@@ -200,7 +201,7 @@ PhishFinder/
 ## Roadmap
 
 1. **Page analysis:** rules, a prompt-injection-resistant AI layer and the opt-in endpoint that takes what the extension read are done, and measured daily on live Vietnamese phishing. A rule that needs no brand list (a sensitive field on a domain under 180 days old) is in. Next: weights learned with the server signals, the AI's own brand guess on new domains, and later official titles collected from NCSC-certified sites.
-2. **Chrome extension:** the same rules in JavaScript, verified against Python test vectors; private beta, then Chrome Web Store.
+2. **Chrome extension:** the URL rules, the brand checks and the scorer are ported to JavaScript and give the same result as Python on every local URL (checked in CI with test vectors). Next: the extension itself (lists bundled at build time, page reading, the server calls), a private beta, then the Chrome Web Store.
 3. **Later:** email header analysis (SPF, DKIM, DMARC) for analysts, Certificate Transparency monitoring.
 
 ## Data credits
