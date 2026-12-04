@@ -1,0 +1,8 @@
+{
+    "manifest_version": 3,
+    "name": "PhishFinder",
+    "version": "0.1.0",
+    "description": "Detects and warns about phishing and scam websites targeting Vietnamese users.",
+    "permissions": ["webNavigation", "storage"],
+    "background": { "service_worker": "background.js", "type": "module" }
+}

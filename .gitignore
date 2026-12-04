@@ -233,3 +233,4 @@ data/eval/pages.csv
 # Extension build
 extension/node_modules/
 extension/dist/
+extension/data/
