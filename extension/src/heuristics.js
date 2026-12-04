@@ -1,5 +1,5 @@
 // URL rules that give the same result as app/heuristics.py. Each check returns
-// [points, reason] or null.
+// [points, reason], [points, reason, params] or null; params holds details the UI shows in plain words.
 
 const SUSPICIOUS_TLDS = new Set(["xyz", "top", "click", "icu", "buzz", "cfd", "sbs", "shop", "online", "site", "live", "vip"]);
 
@@ -101,7 +101,7 @@ export function checkManySubdomains(u) {
 
 export function checkSuspiciousTld(u) {
     if (SUSPICIOUS_TLDS.has(u.suffix)) {
-        return [15, `Top-level domain '.${u.suffix}' is frequently abused for phishing`];
+        return [15, `Top-level domain '.${u.suffix}' is frequently abused for phishing`, { suffix: u.suffix }];
     }
     return null;
 }
@@ -137,6 +137,13 @@ export function checkPunycode(u) {
         return [25, "Hostname contains punycode (xn--), which may impersonate Latin characters"];
     }
     return null;
+}
+
+// to_finding in Python: a check's result as a reason object; params only when the check gave them
+export function toFinding(rule, result) {
+    const finding = { rule, points: result[0], reason: result[1] };
+    if (result.length > 2) finding.params = result[2];
+    return finding;
 }
 
 // Same order and same rule names as ALL_CHECKS in Python: the names are the keys of the learned weights

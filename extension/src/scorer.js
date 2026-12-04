@@ -3,7 +3,7 @@
 // Two modes:
 // - no learned model: add the hand-written points
 // - a learned model (data/weights.json): logistic regression on the fired rules, score = P(phishing)
-import { ALL_CHECKS } from "./heuristics.js";
+import { ALL_CHECKS, toFinding } from "./heuristics.js";
 import { checkBlacklist, isAllowlisted, isVerified } from "./lists.js";
 import { checkLookalike } from "./lookalike.js";
 import { parseUrl } from "./parse.js";
@@ -41,11 +41,11 @@ export function runRules(u, ctx) {
     const findings = [];
     for (const [rule, check] of ALL_CHECKS) {
         const result = check(u);
-        if (result) findings.push({ rule, points: result[0], reason: result[1] });
+        if (result) findings.push(toFinding(rule, result));
     }
     // Popular (allowlisted) domains skip the lookalike checks on their own name only
     const result = checkLookalike(u, ctx.brands, !isAllowlisted(u.registered_domain, ctx.lists));
-    if (result) findings.push({ rule: "check_lookalike", points: result[0], reason: result[1] });
+    if (result) findings.push(toFinding("check_lookalike", result));
     return findings;
 }
 

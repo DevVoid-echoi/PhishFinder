@@ -1,8 +1,9 @@
 {
     "manifest_version": 3,
-    "name": "PhishFinder",
+    "name": "__MSG_appName__",
     "version": "0.1.0",
-    "description": "Detects and warns about phishing and scam websites targeting Vietnamese users.",
+    "description": "__MSG_appDesc__",
+    "default_locale": "vi",
     "permissions": ["webNavigation", "storage"],
     "background": { "service_worker": "background.js", "type": "module" }
 }

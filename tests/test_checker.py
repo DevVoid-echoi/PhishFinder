@@ -9,6 +9,18 @@ def rules_of(link):
     return {r["rule"] for r in analyze(link, use_blacklist=False)["reasons"]}
 
 
+def params_of(link, rule):
+    return next(r.get("params") for r in analyze(link, use_blacklist=False)["reasons"] if r["rule"] == rule)
+
+
+def test_reasons_carry_the_details_the_extension_shows():
+    assert params_of("http://vietcombank-xacthuc.com", "check_lookalike") == {"brand": "vietcombank"}
+    assert params_of("http://vcb.secure-login.top", "check_lookalike") == {"brand": "vietcombank"}
+    assert params_of("http://vcb.secure-login.top", "check_suspicious_tld") == {"suffix": "top"}
+    # Rules without details add no params key
+    assert params_of("http://vcb.secure-login.top", "check_no_https") is None
+
+
 def test_vn_domain():
     u = parse_url("https://ebank.vietcombank.com.vn/login")
     assert u.registered_domain == "vietcombank.com.vn"
