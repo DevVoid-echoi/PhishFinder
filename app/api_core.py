@@ -10,7 +10,7 @@ import threading
 import time
 from urllib.parse import urlsplit
 
-from app.heuristics import SHORTENERS
+from app.heuristics import SHORTENERS, to_finding
 from app.parser import parse_url
 
 log = logging.getLogger("phishfinder")
@@ -97,7 +97,7 @@ class TTLCache:
             self._data[key] = (self.clock(), value)
 
 def domain_reputation(host: str, age_fn, tls_fn, cache: TTLCache, age_cache: TTLCache) -> dict:
-    """age_fn(registered_domain) and tls_fn(host) return (points, reason) or None.
+    """age_fn(registered_domain) and tls_fn(host) return (points, reason), (points, reason, params) or None.
 
     Domain age is cached per registered domain (one RDAP lookup serves every subdomain);
     the full result is cached per host.
@@ -109,7 +109,7 @@ def domain_reputation(host: str, age_fn, tls_fn, cache: TTLCache, age_cache: TTL
     reasons = []
     for rule, hit in (("domain_age", domain_age(registered, age_fn, age_cache)), ("tls", _safe("tls", tls_fn, host))):
         if hit:
-            reasons.append({"rule": rule, "points": hit[0], "reason": hit[1]})
+            reasons.append(to_finding(rule, hit))
     result = {"host": host, "domain": registered, "reasons": reasons}
     cache.set(host, result)
     return {**result, "cached": False}

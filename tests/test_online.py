@@ -41,9 +41,10 @@ def test_young_domain_is_reported(monkeypatch):
     monkeypatch.setattr(online, "rdap_servers", lambda: SERVERS)
     monkeypatch.setattr(online, "fetch_json",
                         lambda url:{"events": [{"eventAction": "registration", "eventDate": created}]})
-    points, reason = check_domain_age("vcb-xacthuc.com")
+    points, reason, params = check_domain_age("vcb-xacthuc.com")
     assert points == 35
     assert "3 days" in reason
+    assert params == {"days": 3}
 
 @pytest.mark.parametrize("error", [OSError("timeout"), ValueError("bad JSON"), KeyError("events")])
 def test_lookup_errors_give_no_finding(monkeypatch, error):

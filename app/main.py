@@ -82,12 +82,15 @@ def expand(url: str = Query(..., max_length=200)):
 
 class Report(BaseModel):
     host: str = Field(..., max_length=253)
-    shown_level: str = Field(..., pattern="^(dangerous|suspicious)$")
+    # likely_safe: the user found phishing the extension missed, the most useful report of all
+    shown_level: str = Field(..., pattern="^(dangerous|suspicious|likely_safe)$")
     verdict: str = Field(..., pattern="^(false_positive|confirmed_phishing)$")
     extension_version: str = Field(..., max_length=20, pattern=r"^[0-9]+(\.[0-9]+){0,3}$")
 
 @app.post("/v1/report")
 def report(r: Report):
+    if r.verdict == "false_positive" and r.shown_level == "likely_safe":
+        raise HTTPException(status_code=400, detail="A page shown as safe cannot be a false alarm")
     try:
         host = normalize_host(r.host)
     except ValueError as e:

@@ -51,9 +51,9 @@ def evaluate_age(created: datetime, now: datetime=None) -> Finding:
     if age_days < 0:
         return None
     if age_days < 30:
-        return 35, f"Domain was registered {age_days} days ago"
+        return 35, f"Domain was registered {age_days} days ago", {"days": age_days}
     if age_days < 180:
-        return 15, f"Domain is fairly new ({age_days} days old)"
+        return 15, f"Domain is fairly new ({age_days} days old)", {"days": age_days}
     return None
 
 def check_domain_age(domain: str) -> Finding:

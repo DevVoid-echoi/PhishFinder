@@ -69,6 +69,10 @@ def test_rules_without_ai():
         "page_brand_login", "page_asks_otp_card", "page_form_external"
     }
 
+def test_brand_login_names_the_brand():
+    reasons = analyze_page(PHISH_HTML, PHISH_URL)["reasons"]
+    assert next(r["params"] for r in reasons if r["rule"] == "page_brand_login") == {"brand": "vietcombank"}
+
 def test_legit_shop_is_clean_even_if_ai_names_it():
     ai = {"impersonated_brand": "Shop Thời Trang ABC", "asks_for": ["password"],
           "urgency_or_threat": False, "summary": "Shop login page."}
