@@ -49,18 +49,20 @@ function baseBody(cheekX = 86) {
 }
 
 const DRAWINGS = {
-    // Smiling, a clean fish on the line
+    // Smiling, the line cast into a calm puddle: nothing caught, nothing to worry about
     safe: sticker(
-        `${baseEdge}<path d="${BEAK_CLOSED}"/><line x1="72" y1="100" x2="140" y2="24"/><ellipse cx="140" cy="103" rx="8" ry="12"/>`,
+        `${baseEdge}<path d="${BEAK_CLOSED}"/><line x1="72" y1="100" x2="140" y2="24"/><ellipse cx="138" cy="124" rx="20" ry="7"/>`,
         `${baseBody()}
 <path d="${BEAK_CLOSED}" fill="${BEAK}"/>
 <path d="M78 49 q6 -8 12 0" fill="none" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/>
 <line x1="72" y1="100" x2="140" y2="24" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/>
 <ellipse cx="62" cy="100" rx="18" ry="12" fill="${SHADE}" transform="rotate(-18 62 100)"/>
-<line x1="140" y1="24" x2="140" y2="90" stroke="${INK}" stroke-width="1.3"/>
-<ellipse cx="140" cy="103" rx="8" ry="12" fill="${MINT}"/>
-<path d="M133 120 L140 113 L147 120 Z" fill="${MINT}"/>
-<circle cx="137" cy="99" r="1.6" fill="${MINT_INK}"/>
+<ellipse cx="138" cy="124" rx="20" ry="7" fill="${WATER}"/>
+<ellipse cx="135" cy="122.5" rx="12" ry="3.6" fill="${WATER_LIGHT}" opacity=".8"/>
+<line x1="140" y1="24" x2="140" y2="123" stroke="${INK}" stroke-width="1.3"/>
+<g class="pf-ripple" fill="none" stroke="${WATER_INK}" stroke-width="1.4" stroke-linecap="round" opacity=".7">
+<path d="M131 124 q9 4 18 0"/><path d="M126 126 q14 6 28 0" opacity=".6"/>
+</g>
 <path class="pf-twinkle" d="M150 80 l2.5 -6 l2.5 6 l6 2.5 l-6 2.5 l-2.5 6 l-2.5 -6 l-6 -2.5 Z" fill="${DUCK}" stroke="#FFFFFF" stroke-width="2"/>
 <path d="M28 52 l1.5 -4 l1.5 4 l4 1.5 l-4 1.5 l-1.5 4 l-1.5 -4 l-4 -1.5 Z" fill="${WATER}"/>`,
     ),

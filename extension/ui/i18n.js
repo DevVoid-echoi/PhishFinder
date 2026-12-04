@@ -9,7 +9,7 @@ const vi = {
     "app.tagline": "Vịt vàng canh lừa đảo cho bạn",
 
     // Mascot labels for screen readers
-    "duck.safe": "Vịt vàng vui vẻ, câu được một con cá sạch",
+    "duck.safe": "Vịt vàng vui vẻ thả câu xuống vũng nước trong",
     "duck.suspicious": "Vịt vàng nheo mắt soi con cá lạ bằng kính lúp",
     "duck.danger": "Vịt vàng hoảng hốt, giơ biển STOP",
     "duck.scanning": "Vịt vàng đang thả câu, phao nhấp nhô",
@@ -148,7 +148,7 @@ const vi = {
 
 const en = {
     "app.tagline": "A yellow duck watching out for scams",
-    "duck.safe": "Happy yellow duck with a clean fish on the line",
+    "duck.safe": "Happy yellow duck fishing in a clear puddle",
     "duck.suspicious": "Yellow duck squinting at an odd fish through a magnifier",
     "duck.danger": "Alarmed yellow duck holding up a STOP sign",
     "duck.scanning": "Yellow duck fishing, the float bobbing",
