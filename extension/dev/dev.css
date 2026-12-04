@@ -1,0 +1,9 @@
+/* Layout of the dev preview pages only; never shipped */
+body { margin: 0; padding: 32px 16px 48px; background: var(--pf-bg); color: var(--pf-text); font-family: var(--pf-font); }
+h1, h2, .lead, .panel { max-width: 1180px; margin-left: auto; margin-right: auto; }
+h1 { margin-top: 0; font-size: var(--pf-text-2xl); }
+.lead { color: var(--pf-text-muted); }
+.panel { margin-top: var(--pf-space-4); border-radius: var(--pf-radius-lg); padding: var(--pf-space-4); background: #FFFDF7; color: #3D3A4B; }
+.panel.dark { background: #1F1D29; color: #EDEAF5; }
+.row { display: flex; flex-wrap: wrap; gap: var(--pf-space-5); align-items: flex-end; }
+.cell { display: flex; flex-direction: column; align-items: center; gap: var(--pf-space-1); font-size: var(--pf-text-sm); }
