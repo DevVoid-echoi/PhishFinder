@@ -63,7 +63,8 @@ def vector(url: str) -> dict:
     w = analyze(url, weights=MODEL)
     return {"url": url, "parsed": asdict(u), "lookalike": list(look) if look else None,
             "score": r.get("score"), "level": r.get("level"),
-            "reasons": [(x["rule"], x["points"], x["reason"]) for x in r.get("reasons", [])],
+            "reasons": [(x["rule"], x["points"], x["reason"], *([x["params"]] if "params" in x else []))
+                        for x in r.get("reasons", [])],
             "weighted": [w.get("score"), w.get("level")]}
 
 

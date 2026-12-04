@@ -9,7 +9,7 @@ for (const v of data.vectors) {
     test(`scores ${v.url} like Python`, () => {
         const r = analyze(v.url, ctx, { weights: {} });
         assert.deepEqual([r.score, r.level], [v.score, v.level]);
-        assert.deepEqual(r.reasons.map((x) => [x.rule, x.points, x.reason]), v.reasons);
+        assert.deepEqual(r.reasons.map((x) => [x.rule, x.points, x.reason, ...(x.params ? [x.params] : [])]), v.reasons);
     });
 
     test(`scores ${v.url} with the learned model like Python`, () => {
