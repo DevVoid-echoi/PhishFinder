@@ -18,7 +18,7 @@ const ctxPromise = (async () => ({
 }))();
 
 // Listeners must be registered at the top level, so that Chrome wakes the worker for them
-chrome.webNavigation.onCommitted.addListener(async (details) => {
+chrome.webNavigation.onBeforeNavigate.addListener(async (details) => {
     // Main frame only, and only web pages (not chrome://, file:// or the extension's own pages)
     if (details.frameId !== 0 || !/^https?:/.test(details.url)) return;
     const result = analyze(details.url, await ctxPromise);
