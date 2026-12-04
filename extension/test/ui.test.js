@@ -1,0 +1,51 @@
+// The UI texts and the mapping from results to screens: both languages complete, every rule the
+// Python core or the server can return has plain words, and the duck's mood follows the verdict.
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { _strings, setLocale, t } from "../ui/i18n.js";
+import { moodFor, reasonText, statusKey } from "../ui/model.js";
+import { cleanHost } from "../ui/options/options.js";
+import { data } from "./context.js";
+
+// Rules that only the server returns (domain age, TLS, page analysis, AI)
+const SERVER_RULES = ["domain_age", "tls", "page_brand_login", "page_asks_otp_card", "page_new_domain_sensitive",
+    "page_form_external", "ai_impersonation_credentials", "ai_money_transfer", "ai_urgency"];
+
+test("English has every Vietnamese key, and nothing else", () => {
+    const vi = Object.keys(_strings.vi).filter((k) => k !== "app.name");
+    const missing = vi.filter((k) => !(k in _strings.en));
+    const extra = Object.keys(_strings.en).filter((k) => !(k in _strings.vi));
+    assert.deepEqual([missing, extra], [[], []]);
+});
+
+test("every rule in the vectors and from the server has its own text", () => {
+    const rules = new Set([...data.vectors.flatMap((v) => v.reasons.map(([rule]) => rule)), ...SERVER_RULES]);
+    for (const rule of rules) assert.notEqual(reasonText({ rule, points: 10 }), t("reason.unknown"), rule);
+});
+
+test("params make the reason specific, and are optional", () => {
+    setLocale("vi");
+    assert.equal(reasonText({ rule: "check_lookalike", points: 40, params: { brand: "Vietcombank" } }), "Giả mạo tên Vietcombank");
+    assert.equal(reasonText({ rule: "domain_age", points: 35, params: { days: 3 } }), "Tên miền mới tạo 3 ngày trước");
+    assert.equal(reasonText({ rule: "domain_age", points: 35 }), "Tên miền mới được tạo gần đây");
+});
+
+test("a dangerous page never shows a sleeping duck, even offline", () => {
+    assert.equal(moodFor({ status: "offline", level: "dangerous" }), "danger");
+    assert.equal(moodFor({ status: "offline", level: "likely_safe" }), "offline");
+    assert.equal(moodFor({ status: "scanning" }), "scanning");
+    assert.equal(moodFor({ status: "ready", level: "suspicious", trusted: true }), "safe");
+    assert.equal(statusKey({ status: "ready", level: "dangerous" }), "danger");
+});
+
+test("the danger message starts plain and serious", () => {
+    setLocale("vi");
+    assert.equal(t("status.danger.title"), "Trang này có dấu hiệu lừa đảo.");
+    assert.match(t("warning.lead"), /^Đừng nhập mật khẩu/);
+});
+
+test("trusted sites accept a hostname or a pasted link, nothing else", () => {
+    assert.equal(cleanHost("  https://Shop.Example.com/login?a=1 "), "shop.example.com");
+    assert.equal(cleanHost("congty.vn."), "congty.vn");
+    for (const bad of ["", "localhost", "a b.com", "1.2.3.4", "javascript:alert(1)"]) assert.equal(cleanHost(bad), null, bad);
+});

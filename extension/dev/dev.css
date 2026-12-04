@@ -14,3 +14,13 @@ h1 { margin-top: 0; font-size: var(--pf-text-2xl); }
 .frames figure { flex: 0 0 auto; margin: 0; display: grid; gap: var(--pf-space-2); justify-items: center; }
 .frames figcaption { font-size: var(--pf-text-xs); color: var(--pf-text-muted); font-family: ui-monospace, Menlo, monospace; }
 .frame { background: var(--pf-bg); border-radius: 14px; box-shadow: 0 0 0 1px var(--pf-border), var(--pf-shadow-raised); overflow: hidden; }
+.frame--page { width: 760px; }
+.frame--banner { width: 520px; }
+.frame--onboarding { width: 600px; min-height: 0; }
+.frame--onboarding.pf-onboarding-page { min-height: 0; }
+.frame.pf-warning-page { min-height: 0; }
+.fake-page { padding: 20px; display: grid; gap: 10px; background: var(--pf-surface); color: var(--pf-text); }
+.fake-page p { margin: 0; }
+.fake-page phishfinder-banner { display: block; margin-top: 8px; }
+.frame.pf-warning-page { background: var(--pf-warning-bg); }
+.frame.pf-onboarding-page { background: var(--pf-water-light); }

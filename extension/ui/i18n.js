@@ -176,6 +176,7 @@ const en = {
     "status.error.body": "The duck could not read a result for this page. Try reloading it.",
     "status.local_only": "Checked on this computer only: the server could not be reached.",
     "risk.label": "Risk level",
+    "risk.value": "{score}/100",
     "reasons.title": "Why the duck thinks so",
     "reasons.none": "No suspicious sign.",
     "reasons.more": "and {count} more signs",

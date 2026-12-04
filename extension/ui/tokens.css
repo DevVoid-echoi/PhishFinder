@@ -34,6 +34,8 @@
     --pf-focus: #1B5E7A;
     --pf-chip: rgba(255, 255, 255, .72); /* hostname chip on a pastel card */
     --pf-danger-value: #C73744;          /* the risk number on a dangerous page */
+    --pf-warning-bg: #FF9AA2;            /* full-page warning */
+    --pf-warning-muted: #4F3A44;         /* 5.1 on warning-bg (text-muted is only 2.7 there) */
 
     /* Type: Nunito is bundled with the extension, never loaded from a CDN */
     --pf-font: "Nunito", ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -94,6 +96,8 @@
         --pf-focus: #A8D8EA;
         --pf-chip: rgba(0, 0, 0, .28);
         --pf-danger-value: #FFB3B9;
+        --pf-warning-bg: #2B1E26;
+        --pf-warning-muted: #B4AEC6;
         --pf-shadow: 0 2px 10px rgba(0, 0, 0, .25);
         --pf-shadow-raised: 0 6px 20px rgba(0, 0, 0, .35);
         color-scheme: dark;
@@ -121,6 +125,8 @@
     --pf-focus: #A8D8EA;
     --pf-chip: rgba(0, 0, 0, .28);
     --pf-danger-value: #FFB3B9;
+    --pf-warning-bg: #2B1E26;
+    --pf-warning-muted: #B4AEC6;
     --pf-shadow: 0 2px 10px rgba(0, 0, 0, .25);
     --pf-shadow-raised: 0 6px 20px rgba(0, 0, 0, .35);
     color-scheme: dark;
