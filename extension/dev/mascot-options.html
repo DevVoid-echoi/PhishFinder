@@ -38,7 +38,7 @@
 </head>
 <body>
 <h1>PhishFinder: ba phương án vịt vàng đi câu</h1>
-<p class="lead">Mỗi phương án có vịt An toàn, vịt Nguy hiểm, logo 128 px, 32 px và 16 px (cỡ thật trên thanh công cụ và tab), trên nền sáng và nền tối. Bạn có thể chọn một phương án hoặc ghép chi tiết.</p>
+<p class="lead">Mỗi phương án có vịt An toàn, vịt Nguy hiểm, logo đầu vịt (không móc câu) 128 px, 32 px và 16 px (cỡ thật trên thanh công cụ và tab), trên nền sáng và nền tối. Bạn có thể chọn một phương án hoặc ghép chi tiết.</p>
 
 <!-- Every drawing is defined once as a symbol and shown with <use>, so light and dark panels share it -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -84,10 +84,9 @@
       <text x="122" y="39" text-anchor="middle" font-family="ui-rounded, Nunito, system-ui, sans-serif" font-size="11" font-weight="800" fill="#FFFFFF" letter-spacing=".5">STOP</text>
     </symbol>
     <symbol id="a-logo" viewBox="0 0 128 128">
-      <circle cx="54" cy="64" r="40" fill="#FFD966"/>
-      <path d="M88 56 C104 55 114 61 114 67 C111 75 99 77 88 74 Z" fill="#F59E4C"/>
-      <circle cx="66" cy="52" r="7" fill="#3D3A4B"/>
-      <path d="M100 86 V104 a11 11 0 0 1 -22 0 v-4" fill="none" stroke="#E0772F" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="54" cy="64" r="44" fill="#FFD966"/>
+      <path d="M92 53 C110 52 122 59 122 66 C119 75 106 78 92 75 Z" fill="#F59E4C"/>
+      <circle cx="68" cy="50" r="7.5" fill="#3D3A4B"/>
     </symbol>
 
     <!-- ===== B. Hand drawn: ink outline, fill slightly off the line, small tilt ===== -->
@@ -142,13 +141,12 @@
       </g>
     </symbol>
     <symbol id="b-logo" viewBox="0 0 128 128">
-      <circle cx="51" cy="67" r="38" fill="#FFD966"/>
+      <circle cx="51" cy="67" r="40" fill="#FFD966"/>
       <g fill="none" stroke="#3D3A4B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M17 62 C17 40 34 24 55 25 C77 26 92 43 91 64 C90 86 74 101 53 101 C32 101 17 84 17 62 Z"/>
-        <path d="M90 55 C104 54 115 59 114 66 C111 74 100 75 89 73" fill="#F59E4C"/>
+        <path d="M13 62 C13 38 32 21 55 22 C79 23 95 42 94 64 C93 88 76 104 53 104 C30 104 13 86 13 62 Z"/>
+        <path d="M93 54 C108 53 120 58 119 66 C116 75 104 77 92 74" fill="#F59E4C"/>
       </g>
-      <path d="M103 84 V104 a10 10 0 0 1 -20 0 v-3" fill="none" stroke="#E0772F" stroke-width="7" stroke-linecap="round"/>
-      <circle cx="64" cy="53" r="6.5" fill="#3D3A4B"/>
+      <circle cx="66" cy="51" r="7" fill="#3D3A4B"/>
     </symbol>
 
     <!-- ===== C. Sticker: thick white edge with a soft shadow, pink cheek, big expressive eye ===== -->
@@ -216,17 +214,15 @@
       <text x="122" y="39" text-anchor="middle" font-family="ui-rounded, Nunito, system-ui, sans-serif" font-size="12" font-weight="900" fill="#FFFFFF">STOP</text>
     </symbol>
     <symbol id="c-logo" viewBox="0 0 128 128">
-      <g fill="#FFFFFF" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round" stroke-linecap="round" filter="url(#sticker-shadow)">
-        <circle cx="52" cy="64" r="36"/>
-        <path d="M86 55 C102 54 112 60 112 66 C109 74 97 76 86 73 Z"/>
-        <path d="M100 86 V102 a10 10 0 0 1 -20 0"/>
+      <g fill="#FFFFFF" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round" filter="url(#sticker-shadow)">
+        <circle cx="54" cy="64" r="40"/>
+        <path d="M90 54 C107 53 118 60 118 66 C115 75 103 77 90 74 Z"/>
       </g>
-      <circle cx="52" cy="64" r="36" fill="#FFD966"/>
-      <ellipse cx="66" cy="78" rx="8" ry="5" fill="#FF9AA2"/>
-      <path d="M86 55 C102 54 112 60 112 66 C109 74 97 76 86 73 Z" fill="#F59E4C"/>
-      <ellipse cx="63" cy="52" rx="6" ry="7" fill="#3D3A4B"/>
-      <circle cx="65" cy="49" r="2" fill="#FFFFFF"/>
-      <path d="M100 86 V102 a10 10 0 0 1 -20 0" fill="none" stroke="#E0772F" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="54" cy="64" r="40" fill="#FFD966"/>
+      <ellipse cx="70" cy="79" rx="9" ry="5.5" fill="#FF9AA2"/>
+      <path d="M90 54 C107 53 118 60 118 66 C115 75 103 77 90 74 Z" fill="#F59E4C"/>
+      <ellipse cx="66" cy="51" rx="6.5" ry="7.5" fill="#3D3A4B"/>
+      <circle cx="68" cy="48" r="2.2" fill="#FFFFFF"/>
     </symbol>
   </defs>
 </svg>
@@ -234,7 +230,7 @@
 <div class="grid">
   <section class="option">
     <h2>A. Tròn tối giản</h2>
-    <p class="pro">Gọn, hiện đại, dễ nhận ra; logo rõ nhất ở 16 px vì chỉ có khối tròn, mỏ và mắt.</p>
+    <p class="pro">Gọn, hiện đại, dễ nhận ra; logo đầu vịt rõ nhất ở 16 px vì chỉ có khối tròn, mỏ và mắt.</p>
     <p class="con">Ít "cá tính"; nét mặt dựa hẳn vào mắt và mỏ, nên biểu cảm hơi tiết chế.</p>
     <div class="panel"><div class="row">
       <div class="cell"><svg class="scene" role="img" aria-label="Vịt A an toàn"><use href="#a-safe"/></svg>An toàn</div>
