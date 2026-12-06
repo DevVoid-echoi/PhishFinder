@@ -68,7 +68,7 @@ function isOfficial(registeredDomain, brands) {
     return Object.values(brands).some((info) => info.official.has(registeredDomain));
 }
 
-// [points, reason] or null. checkDomain=false (allowlisted popular domain): skip the checks on the
+// [points, reason, { brand }] or null. checkDomain=false (allowlisted popular domain): skip the checks on the
 // registered domain itself, but keep the subdomain checks, because anyone can create
 // vietcombank-xacthuc.<platform> on a popular hosting platform.
 export function checkLookalike(u, brands, checkDomain = true) {
@@ -78,11 +78,11 @@ export function checkLookalike(u, brands, checkDomain = true) {
         const name = normalize(u.domain_name);
         for (const brand of Object.keys(brands)) {
             if (brand.length >= MIN_BRAND_LEN && containsBrand(brand, u.domain_name)) {
-                return [40, `Domain contains '${brand}' but is not an official ${brand} domain`];
+                return [40, `Domain contains '${brand}' but is not an official ${brand} domain`, { brand }];
             }
             // Short names are too close to ordinary words (shub ~ shb), so they need an exact token
             if (brand.length > SHORT_BRAND_LEN && similarity(name, brand) >= 0.85) {
-                return [40, `Domain '${u.domain_name}' closely resembles '${brand}' (possible impersonation)`];
+                return [40, `Domain '${u.domain_name}' closely resembles '${brand}' (possible impersonation)`, { brand }];
             }
         }
     }
@@ -93,13 +93,13 @@ export function checkLookalike(u, brands, checkDomain = true) {
         // sorted(hit)[0] in Python: aliases are ASCII, so both sorts agree
         const hit = [...info.aliases].filter((a) => parts.has(a)).sort();
         if (hit.length > 0) {
-            return [35, `Domain uses '${hit[0]}', an abbreviation of ${brand}, but is not an official ${brand} domain`];
+            return [35, `Domain uses '${hit[0]}', an abbreviation of ${brand}, but is not an official ${brand} domain`, { brand }];
         }
     }
 
     for (const brand of Object.keys(brands)) {
         if (brand.length >= MIN_BRAND_LEN && containsBrand(brand, u.subdomain)) {
-            return [35, `'${brand}' appears in the subdomain, but the registered domain is ${u.registered_domain}`];
+            return [35, `'${brand}' appears in the subdomain, but the registered domain is ${u.registered_domain}`, { brand }];
         }
     }
     return null;

@@ -1,10 +1,12 @@
 import ipaddress
 import re
-from typing import Optional, Tuple
+from typing import Optional
 
 from app.parser import ParsedURL
 
-Finding = Optional[Tuple[int, str]]
+# (points, reason) or (points, reason, params); params holds the details the extension shows in
+# plain words, such as {"brand": "vietcombank"}, {"days": 3} or {"suffix": "xyz"}
+Finding = Optional[tuple]
 
 SUSPICIOUS_TLDS = {"xyz", "top", "click", "icu", "buzz", "cfd", "sbs", "shop", "online", "site", "live", "vip"}
 
@@ -50,7 +52,7 @@ def check_many_subdomains(u: ParsedURL) -> Finding:
 
 def check_suspicious_tld(u: ParsedURL) -> Finding:
     if u.suffix in SUSPICIOUS_TLDS:
-        return 15, f"Top-level domain '.{u.suffix}' is frequently abused for phishing"
+        return 15, f"Top-level domain '.{u.suffix}' is frequently abused for phishing", {"suffix": u.suffix}
     return None
 
 def check_keywords(u: ParsedURL) -> Finding:
@@ -75,6 +77,13 @@ def check_punycode(u: ParsedURL) -> Finding:
     if "xn--" in u.hostname:
         return 25, "Hostname contains punycode (xn--), which may impersonate Latin characters"
     return None
+
+def to_finding(rule: str, result: tuple) -> dict:
+    """A check's result as the reason dict of the API and the extension; params only when given."""
+    finding = {"rule": rule, "points": result[0], "reason": result[1]}
+    if len(result) > 2:
+        finding["params"] = result[2]
+    return finding
 
 ALL_CHECKS = [
     check_ip_host, check_at_symbol, check_no_https, check_long_url,

@@ -71,19 +71,20 @@ def check_lookalike(u: ParsedURL, check_domain: bool=True) -> Finding:
         name = normalize(u.domain_name)
         for brand in BRANDS:
             if len(brand) >= MIN_BRAND_LEN and contains_brand(brand, u.domain_name):
-                return 40, f"Domain contains '{brand}' but is not an official {brand} domain"
+                return 40, f"Domain contains '{brand}' but is not an official {brand} domain", {"brand": brand}
             # Short names are too close to ordinary words (shub ~ shb), so they need an exact token
             if len(brand) > SHORT_BRAND_LEN and similarity(name, brand) >= 0.85:
-                return 40, f"Domain '{u.domain_name}' closely resembles '{brand}' (possible impersonation)"
+                return 40, f"Domain '{u.domain_name}' closely resembles '{brand}' (possible impersonation)", {"brand": brand}
     
     parts = tokens(u.subdomain) | (tokens(u.domain_name) if check_domain else set())
     for brand, info in BRANDS.items():
         hit = info["aliases"] & parts
         if hit:
-            return 35, f"Domain uses '{sorted(hit)[0]}', an abbreviation of {brand}, but is not an official {brand} domain"
+            return (35, f"Domain uses '{sorted(hit)[0]}', an abbreviation of {brand}, but is not an official {brand} domain",
+                    {"brand": brand})
 
     for brand in BRANDS:
         if len(brand) >= MIN_BRAND_LEN and contains_brand(brand, u.subdomain):
-            return 35, f"'{brand}' appears in the subdomain, but the registered domain is {u.registered_domain}"
+            return 35, f"'{brand}' appears in the subdomain, but the registered domain is {u.registered_domain}", {"brand": brand}
     return None
 

@@ -47,12 +47,24 @@ def test_report(client):
     assert client.post("/v1/report", json=REPORT).json() == {"received": True}
 
 @pytest.mark.parametrize("field, value", [
-    ("shown_level", "likely_safe"),
+    ("shown_level", "unknown"),
     ("verdict", "spam"),
     ("extension_version", "1.0\nINJECTED"),
 ])
 def test_report_rejects_bad_fields(client, field, value):
     assert client.post("/v1/report", json={**REPORT, field: value}).status_code == 422
+
+def test_report_of_phishing_the_extension_missed(client):
+    report = {**REPORT, "shown_level": "likely_safe", "verdict": "confirmed_phishing"}
+    assert client.post("/v1/report", json=report).json() == {"received": True}
+
+def test_a_safe_page_cannot_be_a_false_alarm(client):
+    assert client.post("/v1/report", json={**REPORT, "shown_level": "likely_safe"}).status_code == 400
+
+def test_reputation_passes_the_age_in_days(client, monkeypatch):
+    monkeypatch.setattr(main, "check_domain_age", lambda d: (35, "Domain was registered 3 days ago", {"days": 3}))
+    reasons = client.get("/v1/reputation", params={"host": "vcb-xacthuc.com"}).json()["reasons"]
+    assert reasons[0]["params"] == {"days": 3}
 
 def test_report_rejects_a_full_url(client):
     assert client.post("/v1/report", json={**REPORT, "host": "https://a.com/x"}).status_code == 400

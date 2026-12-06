@@ -45,7 +45,10 @@
    },
    "lookalike": [
     40,
-    "Domain contains 'vietcombank' but is not an official vietcombank domain"
+    "Domain contains 'vietcombank' but is not an official vietcombank domain",
+    {
+     "brand": "vietcombank"
+    }
    ],
    "score": 70,
    "level": "dangerous",
@@ -53,7 +56,10 @@
     [
      "check_lookalike",
      40,
-     "Domain contains 'vietcombank' but is not an official vietcombank domain"
+     "Domain contains 'vietcombank' but is not an official vietcombank domain",
+     {
+      "brand": "vietcombank"
+     }
     ],
     [
      "check_keywords",
@@ -603,7 +609,10 @@
    },
    "lookalike": [
     40,
-    "Domain contains 'momo' but is not an official momo domain"
+    "Domain contains 'momo' but is not an official momo domain",
+    {
+     "brand": "momo"
+    }
    ],
    "score": 65,
    "level": "dangerous",
@@ -611,7 +620,10 @@
     [
      "check_lookalike",
      40,
-     "Domain contains 'momo' but is not an official momo domain"
+     "Domain contains 'momo' but is not an official momo domain",
+     {
+      "brand": "momo"
+     }
     ],
     [
      "check_punycode",
@@ -672,7 +684,10 @@
    },
    "lookalike": [
     35,
-    "'vietcombank' appears in the subdomain, but the registered domain is evil.xyz"
+    "'vietcombank' appears in the subdomain, but the registered domain is evil.xyz",
+    {
+     "brand": "vietcombank"
+    }
    ],
    "score": 100,
    "level": "dangerous",
@@ -680,7 +695,10 @@
     [
      "check_lookalike",
      35,
-     "'vietcombank' appears in the subdomain, but the registered domain is evil.xyz"
+     "'vietcombank' appears in the subdomain, but the registered domain is evil.xyz",
+     {
+      "brand": "vietcombank"
+     }
     ],
     [
      "check_fake_vn_suffix",
@@ -695,7 +713,10 @@
     [
      "check_suspicious_tld",
      15,
-     "Top-level domain '.xyz' is frequently abused for phishing"
+     "Top-level domain '.xyz' is frequently abused for phishing",
+     {
+      "suffix": "xyz"
+     }
     ],
     [
      "check_keywords",
@@ -723,7 +744,10 @@
    },
    "lookalike": [
     40,
-    "Domain 'vietcomb4nk' closely resembles 'vietcombank' (possible impersonation)"
+    "Domain 'vietcomb4nk' closely resembles 'vietcombank' (possible impersonation)",
+    {
+     "brand": "vietcombank"
+    }
    ],
    "score": 50,
    "level": "suspicious",
@@ -731,7 +755,10 @@
     [
      "check_lookalike",
      40,
-     "Domain 'vietcomb4nk' closely resembles 'vietcombank' (possible impersonation)"
+     "Domain 'vietcomb4nk' closely resembles 'vietcombank' (possible impersonation)",
+     {
+      "brand": "vietcombank"
+     }
     ],
     [
      "check_no_https",
@@ -759,7 +786,10 @@
    },
    "lookalike": [
     40,
-    "Domain contains 'vietcombank' but is not an official vietcombank domain"
+    "Domain contains 'vietcombank' but is not an official vietcombank domain",
+    {
+     "brand": "vietcombank"
+    }
    ],
    "score": 50,
    "level": "suspicious",
@@ -767,7 +797,10 @@
     [
      "check_lookalike",
      40,
-     "Domain contains 'vietcombank' but is not an official vietcombank domain"
+     "Domain contains 'vietcombank' but is not an official vietcombank domain",
+     {
+      "brand": "vietcombank"
+     }
     ],
     [
      "check_no_https",
@@ -795,7 +828,10 @@
    },
    "lookalike": [
     40,
-    "Domain contains 'shopee' but is not an official shopee domain"
+    "Domain contains 'shopee' but is not an official shopee domain",
+    {
+     "brand": "shopee"
+    }
    ],
    "score": 50,
    "level": "suspicious",
@@ -803,7 +839,10 @@
     [
      "check_lookalike",
      40,
-     "Domain contains 'shopee' but is not an official shopee domain"
+     "Domain contains 'shopee' but is not an official shopee domain",
+     {
+      "brand": "shopee"
+     }
     ],
     [
      "check_no_https",
@@ -831,7 +870,10 @@
    },
    "lookalike": [
     40,
-    "Domain contains 'zalo' but is not an official zalo domain"
+    "Domain contains 'zalo' but is not an official zalo domain",
+    {
+     "brand": "zalo"
+    }
    ],
    "score": 60,
    "level": "dangerous",
@@ -839,7 +881,10 @@
     [
      "check_lookalike",
      40,
-     "Domain contains 'zalo' but is not an official zalo domain"
+     "Domain contains 'zalo' but is not an official zalo domain",
+     {
+      "brand": "zalo"
+     }
     ],
     [
      "check_no_https",
@@ -900,7 +945,10 @@
    },
    "lookalike": [
     40,
-    "Domain contains 'acb' but is not an official acb domain"
+    "Domain contains 'acb' but is not an official acb domain",
+    {
+     "brand": "acb"
+    }
    ],
    "score": 60,
    "level": "dangerous",
@@ -908,7 +956,10 @@
     [
      "check_lookalike",
      40,
-     "Domain contains 'acb' but is not an official acb domain"
+     "Domain contains 'acb' but is not an official acb domain",
+     {
+      "brand": "acb"
+     }
     ],
     [
      "check_no_https",
@@ -991,7 +1042,10 @@
    },
    "lookalike": [
     35,
-    "'scb' appears in the subdomain, but the registered domain is vn-ax.xyz"
+    "'scb' appears in the subdomain, but the registered domain is vn-ax.xyz",
+    {
+     "brand": "scb"
+    }
    ],
    "score": 85,
    "level": "dangerous",
@@ -999,7 +1053,10 @@
     [
      "check_lookalike",
      35,
-     "'scb' appears in the subdomain, but the registered domain is vn-ax.xyz"
+     "'scb' appears in the subdomain, but the registered domain is vn-ax.xyz",
+     {
+      "brand": "scb"
+     }
     ],
     [
      "check_fake_vn_suffix",
@@ -1009,7 +1066,10 @@
     [
      "check_suspicious_tld",
      15,
-     "Top-level domain '.xyz' is frequently abused for phishing"
+     "Top-level domain '.xyz' is frequently abused for phishing",
+     {
+      "suffix": "xyz"
+     }
     ],
     [
      "check_no_https",
@@ -1037,7 +1097,10 @@
    },
    "lookalike": [
     35,
-    "'techcombank' appears in the subdomain, but the registered domain is vn-iy.life"
+    "'techcombank' appears in the subdomain, but the registered domain is vn-iy.life",
+    {
+     "brand": "techcombank"
+    }
    ],
    "score": 70,
    "level": "dangerous",
@@ -1045,7 +1108,10 @@
     [
      "check_lookalike",
      35,
-     "'techcombank' appears in the subdomain, but the registered domain is vn-iy.life"
+     "'techcombank' appears in the subdomain, but the registered domain is vn-iy.life",
+     {
+      "brand": "techcombank"
+     }
     ],
     [
      "check_fake_vn_suffix",
@@ -1078,7 +1144,10 @@
    },
    "lookalike": [
     35,
-    "Domain uses 'vcb', an abbreviation of vietcombank, but is not an official vietcombank domain"
+    "Domain uses 'vcb', an abbreviation of vietcombank, but is not an official vietcombank domain",
+    {
+     "brand": "vietcombank"
+    }
    ],
    "score": 80,
    "level": "dangerous",
@@ -1086,7 +1155,10 @@
     [
      "check_lookalike",
      35,
-     "Domain uses 'vcb', an abbreviation of vietcombank, but is not an official vietcombank domain"
+     "Domain uses 'vcb', an abbreviation of vietcombank, but is not an official vietcombank domain",
+     {
+      "brand": "vietcombank"
+     }
     ],
     [
      "check_keywords",
@@ -1096,7 +1168,10 @@
     [
      "check_suspicious_tld",
      15,
-     "Top-level domain '.top' is frequently abused for phishing"
+     "Top-level domain '.top' is frequently abused for phishing",
+     {
+      "suffix": "top"
+     }
     ],
     [
      "check_no_https",
@@ -1271,7 +1346,10 @@
    },
    "lookalike": [
     40,
-    "Domain contains 'tiktok' but is not an official tiktok domain"
+    "Domain contains 'tiktok' but is not an official tiktok domain",
+    {
+     "brand": "tiktok"
+    }
    ],
    "score": 90,
    "level": "dangerous",
@@ -1279,7 +1357,10 @@
     [
      "check_lookalike",
      40,
-     "Domain contains 'tiktok' but is not an official tiktok domain"
+     "Domain contains 'tiktok' but is not an official tiktok domain",
+     {
+      "brand": "tiktok"
+     }
     ],
     [
      "check_keywords",
@@ -1289,7 +1370,10 @@
     [
      "check_suspicious_tld",
      15,
-     "Top-level domain '.click' is frequently abused for phishing"
+     "Top-level domain '.click' is frequently abused for phishing",
+     {
+      "suffix": "click"
+     }
     ],
     [
      "check_no_https",
@@ -1339,7 +1423,10 @@
    },
    "lookalike": [
     40,
-    "Domain contains 'garena' but is not an official garena domain"
+    "Domain contains 'garena' but is not an official garena domain",
+    {
+     "brand": "garena"
+    }
    ],
    "score": 50,
    "level": "suspicious",
@@ -1347,7 +1434,10 @@
     [
      "check_lookalike",
      40,
-     "Domain contains 'garena' but is not an official garena domain"
+     "Domain contains 'garena' but is not an official garena domain",
+     {
+      "brand": "garena"
+     }
     ],
     [
      "check_no_https",
@@ -1375,7 +1465,10 @@
    },
    "lookalike": [
     35,
-    "Domain uses 'freefire', an abbreviation of garena, but is not an official garena domain"
+    "Domain uses 'freefire', an abbreviation of garena, but is not an official garena domain",
+    {
+     "brand": "garena"
+    }
    ],
    "score": 100,
    "level": "dangerous",
@@ -1388,12 +1481,18 @@
     [
      "check_lookalike",
      35,
-     "Domain uses 'freefire', an abbreviation of garena, but is not an official garena domain"
+     "Domain uses 'freefire', an abbreviation of garena, but is not an official garena domain",
+     {
+      "brand": "garena"
+     }
     ],
     [
      "check_suspicious_tld",
      15,
-     "Top-level domain '.top' is frequently abused for phishing"
+     "Top-level domain '.top' is frequently abused for phishing",
+     {
+      "suffix": "top"
+     }
     ],
     [
      "check_no_https",
@@ -1426,7 +1525,10 @@
    },
    "lookalike": [
     40,
-    "Domain contains 'evn' but is not an official evn domain"
+    "Domain contains 'evn' but is not an official evn domain",
+    {
+     "brand": "evn"
+    }
    ],
    "score": 50,
    "level": "suspicious",
@@ -1434,7 +1536,10 @@
     [
      "check_lookalike",
      40,
-     "Domain contains 'evn' but is not an official evn domain"
+     "Domain contains 'evn' but is not an official evn domain",
+     {
+      "brand": "evn"
+     }
     ],
     [
      "check_no_https",
@@ -1462,7 +1567,10 @@
    },
    "lookalike": [
     40,
-    "Domain contains 'csgt' but is not an official csgt domain"
+    "Domain contains 'csgt' but is not an official csgt domain",
+    {
+     "brand": "csgt"
+    }
    ],
    "score": 50,
    "level": "suspicious",
@@ -1470,7 +1578,10 @@
     [
      "check_lookalike",
      40,
-     "Domain contains 'csgt' but is not an official csgt domain"
+     "Domain contains 'csgt' but is not an official csgt domain",
+     {
+      "brand": "csgt"
+     }
     ],
     [
      "check_no_https",
@@ -1520,7 +1631,10 @@
    },
    "lookalike": [
     40,
-    "Domain contains 'locket' but is not an official locket domain"
+    "Domain contains 'locket' but is not an official locket domain",
+    {
+     "brand": "locket"
+    }
    ],
    "score": 50,
    "level": "suspicious",
@@ -1528,7 +1642,10 @@
     [
      "check_lookalike",
      40,
-     "Domain contains 'locket' but is not an official locket domain"
+     "Domain contains 'locket' but is not an official locket domain",
+     {
+      "brand": "locket"
+     }
     ],
     [
      "check_no_https",
@@ -1578,7 +1695,10 @@
    },
    "lookalike": [
     40,
-    "Domain contains 'dienmayxanh' but is not an official dienmayxanh domain"
+    "Domain contains 'dienmayxanh' but is not an official dienmayxanh domain",
+    {
+     "brand": "dienmayxanh"
+    }
    ],
    "score": 50,
    "level": "suspicious",
@@ -1586,7 +1706,10 @@
     [
      "check_lookalike",
      40,
-     "Domain contains 'dienmayxanh' but is not an official dienmayxanh domain"
+     "Domain contains 'dienmayxanh' but is not an official dienmayxanh domain",
+     {
+      "brand": "dienmayxanh"
+     }
     ],
     [
      "check_no_https",
@@ -1614,7 +1737,10 @@
    },
    "lookalike": [
     40,
-    "Domain 'vietsbank' closely resembles 'vietbank' (possible impersonation)"
+    "Domain 'vietsbank' closely resembles 'vietbank' (possible impersonation)",
+    {
+     "brand": "vietbank"
+    }
    ],
    "score": 10,
    "level": "likely_safe",
@@ -1776,7 +1902,10 @@
    },
    "lookalike": [
     35,
-    "'vietcombank' appears in the subdomain, but the registered domain is zalora.com"
+    "'vietcombank' appears in the subdomain, but the registered domain is zalora.com",
+    {
+     "brand": "vietcombank"
+    }
    ],
    "score": 45,
    "level": "suspicious",
@@ -1784,7 +1913,10 @@
     [
      "check_lookalike",
      35,
-     "'vietcombank' appears in the subdomain, but the registered domain is zalora.com"
+     "'vietcombank' appears in the subdomain, but the registered domain is zalora.com",
+     {
+      "brand": "vietcombank"
+     }
     ],
     [
      "check_no_https",
@@ -1812,7 +1944,10 @@
    },
    "lookalike": [
     35,
-    "Domain uses 'vcb', an abbreviation of vietcombank, but is not an official vietcombank domain"
+    "Domain uses 'vcb', an abbreviation of vietcombank, but is not an official vietcombank domain",
+    {
+     "brand": "vietcombank"
+    }
    ],
    "score": 45,
    "level": "suspicious",
@@ -1820,7 +1955,10 @@
     [
      "check_lookalike",
      35,
-     "Domain uses 'vcb', an abbreviation of vietcombank, but is not an official vietcombank domain"
+     "Domain uses 'vcb', an abbreviation of vietcombank, but is not an official vietcombank domain",
+     {
+      "brand": "vietcombank"
+     }
     ],
     [
      "check_no_https",
@@ -2008,7 +2146,10 @@
    },
    "lookalike": [
     40,
-    "Domain contains 'vietcombank' but is not an official vietcombank domain"
+    "Domain contains 'vietcombank' but is not an official vietcombank domain",
+    {
+     "brand": "vietcombank"
+    }
    ],
    "score": 75,
    "level": "dangerous",
@@ -2016,7 +2157,10 @@
     [
      "check_lookalike",
      40,
-     "Domain contains 'vietcombank' but is not an official vietcombank domain"
+     "Domain contains 'vietcombank' but is not an official vietcombank domain",
+     {
+      "brand": "vietcombank"
+     }
     ],
     [
      "check_punycode",

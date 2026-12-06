@@ -4,9 +4,13 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "build": "node build.mjs"
   },
   "dependencies": {
     "punycode": "2.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
   }
 }

@@ -8,7 +8,7 @@ import json
 import math
 from pathlib import Path
 
-from app.heuristics import ALL_CHECKS
+from app.heuristics import ALL_CHECKS, to_finding
 from app.lists import check_blacklist, is_allowlisted, is_verified
 from app.lookalike import check_lookalike
 from app.parser import parse_url
@@ -50,11 +50,11 @@ def run_rules(u) -> list:
     for check in ALL_CHECKS:
         result = check(u)
         if result:
-            findings.append({"rule": check.__name__, "points": result[0], "reason": result[1]})
+            findings.append(to_finding(check.__name__, result))
     # Popular (allowlisted) domains skip the lookalike checks on their own name only
     result = check_lookalike(u, check_domain=not is_allowlisted(u.registered_domain))
     if result:
-        findings.append({"rule": "check_lookalike", "points": result[0], "reason": result[1]})
+        findings.append(to_finding("check_lookalike", result))
     return findings
 
 def analyze(raw_url: str, use_blacklist: bool = True, weights: dict = None,
