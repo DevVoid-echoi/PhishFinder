@@ -1,0 +1,133 @@
+/* PhishFinder design tokens: colours, type, spacing, radius, shadow and motion for every screen.
+ * Pastels are for backgrounds and badges only. Text on them uses the "-ink" tone of the same family,
+ * each pair checked for WCAG AA (4.5:1 or more; the ratio is noted next to it). */
+
+:root,
+[data-theme="light"] {
+    /* Brand */
+    --pf-duck: #FFD966;          /* primary */
+    --pf-duck-light: #FFF4CC;
+    --pf-duck-ink: #5E4500;      /* 6.6 on duck, 8.2 on duck-light */
+    --pf-water: #A8D8EA;         /* secondary */
+    --pf-water-light: #E6F4F9;
+    --pf-water-ink: #1B5E7A;     /* 6.4 on water-light */
+
+    /* Verdicts */
+    --pf-safe: #B5EAD7;
+    --pf-safe-ink: #1E6A4F;      /* 4.9 on safe, 6.4 on bg */
+    --pf-suspicious: #FFCBA4;
+    --pf-suspicious-ink: #8F4210; /* 4.9 on suspicious, 7.0 on bg */
+    --pf-danger: #FF9AA2;
+    --pf-danger-ink: #7E1626;    /* 5.1 on danger */
+    --pf-stop: #C73744;          /* white text 5.2 */
+    --pf-safe-strong: #6FCFAB;   /* meter fills: shapes, not text */
+    --pf-suspicious-strong: #F5A46A;
+
+    /* Surfaces and text */
+    --pf-bg: #FFFDF7;
+    --pf-surface: #FFFFFF;
+    --pf-surface-sunken: #F7F3E8;
+    --pf-border: #ECE6D6;
+    --pf-text: #3D3A4B;          /* 10.8 on bg; never pure black */
+    --pf-text-muted: #6B6779;    /* 5.4 on bg */
+    --pf-on-duck: #3D3A4B;       /* 8.1 on duck: primary buttons */
+    --pf-focus: #1B5E7A;
+    --pf-chip: rgba(255, 255, 255, .72); /* hostname chip on a pastel card */
+    --pf-danger-value: #C73744;          /* the risk number on a dangerous page */
+    --pf-warning-bg: #FF9AA2;            /* full-page warning */
+    --pf-warning-muted: #4F3A44;         /* 5.1 on warning-bg (text-muted is only 2.7 there) */
+
+    /* Type: Nunito is bundled with the extension, never loaded from a CDN */
+    --pf-font: "Nunito", ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --pf-text-xs: 12px;
+    --pf-text-sm: 13px;
+    --pf-text-md: 15px;
+    --pf-text-lg: 18px;
+    --pf-text-xl: 22px;
+    --pf-text-2xl: 28px;
+    --pf-weight-regular: 500;
+    --pf-weight-bold: 800;
+    --pf-line: 1.5;
+
+    /* Spacing (4 px steps) */
+    --pf-space-1: 4px;
+    --pf-space-2: 8px;
+    --pf-space-3: 12px;
+    --pf-space-4: 16px;
+    --pf-space-5: 24px;
+    --pf-space-6: 32px;
+
+    /* Shape */
+    --pf-radius-sm: 12px;
+    --pf-radius-md: 16px;
+    --pf-radius-lg: 20px;
+    --pf-radius-pill: 999px;
+    --pf-shadow: 0 2px 10px rgba(61, 58, 75, .07);
+    --pf-shadow-raised: 0 6px 20px rgba(61, 58, 75, .12);
+
+    /* Motion */
+    --pf-ease: cubic-bezier(.34, 1.56, .64, 1); /* small bounce */
+    --pf-fast: 150ms;
+    --pf-slow: 300ms;
+
+    color-scheme: light;
+}
+
+/* Dark mode: soft dark pastels. Follows the system unless the page (or a panel) sets data-theme */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --pf-duck-light: #3B3420;
+        --pf-duck-ink: #FFE08A;
+        --pf-water-light: #1E3440;
+        --pf-water-ink: #A8D8EA;
+        --pf-safe: #1F3D34;
+        --pf-safe-ink: #B5EAD7;      /* 8.9 */
+        --pf-suspicious: #4A3224;
+        --pf-suspicious-ink: #FFCBA4; /* 8.1 */
+        --pf-danger: #4D2229;
+        --pf-danger-ink: #FFB3B9;    /* 7.9 */
+        --pf-bg: #1F1D29;
+        --pf-surface: #2A2737;
+        --pf-surface-sunken: #24222F;
+        --pf-border: #3A3648;
+        --pf-text: #EDEAF5;          /* 14.0 */
+        --pf-text-muted: #B4AEC6;    /* 6.8 on surface */
+        --pf-on-duck: #2A2737;       /* 10.6 on duck */
+        --pf-focus: #A8D8EA;
+        --pf-chip: rgba(0, 0, 0, .28);
+        --pf-danger-value: #FFB3B9;
+        --pf-warning-bg: #2B1E26;
+        --pf-warning-muted: #B4AEC6;
+        --pf-shadow: 0 2px 10px rgba(0, 0, 0, .25);
+        --pf-shadow-raised: 0 6px 20px rgba(0, 0, 0, .35);
+        color-scheme: dark;
+    }
+}
+
+[data-theme="dark"] {
+    --pf-duck-light: #3B3420;
+    --pf-duck-ink: #FFE08A;
+    --pf-water-light: #1E3440;
+    --pf-water-ink: #A8D8EA;
+    --pf-safe: #1F3D34;
+    --pf-safe-ink: #B5EAD7;
+    --pf-suspicious: #4A3224;
+    --pf-suspicious-ink: #FFCBA4;
+    --pf-danger: #4D2229;
+    --pf-danger-ink: #FFB3B9;
+    --pf-bg: #1F1D29;
+    --pf-surface: #2A2737;
+    --pf-surface-sunken: #24222F;
+    --pf-border: #3A3648;
+    --pf-text: #EDEAF5;
+    --pf-text-muted: #B4AEC6;
+    --pf-on-duck: #2A2737;
+    --pf-focus: #A8D8EA;
+    --pf-chip: rgba(0, 0, 0, .28);
+    --pf-danger-value: #FFB3B9;
+    --pf-warning-bg: #2B1E26;
+    --pf-warning-muted: #B4AEC6;
+    --pf-shadow: 0 2px 10px rgba(0, 0, 0, .25);
+    --pf-shadow-raised: 0 6px 20px rgba(0, 0, 0, .35);
+    color-scheme: dark;
+}

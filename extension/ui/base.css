@@ -1,0 +1,35 @@
+/* Base styles and the shared components, used by every extension page (not by the in-page banner,
+ * which lives in a Shadow DOM and imports tokens.css and components.css itself). */
+@import url("fonts/nunito.css");
+@import url("tokens.css");
+@import url("components/components.css");
+@import url("components/mascot.css");
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+    margin: 0;
+    background: var(--pf-bg);
+    color: var(--pf-text);
+    font-family: var(--pf-font);
+    font-size: var(--pf-text-md);
+    font-weight: var(--pf-weight-regular);
+    line-height: var(--pf-line);
+}
+
+h1, h2, h3, p { margin: 0; }
+
+a { color: var(--pf-water-ink); font-weight: 700; }
+
+:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 2px; border-radius: 6px; }
+
+.pf-visually-hidden {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; }
+}

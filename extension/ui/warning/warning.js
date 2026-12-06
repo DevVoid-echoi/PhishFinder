@@ -1,0 +1,43 @@
+// The warning page shown instead of a dangerous page: a plain, serious message first, the reasons,
+// one main button back to safety, and a small link to continue anyway (asked twice).
+import { t } from "../i18n.js";
+import { createDuck } from "../components/mascot.js";
+import { Button, Card, ReasonList, h } from "../components/ui.js";
+
+/**
+ * model: a PageModel (ui/model.js) for the blocked page; only host and reasons are needed.
+ * actions: { onBack(), onProceed() }
+ */
+export function renderWarning(root, model = {}, actions = {}) {
+    const state = { confirming: false };
+    const draw = () => root.replaceChildren(...view(model, state, actions, draw));
+    draw();
+}
+
+function view(model, state, actions, redraw) {
+    const reasons = model.reasons ?? [];
+    const proceed = state.confirming
+        ? Card({ class: "pf-card pf-card--plain pf-warning__confirm", children: [
+            h("p", {}, t("warning.proceed.confirm")),
+            Button({ label: t("warning.proceed.yes"), variant: "secondary", onClick: () => actions.onProceed?.() }),
+        ] })
+        : Button({ label: t("warning.proceed"), variant: "ghost", onClick: () => { state.confirming = true; redraw(); } });
+
+    return [
+        createDuck("danger", t("duck.danger"), 200),
+        h("h1", { class: "pf-warning__title" }, t("warning.title")),
+        h("p", { class: "pf-warning__lead" }, t("warning.lead")),
+        model.host ? h("div", { class: "pf-warning__site" },
+            h("span", { class: "pf-warning__site-label" }, t("warning.site")),
+            h("span", { class: "pf-warning__host" }, model.host)) : null,
+        reasons.length > 0 ? Card({ class: "pf-card pf-card--plain pf-warning__card", children: [
+            h("h2", { class: "pf-warning__card-title" }, t("reasons.title")),
+            ReasonList(reasons, { limit: 4 }),
+        ] }) : null,
+        h("div", { class: "pf-warning__actions" },
+            Button({ label: t("warning.back"), variant: "primary", onClick: () => actions.onBack?.(), autofocus: true }),
+            proceed),
+        h("p", { class: "pf-warning__help" }, t("warning.help")),
+        h("p", { class: "pf-warning__joke" }, t("warning.joke")),
+    ].filter(Boolean);
+}

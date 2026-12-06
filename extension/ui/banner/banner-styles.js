@@ -1,0 +1,75 @@
+// Styles of the in-page banner and link badges. They live in a closed Shadow DOM on someone else's
+// page, so they carry their own copy of the tokens they need: the page's CSS cannot reach them and
+// tokens.css cannot be loaded there without exposing the extension's files to every website.
+// Nunito is not available on web pages, so the system's rounded font is used.
+
+const TOKENS = `
+:host {
+    all: initial;
+    --pf-text: #3D3A4B; --pf-muted: #6B6779; --pf-surface: #FFFFFF; --pf-border: #ECE6D6;
+    --pf-suspicious: #FFCBA4; --pf-suspicious-ink: #8F4210; --pf-danger: #FF9AA2; --pf-danger-ink: #7E1626;
+    --pf-stop: #C73744; --pf-duck: #FFD966; --pf-focus: #1B5E7A;
+    --pf-font: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-family: var(--pf-font); color: var(--pf-text); line-height: 1.45;
+}
+@media (prefers-color-scheme: dark) {
+    :host {
+        --pf-text: #EDEAF5; --pf-muted: #B4AEC6; --pf-surface: #2A2737; --pf-border: #3A3648;
+        --pf-suspicious: #4A3224; --pf-suspicious-ink: #FFCBA4; --pf-danger: #4D2229; --pf-danger-ink: #FFB3B9;
+        --pf-focus: #A8D8EA;
+    }
+}
+:host([data-theme="light"]) {
+    --pf-text: #3D3A4B; --pf-muted: #6B6779; --pf-surface: #FFFFFF; --pf-border: #ECE6D6;
+    --pf-suspicious: #FFCBA4; --pf-suspicious-ink: #8F4210; --pf-danger: #FF9AA2; --pf-danger-ink: #7E1626; --pf-focus: #1B5E7A;
+}
+:host([data-theme="dark"]) {
+    --pf-text: #EDEAF5; --pf-muted: #B4AEC6; --pf-surface: #2A2737; --pf-border: #3A3648;
+    --pf-suspicious: #4A3224; --pf-suspicious-ink: #FFCBA4; --pf-danger: #4D2229; --pf-danger-ink: #FFB3B9; --pf-focus: #A8D8EA;
+}
+*, *::before, *::after { box-sizing: border-box; }
+button:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 2px; }
+`;
+
+export const BANNER_CSS = `${TOKENS}
+.banner {
+    position: fixed; right: 16px; bottom: 16px; z-index: 2147483647;
+    width: min(360px, calc(100vw - 32px)); padding: 14px 14px 12px; border-radius: 18px;
+    background: var(--pf-surface); color: var(--pf-text); font-size: 14px;
+    box-shadow: 0 10px 30px rgba(61, 58, 75, .22), 0 0 0 1px var(--pf-border);
+    display: grid; grid-template-columns: 56px 1fr auto; gap: 4px 12px; align-items: start;
+    animation: pf-in 260ms cubic-bezier(.34, 1.56, .64, 1);
+}
+.banner--inline { position: static; animation: none; }
+.banner--suspicious { border-top: 6px solid var(--pf-suspicious); }
+.banner--danger { border-top: 6px solid var(--pf-stop); }
+.duck { grid-row: span 3; width: 56px; height: 53px; }
+.duck svg { width: 100%; height: 100%; display: block; }
+.title { margin: 0; font-size: 15px; font-weight: 800; }
+.banner--suspicious .title { color: var(--pf-suspicious-ink); }
+.banner--danger .title { color: var(--pf-danger-ink); }
+.body { margin: 0; grid-column: 2 / 4; }
+.host { grid-column: 2 / 4; font-weight: 700; font-size: 13px; color: var(--pf-muted); overflow-wrap: anywhere; }
+.close {
+    grid-row: 1; grid-column: 3; width: 32px; height: 32px; border: 0; border-radius: 10px; cursor: pointer;
+    background: transparent; color: var(--pf-muted); font: 700 18px/1 var(--pf-font);
+}
+.close:hover { background: rgba(127, 127, 127, .15); color: var(--pf-text); }
+.why {
+    grid-column: 2 / 4; justify-self: start; border: 0; background: none; padding: 2px 0; cursor: pointer;
+    color: var(--pf-text); font: 700 13px var(--pf-font); text-decoration: underline; text-underline-offset: 3px;
+}
+.reasons { grid-column: 1 / 4; margin: 6px 0 0; padding: 10px 12px 10px 28px; border-radius: 12px; background: rgba(127, 127, 127, .08); font-size: 13px; }
+.reasons li + li { margin-top: 4px; }
+@keyframes pf-in { from { transform: translateY(16px) scale(.96); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .banner { animation: none; } }
+`;
+
+export const BADGE_CSS = `${TOKENS}
+.badge {
+    display: inline-flex; align-items: center; margin: 0 4px; padding: 1px 8px; border-radius: 999px;
+    font: 800 12px/1.6 var(--pf-font); white-space: nowrap; vertical-align: middle; cursor: help; border: 0;
+}
+.badge--suspicious { background: var(--pf-suspicious); color: var(--pf-suspicious-ink); }
+.badge--dangerous { background: var(--pf-stop); color: #FFFFFF; }
+`;

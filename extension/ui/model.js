@@ -1,0 +1,51 @@
+// The data every screen shows, and how it maps to the duck's mood and to readable reasons.
+//
+// PageModel (what the popup, the warning page and the banner receive; built by the extension logic):
+// {
+//   status: "ready" | "scanning" | "offline" | "unsupported" | "error",
+//   host: "vietcombank-xacthuc.com",         // hostname only
+//   level: "likely_safe" | "suspicious" | "dangerous",   // from analyze() in src/scorer.js
+//   score: 0-100,
+//   reasons: [{ rule, points, reason, params? }],         // analyze() reasons; params is optional:
+//                                                         // { brand, days, suffix } for friendlier text
+//   trusted: false,                                        // the user put this host in the trusted list
+//   serverChecked: true,                                   // false: only the local rules ran
+// }
+// "offline" means the server could not be reached; level, score and reasons then hold the local result.
+import { t, has } from "./i18n.js";
+
+// The mood follows the verdict first: a dangerous page is never shown with a sleeping duck
+export function moodFor(model) {
+    if (model.status === "scanning") return "scanning";
+    if (model.status === "unsupported" || model.status === "error") return "offline";
+    if (model.trusted) return "safe";
+    if (model.level === "dangerous") return "danger";
+    if (model.level === "suspicious") return "suspicious";
+    if (model.status === "offline") return "offline";
+    return "safe";
+}
+
+// Which set of texts (status.<key>.title/body) describes the model
+export function statusKey(model) {
+    if (model.status === "scanning" || model.status === "unsupported" || model.status === "error") return model.status;
+    if (model.trusted) return "trusted";
+    if (model.level === "dangerous") return "danger";
+    if (model.level === "suspicious") return "suspicious";
+    if (model.status === "offline") return "offline";
+    return "safe";
+}
+
+// Plain Vietnamese for a rule; uses the brand, days or suffix when the result carries them
+export function reasonText(reason) {
+    const params = reason.params ?? {};
+    for (const name of ["brand", "days", "suffix"]) {
+        const key = `reason.${reason.rule}.${name}`;
+        if (params[name] !== undefined && has(key)) return t(key, params);
+    }
+    return has(`reason.${reason.rule}`) ? t(`reason.${reason.rule}`) : t("reason.unknown");
+}
+
+// Strongest signs first; reasons are already sorted by points, this keeps it so for any caller
+export function topReasons(reasons = [], limit = 3) {
+    return [...reasons].sort((a, b) => b.points - a.points).slice(0, limit);
+}

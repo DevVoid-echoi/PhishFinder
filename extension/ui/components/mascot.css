@@ -1,0 +1,46 @@
+/* Small movements of the duck: blink, bobbing float, twinkle, floating z's. None with reduced motion. */
+.pf-duck { display: block; overflow: visible; }
+
+.pf-duck .pf-blink,
+.pf-duck .pf-bob,
+.pf-duck .pf-twinkle,
+.pf-duck .pf-ripple,
+.pf-duck .pf-z {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.pf-duck .pf-blink { animation: pf-blink 4.8s infinite; }
+.pf-duck .pf-bob { animation: pf-bob 1.8s ease-in-out infinite; }
+.pf-duck .pf-twinkle { animation: pf-twinkle 2.4s ease-in-out infinite; }
+.pf-duck .pf-z { animation: pf-float 3s ease-in-out infinite; }
+.pf-duck .pf-ripple { animation: pf-ripple 2.6s ease-in-out infinite; }
+
+@keyframes pf-blink {
+    0%, 93%, 100% { transform: scaleY(1); }
+    96% { transform: scaleY(.1); }
+}
+
+@keyframes pf-bob {
+    0%, 100% { transform: translateY(0) rotate(0); }
+    50% { transform: translateY(3px) rotate(-6deg); }
+}
+
+@keyframes pf-twinkle {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(.7); opacity: .6; }
+}
+
+@keyframes pf-ripple {
+    0%, 100% { transform: scaleX(1); opacity: .7; }
+    50% { transform: scaleX(1.15); opacity: .35; }
+}
+
+@keyframes pf-float {
+    0%, 100% { transform: translateY(0); opacity: .9; }
+    50% { transform: translateY(-3px); opacity: .6; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pf-duck * { animation: none !important; }
+}
