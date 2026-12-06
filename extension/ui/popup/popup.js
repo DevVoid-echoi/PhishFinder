@@ -56,7 +56,7 @@ function view(model, state, actions, redraw) {
             h("h2", { class: "pf-popup__section-title" }, t("reasons.title")),
             ReasonList(reasons, { limit: state.expanded ? Infinity : 3 }),
             state.expanded && reasons.length > 0 ? technical(reasons) : null,
-            model.status === "offline" || model.serverChecked === false ? h("p", { class: "pf-popup__note" }, t("status.local_only")) : null,
+            model.status === "offline" ? h("p", { class: "pf-popup__note" }, t("status.local_only")) : null,
         ],
     });
 
