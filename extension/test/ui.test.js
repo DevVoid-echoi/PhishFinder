@@ -44,6 +44,11 @@ test("the danger message starts plain and serious", () => {
     assert.match(t("warning.lead"), /^Đừng nhập mật khẩu/);
 });
 
+test("a safe page still reminds the user not to type an OTP from a message link", () => {
+    setLocale("vi");
+    assert.match(t("status.safe.reminder"), /OTP/);
+});
+
 test("trusted sites accept a hostname or a pasted link, nothing else", () => {
     assert.equal(cleanHost("  https://Shop.Example.com/login?a=1 "), "shop.example.com");
     assert.equal(cleanHost("congty.vn."), "congty.vn");
