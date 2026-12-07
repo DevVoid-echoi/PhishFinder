@@ -10,6 +10,7 @@
 .pf-hero .pf-badge { background: var(--pf-surface); }
 .pf-hero__title { font-size: var(--pf-text-lg); font-weight: var(--pf-weight-bold); line-height: 1.3; }
 .pf-hero__body { font-size: var(--pf-text-sm); }
+.pf-hero__reminder { font-size: var(--pf-text-xs); font-weight: 700; padding: 6px 10px; border-radius: var(--pf-radius-sm); background: var(--pf-chip); }
 .pf-hero__joke { font-size: var(--pf-text-xs); opacity: .85; font-style: italic; }
 .pf-hero__host {
     max-width: 100%; padding: 4px 12px; border-radius: var(--pf-radius-pill);

@@ -23,6 +23,8 @@ const vi = {
 
     "status.safe.title": "Nước trong veo, không có cá lạ! 🐟",
     "status.safe.body": "Vịt chưa thấy dấu hiệu lừa đảo nào trên trang này.",
+    // No check catches everything: a "safe" page must never make the user drop their guard
+    "status.safe.reminder": "Vẫn nhớ: đừng nhập OTP hay mật khẩu khi được nhắn link qua tin nhắn.",
     "status.suspicious.title": "Hmm, con cá này trông hơi lạ…",
     "status.suspicious.body": "Trang có vài dấu hiệu đáng ngờ. Cẩn thận trước khi nhập mật khẩu, OTP hay số thẻ nhé.",
     "status.danger.title": "Trang này có dấu hiệu lừa đảo.",
@@ -159,6 +161,7 @@ const en = {
     "level.trusted": "Trusted by you",
     "status.safe.title": "Clear water, no strange fish! 🐟",
     "status.safe.body": "The duck found no sign of a scam on this page.",
+    "status.safe.reminder": "Still: never type an OTP or password on a link someone sent you in a message.",
     "status.suspicious.title": "Hmm, this fish looks a bit odd…",
     "status.suspicious.body": "This page has some suspicious signs. Be careful before typing a password, OTP or card number.",
     "status.danger.title": "This page shows signs of a scam.",
