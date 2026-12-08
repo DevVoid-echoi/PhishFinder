@@ -12,6 +12,8 @@ export function renderWarning(root, model = {}, actions = {}) {
     const state = { confirming: false };
     const draw = () => root.replaceChildren(...view(model, state, actions, draw));
     draw();
+    // Keyboard users start on "go back"; preventScroll keeps the page (or a preview) where it is
+    root.querySelector(".pf-button--primary")?.focus({ preventScroll: true });
 }
 
 function view(model, state, actions, redraw) {
@@ -35,7 +37,7 @@ function view(model, state, actions, redraw) {
             ReasonList(reasons, { limit: 4 }),
         ] }) : null,
         h("div", { class: "pf-warning__actions" },
-            Button({ label: t("warning.back"), variant: "primary", onClick: () => actions.onBack?.(), autofocus: true }),
+            Button({ label: t("warning.back"), variant: "primary", onClick: () => actions.onBack?.() }),
             proceed),
         h("p", { class: "pf-warning__help" }, t("warning.help")),
         h("p", { class: "pf-warning__joke" }, t("warning.joke")),

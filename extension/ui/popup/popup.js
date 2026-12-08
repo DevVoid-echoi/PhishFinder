@@ -42,6 +42,7 @@ function view(model, state, actions, redraw) {
             h("h1", { class: "pf-hero__title" }, t(`status.${key}.title`)),
             h("p", { class: "pf-hero__body" }, t(`status.${key}.body`)),
             key === "danger" ? h("p", { class: "pf-hero__joke" }, t("status.danger.joke")) : null,
+            key === "safe" ? h("p", { class: "pf-hero__reminder" }, t("status.safe.reminder")) : null,
             model.host ? h("span", { class: "pf-hero__host", title: model.host }, model.host) : null,
         ],
     });
