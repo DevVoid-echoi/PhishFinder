@@ -1,21 +1,17 @@
-// The popup's only link to the extension logic. The UI calls these three functions and nothing else,
-// so the logic can change without touching the screens.
-//
-// Until the background answers with a PageModel (see ui/model.js), the popup shows the error state:
-// getPopupModel() must be replaced by a call to the background for the current tab, and sendReport()
-// by a call to POST /v1/report through the background.
+// The popup's only link to the extension logic: three functions, nothing else.
 
+// The result the background keeps for the tab the user is looking at
 export async function getPopupModel() {
-    return { status: "error" };
+    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+    if (!tab?.id) return { status: "unsupported" };
+    return chrome.runtime.sendMessage({ type: "popup:get", tabId: tab.id });
 }
 
 // verdict: "confirmed_phishing" or "false_positive". Resolves to true once the report was sent.
 export async function sendReport(model, verdict) {
-    void model;
-    void verdict;
-    return false;
+    return (await chrome.runtime.sendMessage({ type: "report", host: model.host, shownLevel: model.level, verdict })) === true;
 }
 
 export function openSettings() {
-    globalThis.chrome?.runtime?.openOptionsPage?.();
+    chrome.runtime.openOptionsPage();
 }

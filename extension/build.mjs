@@ -28,4 +28,6 @@ await build({
     logLevel: "info",
 });
 cpSync(here("static"), here("dist"), { recursive: true });
+// The screens run as they are: extension pages load their ES modules directly
+cpSync(here("ui"), here("dist/ui"), { recursive: true });
 for (const [from, to] of DATA) cpSync(here(from), here(`dist/${to}`));
