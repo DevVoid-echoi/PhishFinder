@@ -1,12 +1,17 @@
 import csv
 import random
-from datetime import date
+import re
+from datetime import date, datetime, timezone
 from pathlib import Path
 
+from app.heuristics import to_finding
+from app.online import evaluate_age
 from app.parser import parse_url
 
 RED = {"dangerous"}
 WARN = {"dangerous", "suspicious"}
+# A bare domain from a list, written as http://<host>/: its real scheme was never seen
+BARE = re.compile(r"http://([^/?#]+)/")
 
 
 def as_url(entry: str) -> str:
@@ -131,21 +136,44 @@ def phishvn_splits(rows: list, val_ratio: float = 0.2) -> dict:
     }
 
 
-def load_signals(path: Path) -> dict:
-    """signals.csv (collect_signals) -> {url: {"domain_age", "tls"}}: the findings the server would
-    have returned on the lookup day, in the form calibrate(extra=...) expects."""
-    extra = {}
+def signal_rows(path: Path) -> list:
+    """signals.csv (collect_signals), one dict per looked-up host: url, label, day, and findings, the
+    reasons /v1/reputation would have returned that day, with the same points.
+    A bare domain takes the scheme its server offered: https when a valid certificate answered.
+    Otherwise every bare domain stays http://, and check_no_https fires on all of them."""
+    rows = []
     if not path.exists():
-        return extra
+        return rows
     with open(path, encoding="utf-8", newline="") as f:
         for row in csv.DictReader(f):
             day = date.fromisoformat(row["looked_up"])
-            fired = set()
-            # Same limits as the server: domain under 180 days, invalid or under-7-day certificate
-            if row["created"] and 0 <= (day - date.fromisoformat(row["created"])).days < 180:
-                fired.add("domain_age")
-            if row["tls"] == "invalid" or (row["cert_issued"] and
-                                           0 <= (day - date.fromisoformat(row["cert_issued"])).days < 7):
-                fired.add("tls")
-            extra[row["url"]] = fired
-    return extra
+            url = row["url"]
+            bare = BARE.fullmatch(url)
+            if bare and row["tls"] == "valid":
+                url = f"https://{bare.group(1)}/"
+            findings = []
+            if row["created"]:
+                created = datetime.fromisoformat(row["created"]).replace(tzinfo=timezone.utc)
+                age = evaluate_age(created, now=datetime(day.year, day.month, day.day, tzinfo=timezone.utc))
+                if age:
+                    findings.append(to_finding("domain_age", age))
+            # Same limits as the server: an invalid certificate, or one issued under 7 days before
+            if row["tls"] == "invalid":
+                findings.append({"rule": "tls", "points": 30, "reason": "Invalid TLS certificate"})
+            elif row["cert_issued"] and 0 <= (day - date.fromisoformat(row["cert_issued"])).days < 7:
+                findings.append({"rule": "tls", "points": 20, "reason": "TLS certificate issued under 7 days ago"})
+            rows.append({"url": url, "label": row["label"], "day": row["looked_up"], "findings": findings})
+    return rows
+
+def load_signals(path: Path) -> dict:
+    """{url: {"domain_age", "tls"}}: the server findings by URL, as calibrate(extra=...) expects."""
+    return {r["url"]: {f["rule"] for f in r["findings"]} for r in signal_rows(path)}
+
+def split_by_day(rows: list, val_ratio: float = 0.2, test_ratio: float = 0.2) -> dict:
+    """Learn on the first lookup days, choose thresholds on the next, measure on the last ones:
+    a model must work on hosts it has never seen, as in production."""
+    days = sorted({r["day"] for r in rows})
+    n_test = max(1, round(len(days) * test_ratio))
+    n_val = max(1, round(len(days) * val_ratio))
+    groups = {"train": days[:-n_test - n_val], "val": days[-n_test - n_val:-n_test], "test": days[-n_test:]}
+    return {name: [r for r in rows if r["day"] in set(ds)] for name, ds in groups.items()}

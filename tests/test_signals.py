@@ -1,7 +1,7 @@
 """Tests for server-signal collection: conversion to calibration features and sampling (offline)."""
 import csv
 
-from app.evaluation import load_signals
+from app.evaluation import load_signals, signal_rows, split_by_day
 from scripts.collect_signals import FIELDS, pick
 
 ROWS = [
@@ -26,11 +26,31 @@ def write(tmp_path):
 def test_signals_become_server_findings(tmp_path):
     assert load_signals(write(tmp_path)) == {
         "http://new.top/": {"domain_age"},
-        "http://old.com/": set(),
+        "https://old.com/": set(),
         "http://badcert.com/": {"tls"},
-        "http://freshcert.com/": {"tls"},
-        "http://halfyear.com/": {"domain_age"},
+        "https://freshcert.com/": {"tls"},
+        "https://halfyear.com/": {"domain_age"},
     }
+
+def test_bare_domain_takes_the_scheme_its_server_offered(tmp_path):
+    urls = [r["url"] for r in signal_rows(write(tmp_path))]
+    # A valid certificate means https; no answer on 443 or an invalid one keeps http
+    assert urls == ["http://new.top/", "https://old.com/", "http://badcert.com/",
+                    "https://freshcert.com/", "https://halfyear.com/"]
+
+def test_findings_have_the_server_points(tmp_path):
+    rows = {r["url"]: r["findings"] for r in signal_rows(write(tmp_path))}
+    assert [(f["rule"], f["points"], f.get("params")) for f in rows["http://new.top/"]] == [("domain_age", 35, {"days": 3})]
+    assert [(f["rule"], f["points"]) for f in rows["http://badcert.com/"]] == [("tls", 30)]
+    assert [(f["rule"], f["points"]) for f in rows["https://freshcert.com/"]] == [("tls", 20)]
+    assert [(f["rule"], f["points"]) for f in rows["https://halfyear.com/"]] == [("domain_age", 15)]
+
+def test_split_by_day_keeps_whole_days_in_order():
+    rows = [{"day": f"2026-11-{d:02d}", "label": "benign"} for d in range(1, 11)]
+    parts = split_by_day(rows)
+    assert [r["day"] for r in parts["test"]] == ["2026-11-09", "2026-11-10"]
+    assert [r["day"] for r in parts["val"]] == ["2026-11-07", "2026-11-08"]
+    assert len(parts["train"]) == 6
 
 def test_missing_file_gives_no_signals(tmp_path):
     assert load_signals(tmp_path / "none.csv") == {}
