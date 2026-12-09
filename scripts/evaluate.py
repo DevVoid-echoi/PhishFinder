@@ -9,6 +9,9 @@ PhishVN (data/raw/phishvn/dataset_url.csv) is added to training, validation and 
 Run: python -m scripts.evaluate              measure hand-written points and data/weights.json
      python -m scripts.evaluate --calibrate  learn weights; save data/weights.json only if they beat
                                              the hand-written points on validation
+     python -m scripts.evaluate --signals    measure on the hosts looked up by collect_signals, with the
+                                             server's findings (domain age, TLS), split by lookup day:
+                                             hand-written points against weights learned on them
 """
 import sys
 from functools import partial
@@ -25,6 +28,8 @@ from app.evaluation import (
     phishvn_splits,
     print_report,
     random_split,
+    signal_rows,
+    split_by_day,
 )
 from app.scorer import analyze, WEIGHTS, WEIGHTS_FILE
 
@@ -36,7 +41,44 @@ def detected(urls: list, analyze_fn) -> float:
     return evaluate([], urls, analyze_fn)["recall_any"] if urls else 0.0
 
 
+def signals_mode() -> None:
+    """The extension asks the server about every host outside the top 10,000 and adds its findings,
+    so that is the scoring to measure, against weights learned with the same findings."""
+    rows = signal_rows(EVAL / "signals.csv")
+    parts = split_by_day(rows)
+    findings = {r["url"]: r["findings"] for r in rows}
+    extra = {url: {f["rule"] for f in fs} for url, fs in findings.items()}
+
+    def urls(part: str, label: str) -> list:
+        return [r["url"] for r in parts[part] if r["label"] == label]
+
+    def with_server(url: str, weights: dict) -> dict:
+        return analyze(url, use_blacklist=False, weights=weights, extra_reasons=findings[url])
+
+    for part in ("train", "val", "test"):
+        days = sorted({r["day"] for r in parts[part]})
+        print(f"{part:5}: {days[0]} to {days[-1]}, {len(urls(part, 'benign'))} benign, {len(urls(part, 'phishing'))} phishing")
+    hand = partial(with_server, weights={})
+    print("\n== Hand-written points with server findings (test days) ==")
+    print_report(evaluate(urls("test", "benign"), urls("test", "phishing"), hand), max_false_alarms=0)
+
+    model = calibrate(urls("train", "benign"), urls("train", "phishing"), urls("val", "benign"),
+                      urls("val", "phishing"), extra=extra)
+    learned = partial(with_server, weights=model)
+    print(f"\nLearned: L2 {model['l2']}  thresholds {model['thresholds']}")
+    for rule, weight in sorted(model["weights"].items(), key=lambda kv: -kv[1]):
+        print(f"  {weight:+7.3f}  {rule}")
+    print(f"  {model['bias']:+7.3f}  (bias)")
+    h, m = detected(urls("val", "phishing"), hand), detected(urls("val", "phishing"), learned)
+    print(f"  validation detection: hand-written {h:.1%}, learned {m:.1%}")
+    print("\n== Learned weights (test days, never used for learning) ==")
+    print_report(evaluate(urls("test", "benign"), urls("test", "phishing"), learned), max_false_alarms=0)
+
+
 def main() -> None:
+    if "--signals" in sys.argv:
+        signals_mode()
+        return
     phishing = load_phishing(EVAL / "phishing.csv")
     benign = load_benign(EVAL / "benign.txt", EVAL / "benign_vn.txt", EVAL / "benign_private.txt")
     benign = drop_conflicts(benign, [u for u, _ in phishing])
