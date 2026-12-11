@@ -19,7 +19,7 @@ const ctxPromise = (async () => ({
     suffixes: loadSuffixList(await readData("data/public_suffix_list.dat")),
     brands: loadBrands(await readData("data/brands.json")),
     lists: loadLists(JSON.parse(await readData("data/lists.json"))),
-    model: null,
+    model: JSON.parse(await readData("data/weights.json")),
 }))();
 
 // The same key and defaults as ui/options/bridge.js
