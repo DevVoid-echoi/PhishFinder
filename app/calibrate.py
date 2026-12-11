@@ -9,7 +9,7 @@ import json
 from collections import Counter
 
 from app.parser import parse_url
-from app.scorer import run_rules, sigmoid, weighted_score
+from app.scorer import hand_level, run_rules, sigmoid, weighted_score
 
 
 def features(url: str, extra: dict = None) -> frozenset:
@@ -50,19 +50,25 @@ def train(benign: list, phishing: list, epochs: int=5000, lr: float=0.5, l2: flo
             w[r] -= lr * (grad_w[r] / total + l2 * w[r])
     return {"bias": b, "weights": w}
 
-def pick_threshold(scores: list, max_rate: float) -> int:
-    """Smallest threshold whose share of scores at or above it does not exceed max_rate."""
+def pick_threshold(scores: list, max_rate: float, already: list = None) -> int:
+    """Smallest threshold whose share of scores at or above it does not exceed max_rate.
+    already[i]: page i is warned anyway (by the URL rules), whatever the threshold."""
+    already = already or [False] * len(scores)
     for t in range(1, 101):
-        if sum (1 for s in scores if s>=t) / max(len(scores), 1) <= max_rate:
+        if sum(1 for s, a in zip(scores, already) if a or s >= t) / max(len(scores), 1) <= max_rate:
             return t
     return 101 # no threshold meets the target: never warn at this level
 
 def thresholds_for(model: dict, benign_val_features:list, red_fpr: float, yellow_fpr: float,
-                  min_red: int, min_yellow:int) -> dict:
+                  min_red: int, min_yellow:int, hand_levels: list = None) -> dict:
+    """hand_levels: the URL rules' own level for each page. The learned weights only raise it, so
+    the targets hold for the two together: pages the rules already warn count against them."""
     scores = [weighted_score(model, f) for f in benign_val_features]
+    hand_levels = hand_levels or ["likely_safe"] * len(scores)
     # Floors: a red warning blocks the page, so it must never fire below min_red
-    red = max(pick_threshold(scores, red_fpr), min_red)
-    yellow = min(max(pick_threshold(scores, yellow_fpr), min_yellow), red)
+    red = max(pick_threshold(scores, red_fpr, [h == "dangerous" for h in hand_levels]), min_red)
+    yellow = pick_threshold(scores, yellow_fpr, [h != "likely_safe" for h in hand_levels])
+    yellow = min(max(yellow, min_yellow), red)
     return {"red": red, "yellow": yellow}
 
 def calibrate(benign_train: list, phish_train: list, benign_val: list, phish_val: list,
@@ -73,11 +79,13 @@ def calibrate(benign_train: list, phish_train: list, benign_val: list, phish_val
     the model that detects the most validation phishing. The test split is never touched."""
     counts = group(benign_train, phish_train, extra)
     benign_val_f = [features(u,extra) for u in benign_val]
+    benign_val_hand = [hand_level(parse_url(u)) for u in benign_val]
     phish_val_f = [features(u, extra) for u in phish_val]
     best = None
     for l2 in l2_grid:
         model = train(benign_train, phish_train, l2=l2, counts=counts)
-        model["thresholds"] = thresholds_for(model, benign_val_f, red_fpr, yellow_fpr, min_red, min_yellow)
+        model["thresholds"] = thresholds_for(model, benign_val_f, red_fpr, yellow_fpr, min_red, min_yellow,
+                                             benign_val_hand)
         caught = sum(1 for f in phish_val_f if weighted_score(model, f) >= model["thresholds"]["yellow"])
         model["l2"] = l2
         model["val_recall_yellow"] = caught / max(len(phish_val_f), 1)

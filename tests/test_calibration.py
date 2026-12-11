@@ -80,6 +80,13 @@ def test_calibrated_model_on_unseen_data(data, model):
 def test_no_threshold_meets_an_imposible_target():
     assert cal.pick_threshold([100] * 10, max_rate=0.0) == 101
 
+def test_thresholds_count_the_pages_the_url_rules_already_warn():
+    # One page in four is warned by the rules anyway: the learned score may add no other one
+    assert cal.pick_threshold([10, 10, 90, 90], max_rate=0.25) == 91
+    assert cal.pick_threshold([10, 10, 90, 90], max_rate=0.25, already=[True, False, False, False]) == 91
+    assert cal.pick_threshold([10, 10, 90, 90], max_rate=0.5, already=[True, False, False, False]) == 91
+    assert cal.pick_threshold([10, 10, 90, 90], max_rate=0.75, already=[True, False, False, False]) == 11
+
 def test_empty_weights_force_hand_written_points(model):
     url = "http://vietcombank-xacthuc.com/dang-nhap"
     assert analyze(url, weights={})["score"] == 70
@@ -99,6 +106,12 @@ def test_server_reason_raises_the_score():
     model["thresholds"] = {"red": 70, "yellow": 40}
     young = [{"rule": "domain_age", "points": 35, "reason": "Domain was registered 3 days ago"}]
     assert (analyze("https://abc.vn", weights=model, extra_reasons=young)["score"] > analyze("https://abc.vn", weights=model)["score"])
+
+def test_learned_weights_never_lower_the_url_rules():
+    # Weights that call everything safe still leave a brand look-alike red, as the URL rules say
+    model = {"bias": -10.0, "weights": {}, "thresholds": {"red": 95, "yellow": 90}}
+    r = analyze("http://vietcombank-xacthuc.com/dang-nhap", use_blacklist=False, weights=model)
+    assert (r["score"], r["level"]) == (70, "dangerous")
 
 def test_level_uses_the_model_threshold():
     # Score 50 sits between the default thresholds (60/30) and the model's (95/90)

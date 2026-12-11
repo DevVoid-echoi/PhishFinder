@@ -8,6 +8,7 @@ from app.evaluation import (
     is_vietnamese,
     load_benign,
     load_phishing,
+    meets_targets,
     time_split
 )
 from app.parser import parse_url
@@ -50,6 +51,11 @@ def test_drop_conflicts_removes_hosts_labelled_phishing():
 ])
 def test_vietnamese_subset_uses_suffix_only(url, expected):
     assert is_vietnamese(url) is expected
+
+def test_targets_need_both_false_alarm_rates():
+    assert meets_targets({"fpr_red": 0.0, "fpr_any": 0.004})
+    assert not meets_targets({"fpr_red": 0.001, "fpr_any": 0.004})
+    assert not meets_targets({"fpr_red": 0.0, "fpr_any": 0.006})
 
 def test_metrics_with_english_levels():
     def fake(u):

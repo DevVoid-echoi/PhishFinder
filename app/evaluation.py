@@ -10,6 +10,8 @@ from app.parser import parse_url
 
 RED = {"dangerous"}
 WARN = {"dangerous", "suspicious"}
+# False-alarm targets on legitimate pages: a red warning blocks the page, a yellow one only warns
+TARGETS = {"fpr_red": 0.0005, "fpr_any": 0.005}
 # A bare domain from a list, written as http://<host>/: its real scheme was never seen
 BARE = re.compile(r"http://([^/?#]+)/")
 
@@ -86,6 +88,9 @@ def evaluate(benign: list, phishing: list, analyze_fn) -> dict:
         "recall_any_vn": rate(vn_phish, WARN),
         "false_positives": [(u, level) for u, level in benign_levels if level in WARN],
     }
+
+def meets_targets(r: dict) -> bool:
+    return r["fpr_red"] <= TARGETS["fpr_red"] and r["fpr_any"] <= TARGETS["fpr_any"]
 
 def print_report(r: dict, max_false_alarms: int = 50) -> None:
     print(f"Benign: {r['n_benign']:,}   Phishing: {r['n_phishing']:,} (Vietnamese: {r['n_phishing_vn']:,})")

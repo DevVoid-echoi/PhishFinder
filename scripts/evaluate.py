@@ -11,7 +11,8 @@ Run: python -m scripts.evaluate              measure hand-written points and dat
                                              the hand-written points on validation
      python -m scripts.evaluate --signals    measure on the hosts looked up by collect_signals, with the
                                              server's findings (domain age, TLS), split by lookup day:
-                                             hand-written points against weights learned on them
+                                             hand-written points against weights learned on them;
+                                             with --calibrate, save the weights if they win
 """
 import sys
 from functools import partial
@@ -25,6 +26,7 @@ from app.evaluation import (
     load_benign,
     load_phishing,
     load_phishvn,
+    meets_targets,
     phishvn_splits,
     print_report,
     random_split,
@@ -41,9 +43,11 @@ def detected(urls: list, analyze_fn) -> float:
     return evaluate([], urls, analyze_fn)["recall_any"] if urls else 0.0
 
 
-def signals_mode() -> None:
+def signals_mode(save_weights: bool) -> None:
     """The extension asks the server about every host outside the top 10,000 and adds its findings,
-    so that is the scoring to measure, against weights learned with the same findings."""
+    so that is the scoring to measure, against weights learned with the same findings. Of the
+    scorings that meet both false-alarm targets on the validation days, the one that detects most
+    wins; the weights are saved only if they are that one."""
     rows = signal_rows(EVAL / "signals.csv")
     parts = split_by_day(rows)
     findings = {r["url"]: r["findings"] for r in rows}
@@ -62,22 +66,38 @@ def signals_mode() -> None:
     print("\n== Hand-written points with server findings (test days) ==")
     print_report(evaluate(urls("test", "benign"), urls("test", "phishing"), hand), max_false_alarms=0)
 
+    # Aim at 0.4% on the validation days to keep under the 0.5% target on new days
     model = calibrate(urls("train", "benign"), urls("train", "phishing"), urls("val", "benign"),
-                      urls("val", "phishing"), extra=extra)
+                      urls("val", "phishing"), extra=extra, yellow_fpr=0.004)
     learned = partial(with_server, weights=model)
     print(f"\nLearned: L2 {model['l2']}  thresholds {model['thresholds']}")
     for rule, weight in sorted(model["weights"].items(), key=lambda kv: -kv[1]):
         print(f"  {weight:+7.3f}  {rule}")
     print(f"  {model['bias']:+7.3f}  (bias)")
-    h, m = detected(urls("val", "phishing"), hand), detected(urls("val", "phishing"), learned)
-    print(f"  validation detection: hand-written {h:.1%}, learned {m:.1%}")
+    url_rules = partial(analyze, use_blacklist=False, weights={})
+    scorings = {"URL rules only": url_rules, "hand-written + server": hand, "learned": learned}
+    print("\nValidation days:")
+    eligible = {}
+    for name, fn in scorings.items():
+        r = evaluate(urls("val", "benign"), urls("val", "phishing"), fn)
+        ok = meets_targets(r)
+        print(f"  {name:22} false alarms {r['fpr_any']:.2%} (red {r['fpr_red']:.2%})  "
+              f"detected {r['recall_any']:.1%}  {'meets the targets' if ok else 'misses the targets'}")
+        if ok:
+            eligible[name] = r["recall_any"]
+    best = max(eligible, key=eligible.get) if eligible else None
     print("\n== Learned weights (test days, never used for learning) ==")
     print_report(evaluate(urls("test", "benign"), urls("test", "phishing"), learned), max_false_alarms=0)
+    if save_weights and best == "learned":
+        save(model, WEIGHTS_FILE)
+        print(f"Saved {WEIGHTS_FILE}")
+    elif save_weights:
+        print(f"Not saved: {best or 'no scoring'} does best within the targets on the validation days")
 
 
 def main() -> None:
     if "--signals" in sys.argv:
-        signals_mode()
+        signals_mode(save_weights="--calibrate" in sys.argv)
         return
     phishing = load_phishing(EVAL / "phishing.csv")
     benign = load_benign(EVAL / "benign.txt", EVAL / "benign_vn.txt", EVAL / "benign_private.txt")

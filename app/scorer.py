@@ -35,6 +35,12 @@ def weighted_score(model: dict, rules: set) -> int:
     z = model["bias"] + sum(model["weights"].get(r, 0.0) for r in rules)
     return round (100 * sigmoid(z))
 
+SEVERITY = {"likely_safe": 0, "suspicious": 1, "dangerous": 2}
+
+def hand_level(u) -> str:
+    """The level the URL rules give with their hand-written points, without the server's findings."""
+    return score_to_level(min(sum(r["points"] for r in run_rules(u)), 100))
+
 def score_to_level(score: int, red: int = 60, yellow: int = 30) -> str:
     if score >= red:
         return "dangerous"
@@ -66,15 +72,21 @@ def analyze(raw_url: str, use_blacklist: bool = True, weights: dict = None,
         return {"url": raw_url, "error": "Could not extract a hostname from this URL"}
     model = WEIGHTS if weights is None else weights
 
-    reasons = run_rules(u) + list(extra_reasons or [])
+    local = run_rules(u)
+    reasons = local + list(extra_reasons or [])
     hit = check_blacklist(u) if use_blacklist else None
     if hit:
         # Reported phishing: always dangerous, whatever the model says
         reasons.append({"rule": "check_blacklist", "points": hit[0], "reason": hit[1]})
         score, level = 100, "dangerous"
     elif model:
+        # The learned weights can only raise the level the URL rules give with their hand-written
+        # points: those rules were checked on Vietnamese phishing, the weights were learned on feeds
+        hand = min(sum(r["points"] for r in local), 100)
         score = weighted_score(model, {r["rule"] for r in reasons})
         level = score_to_level(score, **model["thresholds"])
+        if SEVERITY[score_to_level(hand)] > SEVERITY[level]:
+            score, level = max(score, hand), score_to_level(hand)
     else:
         score = min(sum(r["points"] for r in reasons), 100)
         level = score_to_level(score)
