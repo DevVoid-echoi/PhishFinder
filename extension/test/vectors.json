@@ -184,8 +184,8 @@
     ]
    ],
    "weighted": [
-    12,
-    "likely_safe"
+    30,
+    "suspicious"
    ]
   },
   {
@@ -295,8 +295,8 @@
     ]
    ],
    "weighted": [
-    21,
-    "likely_safe"
+    40,
+    "suspicious"
    ]
   },
   {
@@ -590,8 +590,8 @@
     ]
    ],
    "weighted": [
-    21,
-    "likely_safe"
+    35,
+    "suspicious"
    ]
   },
   {
@@ -632,8 +632,8 @@
     ]
    ],
    "weighted": [
-    62,
-    "suspicious"
+    65,
+    "dangerous"
    ]
   },
   {
@@ -665,8 +665,8 @@
     ]
    ],
    "weighted": [
-    21,
-    "likely_safe"
+    35,
+    "suspicious"
    ]
   },
   {
@@ -2000,8 +2000,8 @@
     ]
    ],
    "weighted": [
-    21,
-    "likely_safe"
+    40,
+    "suspicious"
    ]
   },
   {
@@ -2033,8 +2033,8 @@
     ]
    ],
    "weighted": [
-    21,
-    "likely_safe"
+    40,
+    "suspicious"
    ]
   },
   {
@@ -2235,8 +2235,8 @@
     ]
    ],
    "weighted": [
-    21,
-    "likely_safe"
+    40,
+    "suspicious"
    ]
   }
  ]
