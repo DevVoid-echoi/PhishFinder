@@ -2,7 +2,8 @@
 //
 // Two modes:
 // - no learned model: add the hand-written points
-// - a learned model (data/weights.json): logistic regression on the fired rules, score = P(phishing)
+// - a learned model (data/weights.json): logistic regression on the fired rules, score = P(phishing),
+//   which can only raise the level of the hand-written URL rules
 import { ALL_CHECKS, toFinding } from "./heuristics.js";
 import { checkBlacklist, isAllowlisted, isVerified } from "./lists.js";
 import { checkLookalike } from "./lookalike.js";
@@ -28,6 +29,8 @@ export function weightedScore(model, rules) {
     for (const r of rules) z += model.weights[r] ?? 0;
     return roundHalfEven(100 * sigmoid(z));
 }
+
+const SEVERITY = { likely_safe: 0, suspicious: 1, dangerous: 2 };
 
 export function scoreToLevel(score, red = 60, yellow = 30) {
     if (score >= red) return "dangerous";
@@ -57,7 +60,8 @@ export function analyze(rawUrl, ctx, { useBlacklist = true, weights, extraReason
     if (!u.hostname) return { url: rawUrl, error: "Could not extract a hostname from this URL" };
     const model = weights === undefined ? ctx.model : weights;
 
-    const reasons = [...runRules(u, ctx), ...extraReasons];
+    const local = runRules(u, ctx);
+    const reasons = [...local, ...extraReasons];
     const hit = useBlacklist ? checkBlacklist(u, ctx.lists, ctx.suffixes) : null;
     let score, level;
     if (hit) {
@@ -66,8 +70,15 @@ export function analyze(rawUrl, ctx, { useBlacklist = true, weights, extraReason
         score = 100;
         level = "dangerous";
     } else if (model && Object.keys(model).length > 0) {
+        // The learned weights can only raise the level the URL rules give with their hand-written
+        // points: those rules were checked on Vietnamese phishing, the weights were learned on feeds
+        const hand = Math.min(local.reduce((sum, r) => sum + r.points, 0), 100);
         score = weightedScore(model, new Set(reasons.map((r) => r.rule)));
         level = scoreToLevel(score, model.thresholds.red, model.thresholds.yellow);
+        if (SEVERITY[scoreToLevel(hand)] > SEVERITY[level]) {
+            score = Math.max(score, hand);
+            level = scoreToLevel(hand);
+        }
     } else {
         score = Math.min(reasons.reduce((sum, r) => sum + r.points, 0), 100);
         level = scoreToLevel(score);

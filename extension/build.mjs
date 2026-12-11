@@ -10,6 +10,7 @@ const here = (path) => fileURLToPath(new URL(path, import.meta.url));
 const DATA = [
     ["../data/public_suffix_list.dat", "data/public_suffix_list.dat"],
     ["../data/brands.json", "data/brands.json"],
+    ["../data/weights.json", "data/weights.json"],
     ["data/lists.json", "data/lists.json"],
 ];
 
