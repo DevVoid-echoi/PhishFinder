@@ -66,11 +66,12 @@ def signals_mode(save_weights: bool) -> None:
     print("\n== Hand-written points with server findings (test days) ==")
     print_report(evaluate(urls("test", "benign"), urls("test", "phishing"), hand), max_false_alarms=0)
 
-    # Aim at 0.4% on the validation days to keep under the 0.5% target on new days. The learned weights
-    # never reach red (min_red=101): red blocks the page, and the benign hosts come from Tranco ranks
-    # 10,001-90,000, which hold few new legitimate sites, so a red rate measured on them is too low
+    # Aim at 0.3% on the validation days: later days have run up to 0.2 points higher, so this keeps
+    # the 0.5% target on new days. The learned weights never reach red (min_red=101): red blocks the
+    # page, and the benign hosts come from Tranco ranks 10,001-90,000, which hold few new legitimate
+    # sites, so a red rate measured on them is too low
     model = calibrate(urls("train", "benign"), urls("train", "phishing"), urls("val", "benign"),
-                      urls("val", "phishing"), extra=extra, yellow_fpr=0.004, min_red=101)
+                      urls("val", "phishing"), extra=extra, yellow_fpr=0.003, min_red=101)
     learned = partial(with_server, weights=model)
     print(f"\nLearned: L2 {model['l2']}  thresholds {model['thresholds']}")
     for rule, weight in sorted(model["weights"].items(), key=lambda kv: -kv[1]):
