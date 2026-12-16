@@ -1,6 +1,7 @@
 """Core detection tests: parser, legitimate sites, phishing patterns, invalid input."""
 import pytest
 
+from app.lookalike import is_official
 from app.parser import parse_url
 from app.scorer import analyze
 
@@ -19,6 +20,19 @@ def test_reasons_carry_the_details_the_extension_shows():
     assert params_of("http://vcb.secure-login.top", "check_suspicious_tld") == {"suffix": "top"}
     # Rules without details add no params key
     assert params_of("http://vcb.secure-login.top", "check_no_https") is None
+
+
+def test_provincial_public_service_portals_are_not_lookalikes():
+    # Every province runs dichvucong.<province>.gov.vn; only the government can register .gov.vn
+    assert "check_lookalike" not in rules_of("https://dichvucong.hanoi.gov.vn")
+    assert params_of("https://dichvucong-xacthuc.com", "check_lookalike") == {"brand": "dichvucong"}
+    assert params_of("https://dvc-dinhdanh.com", "check_lookalike") == {"brand": "dichvucong"}
+
+
+def test_gov_vn_is_not_official_for_page_analysis():
+    # A hacked .gov.vn site can host a fake login page: page rules and the AI must still run there
+    assert not is_official("hanoi.gov.vn")
+    assert is_official("dichvucong.gov.vn")
 
 
 def test_vn_domain():

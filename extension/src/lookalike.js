@@ -23,7 +23,11 @@ const MIN_BRAND_LEN = 3; // acb, vib, shb: matched as whole tokens only (SHORT_B
 export function loadBrands(text) {
     const brands = {};
     for (const [name, info] of Object.entries(JSON.parse(text))) {
-        brands[name] = { official: new Set(info.official), aliases: new Set(info.aliases ?? []) };
+        brands[name] = {
+            official: new Set(info.official),
+            aliases: new Set(info.aliases ?? []),
+            officialSuffixes: new Set(info.official_suffixes ?? []),
+        };
     }
     return brands;
 }
@@ -64,6 +68,12 @@ function containsBrand(brand, text) {
     return normalize(text).includes(brand);
 }
 
+// owned_by in Python: an official domain of this brand, or one under a suffix the brand's own owner
+// registers (dichvucong.<province>.gov.vn). Only the brand checks skip these, never page analysis
+function ownedBy(info, registeredDomain) {
+    return info.official.has(registeredDomain) || [...info.officialSuffixes].some((s) => registeredDomain.endsWith(`.${s}`));
+}
+
 function isOfficial(registeredDomain, brands) {
     return Object.values(brands).some((info) => info.official.has(registeredDomain));
 }
@@ -77,6 +87,7 @@ export function checkLookalike(u, brands, checkDomain = true) {
     if (checkDomain) {
         const name = normalize(u.domain_name);
         for (const brand of Object.keys(brands)) {
+            if (ownedBy(brands[brand], u.registered_domain)) continue;
             if (brand.length >= MIN_BRAND_LEN && containsBrand(brand, u.domain_name)) {
                 return [40, `Domain contains '${brand}' but is not an official ${brand} domain`, { brand }];
             }
@@ -90,6 +101,7 @@ export function checkLookalike(u, brands, checkDomain = true) {
     const parts = tokens(u.subdomain);
     if (checkDomain) for (const t of tokens(u.domain_name)) parts.add(t);
     for (const [brand, info] of Object.entries(brands)) {
+        if (ownedBy(info, u.registered_domain)) continue;
         // sorted(hit)[0] in Python: aliases are ASCII, so both sorts agree
         const hit = [...info.aliases].filter((a) => parts.has(a)).sort();
         if (hit.length > 0) {
@@ -98,6 +110,7 @@ export function checkLookalike(u, brands, checkDomain = true) {
     }
 
     for (const brand of Object.keys(brands)) {
+        if (ownedBy(brands[brand], u.registered_domain)) continue;
         if (brand.length >= MIN_BRAND_LEN && containsBrand(brand, u.subdomain)) {
             return [35, `'${brand}' appears in the subdomain, but the registered domain is ${u.registered_domain}`, { brand }];
         }

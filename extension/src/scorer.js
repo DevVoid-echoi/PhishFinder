@@ -32,6 +32,15 @@ export function weightedScore(model, rules) {
 
 const SEVERITY = { likely_safe: 0, suspicious: 1, dangerous: 2 };
 
+// display_score in Python: the learned probability on the hand-written scale (0 with no sign,
+// 30 at the yellow threshold, 60 at red), so the popup's meter reads the same in both modes
+export function displayScore(p, base, red, yellow) {
+    if (p <= base) return 0;
+    if (p < yellow) return Math.min(29, roundHalfEven((30 * (p - base)) / Math.max(yellow - base, 1)));
+    if (p < red) return Math.min(59, roundHalfEven(30 + (30 * (p - yellow)) / Math.max(red - yellow, 1)));
+    return roundHalfEven(60 + (40 * (p - red)) / Math.max(100 - red, 1));
+}
+
 export function scoreToLevel(score, red = 60, yellow = 30) {
     if (score >= red) return "dangerous";
     if (score >= yellow) return "suspicious";
@@ -73,8 +82,9 @@ export function analyze(rawUrl, ctx, { useBlacklist = true, weights, extraReason
         // The learned weights can only raise the level the URL rules give with their hand-written
         // points: those rules were checked on Vietnamese phishing, the weights were learned on feeds
         const hand = Math.min(local.reduce((sum, r) => sum + r.points, 0), 100);
-        score = weightedScore(model, new Set(reasons.map((r) => r.rule)));
-        level = scoreToLevel(score, model.thresholds.red, model.thresholds.yellow);
+        const raw = weightedScore(model, new Set(reasons.map((r) => r.rule)));
+        level = scoreToLevel(raw, model.thresholds.red, model.thresholds.yellow);
+        score = displayScore(raw, weightedScore(model, new Set()), model.thresholds.red, model.thresholds.yellow);
         if (SEVERITY[scoreToLevel(hand)] > SEVERITY[level]) {
             score = Math.max(score, hand);
             level = scoreToLevel(hand);
