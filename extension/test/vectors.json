@@ -73,7 +73,7 @@
     ]
    ],
    "weighted": [
-    92,
+    89,
     "dangerous"
    ]
   },
@@ -95,7 +95,7 @@
    "level": "likely_safe",
    "reasons": [],
    "weighted": [
-    12,
+    0,
     "likely_safe"
    ]
   },
@@ -128,7 +128,7 @@
     ]
    ],
    "weighted": [
-    48,
+    38,
     "suspicious"
    ]
   },
@@ -156,7 +156,7 @@
     ]
    ],
    "weighted": [
-    21,
+    10,
     "likely_safe"
    ]
   },
@@ -206,7 +206,7 @@
    "level": "likely_safe",
    "reasons": [],
    "weighted": [
-    12,
+    0,
     "likely_safe"
    ]
   },
@@ -234,7 +234,7 @@
     ]
    ],
    "weighted": [
-    21,
+    10,
     "likely_safe"
    ]
   },
@@ -262,7 +262,7 @@
     ]
    ],
    "weighted": [
-    21,
+    10,
     "likely_safe"
    ]
   },
@@ -333,7 +333,7 @@
     ]
    ],
    "weighted": [
-    48,
+    38,
     "suspicious"
    ]
   },
@@ -361,7 +361,7 @@
     ]
    ],
    "weighted": [
-    21,
+    10,
     "likely_safe"
    ]
   },
@@ -389,7 +389,7 @@
     ]
    ],
    "weighted": [
-    21,
+    10,
     "likely_safe"
    ]
   },
@@ -417,7 +417,7 @@
     ]
    ],
    "weighted": [
-    21,
+    10,
     "likely_safe"
    ]
   },
@@ -445,7 +445,7 @@
     ]
    ],
    "weighted": [
-    21,
+    10,
     "likely_safe"
    ]
   },
@@ -473,7 +473,7 @@
     ]
    ],
    "weighted": [
-    21,
+    10,
     "likely_safe"
    ]
   },
@@ -501,7 +501,7 @@
     ]
    ],
    "weighted": [
-    21,
+    10,
     "likely_safe"
    ]
   },
@@ -529,7 +529,7 @@
     ]
    ],
    "weighted": [
-    21,
+    10,
     "likely_safe"
    ]
   },
@@ -557,7 +557,7 @@
     ]
    ],
    "weighted": [
-    21,
+    10,
     "likely_safe"
    ]
   },
@@ -725,7 +725,7 @@
     ]
    ],
    "weighted": [
-    93,
+    91,
     "dangerous"
    ]
   },
@@ -767,7 +767,7 @@
     ]
    ],
    "weighted": [
-    77,
+    69,
     "dangerous"
    ]
   },
@@ -809,7 +809,7 @@
     ]
    ],
    "weighted": [
-    77,
+    69,
     "dangerous"
    ]
   },
@@ -851,7 +851,7 @@
     ]
    ],
    "weighted": [
-    77,
+    69,
     "dangerous"
    ]
   },
@@ -898,7 +898,7 @@
     ]
    ],
    "weighted": [
-    92,
+    89,
     "dangerous"
    ]
   },
@@ -926,7 +926,7 @@
     ]
    ],
    "weighted": [
-    21,
+    10,
     "likely_safe"
    ]
   },
@@ -973,7 +973,7 @@
     ]
    ],
    "weighted": [
-    92,
+    89,
     "dangerous"
    ]
   },
@@ -1001,7 +1001,7 @@
     ]
    ],
    "weighted": [
-    21,
+    10,
     "likely_safe"
    ]
   },
@@ -1023,7 +1023,7 @@
    "level": "likely_safe",
    "reasons": [],
    "weighted": [
-    12,
+    0,
     "likely_safe"
    ]
   },
@@ -1078,7 +1078,7 @@
     ]
    ],
    "weighted": [
-    89,
+    85,
     "dangerous"
    ]
   },
@@ -1125,7 +1125,7 @@
     ]
    ],
    "weighted": [
-    77,
+    69,
     "dangerous"
    ]
   },
@@ -1180,7 +1180,7 @@
     ]
    ],
    "weighted": [
-    96,
+    95,
     "dangerous"
    ]
   },
@@ -1327,7 +1327,7 @@
     ]
    ],
    "weighted": [
-    48,
+    38,
     "suspicious"
    ]
   },
@@ -1382,7 +1382,7 @@
     ]
    ],
    "weighted": [
-    96,
+    95,
     "dangerous"
    ]
   },
@@ -1404,7 +1404,7 @@
    "level": "likely_safe",
    "reasons": [],
    "weighted": [
-    12,
+    0,
     "likely_safe"
    ]
   },
@@ -1446,7 +1446,7 @@
     ]
    ],
    "weighted": [
-    77,
+    69,
     "dangerous"
    ]
   },
@@ -1548,7 +1548,7 @@
     ]
    ],
    "weighted": [
-    77,
+    69,
     "dangerous"
    ]
   },
@@ -1590,7 +1590,7 @@
     ]
    ],
    "weighted": [
-    77,
+    69,
     "dangerous"
    ]
   },
@@ -1612,7 +1612,7 @@
    "level": "likely_safe",
    "reasons": [],
    "weighted": [
-    12,
+    0,
     "likely_safe"
    ]
   },
@@ -1654,7 +1654,7 @@
     ]
    ],
    "weighted": [
-    77,
+    69,
     "dangerous"
    ]
   },
@@ -1676,7 +1676,7 @@
    "level": "likely_safe",
    "reasons": [],
    "weighted": [
-    12,
+    0,
     "likely_safe"
    ]
   },
@@ -1718,7 +1718,7 @@
     ]
    ],
    "weighted": [
-    77,
+    69,
     "dangerous"
    ]
   },
@@ -1752,7 +1752,7 @@
     ]
    ],
    "weighted": [
-    21,
+    10,
     "likely_safe"
    ]
   },
@@ -1774,7 +1774,7 @@
    "level": "likely_safe",
    "reasons": [],
    "weighted": [
-    12,
+    0,
     "likely_safe"
    ]
   },
@@ -1807,7 +1807,7 @@
     ]
    ],
    "weighted": [
-    21,
+    10,
     "likely_safe"
    ]
   },
@@ -1925,7 +1925,7 @@
     ]
    ],
    "weighted": [
-    77,
+    69,
     "dangerous"
    ]
   },
@@ -1967,7 +1967,7 @@
     ]
    ],
    "weighted": [
-    77,
+    69,
     "dangerous"
    ]
   },
@@ -2066,7 +2066,7 @@
     ]
    ],
    "weighted": [
-    21,
+    10,
     "likely_safe"
    ]
   },
@@ -2099,7 +2099,7 @@
     ]
    ],
    "weighted": [
-    21,
+    10,
     "likely_safe"
    ]
   },
@@ -2127,7 +2127,7 @@
     ]
    ],
    "weighted": [
-    21,
+    10,
     "likely_safe"
    ]
   },
@@ -2174,7 +2174,7 @@
     ]
    ],
    "weighted": [
-    77,
+    69,
     "dangerous"
    ]
   },
@@ -2202,7 +2202,7 @@
     ]
    ],
    "weighted": [
-    31,
+    20,
     "likely_safe"
    ]
   },
@@ -2237,6 +2237,303 @@
    "weighted": [
     40,
     "suspicious"
+   ]
+  },
+  {
+   "url": "https://dichvucong.hanoi.gov.vn",
+   "parsed": {
+    "original": "https://dichvucong.hanoi.gov.vn",
+    "scheme": "https",
+    "hostname": "dichvucong.hanoi.gov.vn",
+    "path": "",
+    "query": "",
+    "registered_domain": "hanoi.gov.vn",
+    "domain_name": "hanoi",
+    "suffix": "gov.vn",
+    "subdomain": "dichvucong"
+   },
+   "lookalike": null,
+   "score": 0,
+   "level": "likely_safe",
+   "reasons": [],
+   "weighted": [
+    0,
+    "likely_safe"
+   ]
+  },
+  {
+   "url": "https://dichvucong-xacthuc.com",
+   "parsed": {
+    "original": "https://dichvucong-xacthuc.com",
+    "scheme": "https",
+    "hostname": "dichvucong-xacthuc.com",
+    "path": "",
+    "query": "",
+    "registered_domain": "dichvucong-xacthuc.com",
+    "domain_name": "dichvucong-xacthuc",
+    "suffix": "com",
+    "subdomain": ""
+   },
+   "lookalike": [
+    40,
+    "Domain contains 'dichvucong' but is not an official dichvucong domain",
+    {
+     "brand": "dichvucong"
+    }
+   ],
+   "score": 50,
+   "level": "suspicious",
+   "reasons": [
+    [
+     "check_lookalike",
+     40,
+     "Domain contains 'dichvucong' but is not an official dichvucong domain",
+     {
+      "brand": "dichvucong"
+     }
+    ],
+    [
+     "check_keywords",
+     10,
+     "Contains suspicious keywords: xacthuc"
+    ]
+   ],
+   "weighted": [
+    80,
+    "dangerous"
+   ]
+  },
+  {
+   "url": "http://robux-free.top",
+   "parsed": {
+    "original": "http://robux-free.top",
+    "scheme": "http",
+    "hostname": "robux-free.top",
+    "path": "",
+    "query": "",
+    "registered_domain": "robux-free.top",
+    "domain_name": "robux-free",
+    "suffix": "top",
+    "subdomain": ""
+   },
+   "lookalike": [
+    35,
+    "Domain uses 'robux', an abbreviation of roblox, but is not an official roblox domain",
+    {
+     "brand": "roblox"
+    }
+   ],
+   "score": 60,
+   "level": "dangerous",
+   "reasons": [
+    [
+     "check_lookalike",
+     35,
+     "Domain uses 'robux', an abbreviation of roblox, but is not an official roblox domain",
+     {
+      "brand": "roblox"
+     }
+    ],
+    [
+     "check_suspicious_tld",
+     15,
+     "Top-level domain '.top' is frequently abused for phishing",
+     {
+      "suffix": "top"
+     }
+    ],
+    [
+     "check_no_https",
+     10,
+     "Connection is not encrypted (HTTP instead of HTTPS)"
+    ]
+   ],
+   "weighted": [
+    85,
+    "dangerous"
+   ]
+  },
+  {
+   "url": "https://dichvucong.gov.vn.evil.com/login",
+   "parsed": {
+    "original": "https://dichvucong.gov.vn.evil.com/login",
+    "scheme": "https",
+    "hostname": "dichvucong.gov.vn.evil.com",
+    "path": "/login",
+    "query": "",
+    "registered_domain": "evil.com",
+    "domain_name": "evil",
+    "suffix": "com",
+    "subdomain": "dichvucong.gov.vn"
+   },
+   "lookalike": [
+    35,
+    "'dichvucong' appears in the subdomain, but the registered domain is evil.com",
+    {
+     "brand": "dichvucong"
+    }
+   ],
+   "score": 100,
+   "level": "dangerous",
+   "reasons": [
+    [
+     "check_blacklist",
+     100,
+     "Domain evil.com is on a phishing blocklist"
+    ],
+    [
+     "check_lookalike",
+     35,
+     "'dichvucong' appears in the subdomain, but the registered domain is evil.com",
+     {
+      "brand": "dichvucong"
+     }
+    ],
+    [
+     "check_fake_vn_suffix",
+     25,
+     "Hostname imitates a Vietnamese domain, but the real domain is evil.com"
+    ],
+    [
+     "check_many_subdomains",
+     15,
+     "Excessive number of subdomains (dichvucong.gov.vn)"
+    ],
+    [
+     "check_keywords",
+     10,
+     "Contains suspicious keywords: login"
+    ]
+   ],
+   "weighted": [
+    100,
+    "dangerous"
+   ]
+  },
+  {
+   "url": "https://dichvucong-gov-vn.com",
+   "parsed": {
+    "original": "https://dichvucong-gov-vn.com",
+    "scheme": "https",
+    "hostname": "dichvucong-gov-vn.com",
+    "path": "",
+    "query": "",
+    "registered_domain": "dichvucong-gov-vn.com",
+    "domain_name": "dichvucong-gov-vn",
+    "suffix": "com",
+    "subdomain": ""
+   },
+   "lookalike": [
+    40,
+    "Domain contains 'dichvucong' but is not an official dichvucong domain",
+    {
+     "brand": "dichvucong"
+    }
+   ],
+   "score": 65,
+   "level": "dangerous",
+   "reasons": [
+    [
+     "check_lookalike",
+     40,
+     "Domain contains 'dichvucong' but is not an official dichvucong domain",
+     {
+      "brand": "dichvucong"
+     }
+    ],
+    [
+     "check_fake_vn_suffix",
+     25,
+     "Hostname imitates a Vietnamese domain, but the real domain is dichvucong-gov-vn.com"
+    ]
+   ],
+   "weighted": [
+    65,
+    "dangerous"
+   ]
+  },
+  {
+   "url": "https://dichvucong.gov.vn.com",
+   "parsed": {
+    "original": "https://dichvucong.gov.vn.com",
+    "scheme": "https",
+    "hostname": "dichvucong.gov.vn.com",
+    "path": "",
+    "query": "",
+    "registered_domain": "vn.com",
+    "domain_name": "vn",
+    "suffix": "com",
+    "subdomain": "dichvucong.gov"
+   },
+   "lookalike": [
+    35,
+    "'dichvucong' appears in the subdomain, but the registered domain is vn.com",
+    {
+     "brand": "dichvucong"
+    }
+   ],
+   "score": 60,
+   "level": "dangerous",
+   "reasons": [
+    [
+     "check_lookalike",
+     35,
+     "'dichvucong' appears in the subdomain, but the registered domain is vn.com",
+     {
+      "brand": "dichvucong"
+     }
+    ],
+    [
+     "check_fake_vn_suffix",
+     25,
+     "Hostname imitates a Vietnamese domain, but the real domain is vn.com"
+    ]
+   ],
+   "weighted": [
+    60,
+    "dangerous"
+   ]
+  },
+  {
+   "url": "https://dichvucông.vn",
+   "parsed": {
+    "original": "https://dichvucông.vn",
+    "scheme": "https",
+    "hostname": "xn--dichvucng-m7a.vn",
+    "path": "",
+    "query": "",
+    "registered_domain": "xn--dichvucng-m7a.vn",
+    "domain_name": "xn--dichvucng-m7a",
+    "suffix": "vn",
+    "subdomain": ""
+   },
+   "lookalike": [
+    40,
+    "Domain 'xn--dichvucng-m7a' closely resembles 'dichvucong' (possible impersonation)",
+    {
+     "brand": "dichvucong"
+    }
+   ],
+   "score": 65,
+   "level": "dangerous",
+   "reasons": [
+    [
+     "check_lookalike",
+     40,
+     "Domain 'xn--dichvucng-m7a' closely resembles 'dichvucong' (possible impersonation)",
+     {
+      "brand": "dichvucong"
+     }
+    ],
+    [
+     "check_punycode",
+     25,
+     "Hostname contains punycode (xn--), which may impersonate Latin characters"
+    ]
+   ],
+   "weighted": [
+    65,
+    "dangerous"
    ]
   }
  ]
