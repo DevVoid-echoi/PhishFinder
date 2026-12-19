@@ -6,7 +6,7 @@ import pytest
 from app import calibrate as cal
 from app import lists
 from app.evaluation import evaluate, random_split
-from app.scorer import analyze, sigmoid, weighted_score
+from app.scorer import analyze, display_score, sigmoid, weighted_score
 
 WORDS = ["sach", "nha", "xe", "hoc", "banh", "may", "tin", "tuc", "game", "du", "lich", "an", "uong",
          "the", "thao", "phim", "nhac", "cong", "nghe", "suc", "khoe", "thoi", "trang", "bao", "moi"]
@@ -114,8 +114,16 @@ def test_learned_weights_never_lower_the_url_rules():
     assert (r["score"], r["level"]) == (70, "dangerous")
 
 def test_level_uses_the_model_threshold():
-    # Score 50 sits between the default thresholds (60/30) and the model's (95/90)
+    # The raw score 50 sits between the default thresholds (60/30) and the model's (95/90)
     model = {"bias": 0.0, "weights": {}, "thresholds": {"red": 95, "yellow": 90}}
-    r = analyze("https://example.com", weights=model)
-    assert r["score"] == 50
-    assert r["level"] == "likely_safe"
+    assert analyze("https://example.com", weights=model)["level"] == "likely_safe"
+
+def test_learned_score_is_shown_on_the_hand_written_scale():
+    # No sign reads 0, the yellow threshold 30 and the red one 60, as with hand-written points
+    assert display_score(37, 37, red=98, yellow=90) == 0
+    assert display_score(64, 37, red=98, yellow=90) == 15
+    assert display_score(90, 37, red=98, yellow=90) == 30
+    assert display_score(98, 37, red=98, yellow=90) == 60
+    assert display_score(100, 37, red=98, yellow=90) == 100
+    # Without a learned red threshold the score stays under 60
+    assert display_score(100, 37, red=101, yellow=90) == 57

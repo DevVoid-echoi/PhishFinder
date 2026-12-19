@@ -37,6 +37,18 @@ def weighted_score(model: dict, rules: set) -> int:
 
 SEVERITY = {"likely_safe": 0, "suspicious": 1, "dangerous": 2}
 
+def display_score(p: int, base: int, red: int, yellow: int) -> int:
+    """The learned probability p on the hand-written scale, so the meter reads the same in both
+    modes: 0 when no sign fired (p = base, the bias alone), 30 at the yellow threshold, 60 at red.
+    Without this a page with no sign at all shows 37/100."""
+    if p <= base:
+        return 0
+    if p < yellow:
+        return min(29, round(30 * (p - base) / max(yellow - base, 1)))
+    if p < red:
+        return min(59, round(30 + 30 * (p - yellow) / max(red - yellow, 1)))
+    return round(60 + 40 * (p - red) / max(100 - red, 1))
+
 def hand_level(u) -> str:
     """The level the URL rules give with their hand-written points, without the server's findings."""
     return score_to_level(min(sum(r["points"] for r in run_rules(u)), 100))
@@ -83,8 +95,9 @@ def analyze(raw_url: str, use_blacklist: bool = True, weights: dict = None,
         # The learned weights can only raise the level the URL rules give with their hand-written
         # points: those rules were checked on Vietnamese phishing, the weights were learned on feeds
         hand = min(sum(r["points"] for r in local), 100)
-        score = weighted_score(model, {r["rule"] for r in reasons})
-        level = score_to_level(score, **model["thresholds"])
+        raw = weighted_score(model, {r["rule"] for r in reasons})
+        level = score_to_level(raw, **model["thresholds"])
+        score = display_score(raw, weighted_score(model, set()), **model["thresholds"])
         if SEVERITY[score_to_level(hand)] > SEVERITY[level]:
             score, level = max(score, hand), score_to_level(hand)
     else:
