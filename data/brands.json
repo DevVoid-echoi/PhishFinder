@@ -64,5 +64,9 @@
   "vnpost": {"official": ["vnpost.vn", "vietnampost.vn"], "aliases": ["vietnampost"]},
   "ghn": {"official": ["ghn.vn"], "aliases": []},
   "ghtk": {"official": ["ghtk.vn"], "aliases": []},
-  "baohiemxahoi": {"official": ["baohiemxahoi.gov.vn", "bhxh.gov.vn", "vss.gov.vn"], "aliases": ["bhxh"]}
+  "baohiemxahoi": {"official": ["baohiemxahoi.gov.vn", "bhxh.gov.vn", "vss.gov.vn"], "aliases": ["bhxh"]},
+  "dichvucong": {"official": ["dichvucong.gov.vn"], "official_suffixes": ["gov.vn"], "aliases": ["dvc"]},
+  "roblox": {"official": ["roblox.com", "rbxcdn.com", "robloxlabs.com", "roblox.co.uk", "roblox.us", "roblox.vn"], "aliases": ["robux"]},
+  "nasdaq": {"official": ["nasdaq.com", "nasdaqtrader.com"], "aliases": []},
+  "bachhoaxanh": {"official": ["bachhoaxanh.com"], "aliases": []}
 }

@@ -12,7 +12,8 @@ def load_brands(path: Path = BRANDS_FILE) -> dict:
     with open(path, encoding="utf-8") as f:
         raw = json.load(f)
     return {
-        name: {"official": set(info["official"]), "aliases": set(info.get("aliases", []))}
+        name: {"official": set(info["official"]), "aliases": set(info.get("aliases", [])),
+               "official_suffixes": set(info.get("official_suffixes", []))}
         for name, info in raw.items()
     }
 
@@ -60,6 +61,13 @@ def similarity(a: str, b: str) -> float:
 def is_official(registered_domain: str) -> bool:
     return any(registered_domain in info["official"] for info in BRANDS.values())
 
+def owned_by(info: dict, registered_domain: str) -> bool:
+    """An official domain of this brand, or one under a suffix the brand's own owner registers
+    (every province runs dichvucong.<province>.gov.vn). Only the brand checks skip these: they are
+    not "official" for page analysis, because hacked .gov.vn sites do host phishing pages."""
+    return registered_domain in info["official"] or any(
+        registered_domain.endswith(f".{suffix}") for suffix in info["official_suffixes"])
+
 def check_lookalike(u: ParsedURL, check_domain: bool=True) -> Finding:
     """check_domain=False (allowlisted popular domain): skip the checks on the registered
     domain itself, but keep the subdomain checks, because anyone can create
@@ -70,6 +78,8 @@ def check_lookalike(u: ParsedURL, check_domain: bool=True) -> Finding:
     if check_domain:
         name = normalize(u.domain_name)
         for brand in BRANDS:
+            if owned_by(BRANDS[brand], u.registered_domain):
+                continue
             if len(brand) >= MIN_BRAND_LEN and contains_brand(brand, u.domain_name):
                 return 40, f"Domain contains '{brand}' but is not an official {brand} domain", {"brand": brand}
             # Short names are too close to ordinary words (shub ~ shb), so they need an exact token
@@ -78,12 +88,16 @@ def check_lookalike(u: ParsedURL, check_domain: bool=True) -> Finding:
     
     parts = tokens(u.subdomain) | (tokens(u.domain_name) if check_domain else set())
     for brand, info in BRANDS.items():
+        if owned_by(info, u.registered_domain):
+            continue
         hit = info["aliases"] & parts
         if hit:
             return (35, f"Domain uses '{sorted(hit)[0]}', an abbreviation of {brand}, but is not an official {brand} domain",
                     {"brand": brand})
 
     for brand in BRANDS:
+        if owned_by(BRANDS[brand], u.registered_domain):
+            continue
         if len(brand) >= MIN_BRAND_LEN and contains_brand(brand, u.subdomain):
             return 35, f"'{brand}' appears in the subdomain, but the registered domain is {u.registered_domain}", {"brand": brand}
     return None

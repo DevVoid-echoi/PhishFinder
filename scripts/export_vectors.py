@@ -37,6 +37,11 @@ URLS = [
     "http://[::ffff:1.2.3.4]/", "http://[fe80::1%25eth0]/", "http://01.2.3.4/", "http://1.2.3.256/",
     # IDNA 2003 as in Python, an invalid punycode label that hides a brand, ";params" kept for unknown schemes
     "http://straße.de", "http://xn--80ak6aa92evietcombank.com", "foo://x.com/a;xacthuc", "http://[fe80::1%25ETH0]/",
+    # A brand whose owner registers a whole suffix: provincial portals are fine, look-alikes are not,
+    # whatever they put in front of their own registered domain
+    "https://dichvucong.hanoi.gov.vn", "https://dichvucong-xacthuc.com", "http://robux-free.top",
+    "https://dichvucong.gov.vn.evil.com/login", "https://dichvucong-gov-vn.com", "https://dichvucong.gov.vn.com",
+    "https://dichvucông.vn",
 ]
 
 # Small fixed lists, so the file is the same on every machine (the downloaded lists differ)
