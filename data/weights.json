@@ -1,5 +1,5 @@
 {
-    "bias": -0.5766193838725404,
+    "bias": -0.6003028460939758,
     "l2": 0.01,
     "targets": {
         "red_fpr": 0.0005,
@@ -7,19 +7,19 @@
     },
     "thresholds": {
         "red": 101,
-        "yellow": 91
+        "yellow": 90
     },
-    "val_recall_yellow": 0.1719047619047619,
+    "val_recall_yellow": 0.1825,
     "weights": {
-        "check_keywords": 0.2935907871056425,
-        "check_long_url": 0.153416840759069,
-        "check_lookalike": 0.34635909692056466,
-        "check_many_subdomains": 0.09382710721051844,
-        "check_no_https": -0.4670168973847899,
-        "check_punycode": -0.0027268523574811897,
-        "check_shortener": 0.00910398955651276,
-        "check_suspicious_tld": 1.103711383675369,
-        "domain_age": 1.6362852460793011,
-        "tls": 1.3295858407369776
+        "check_keywords": 0.2749915515203804,
+        "check_long_url": 0.14442009388888682,
+        "check_lookalike": 0.3354491161227875,
+        "check_many_subdomains": 0.09424280254747622,
+        "check_no_https": -0.20664354367112597,
+        "check_punycode": 0.0009910534952061645,
+        "check_shortener": 0.008459762454988124,
+        "check_suspicious_tld": 1.077116346131314,
+        "domain_age": 1.5575637286138448,
+        "tls": 1.303283016693174
     }
 }
