@@ -12,7 +12,9 @@ import { asciiHost } from "../model.js";
  */
 export function renderWarning(root, model = {}, actions = {}) {
     const state = { confirming: false };
-    const draw = () => replaceKeepingFocus(root, view(model, state, actions, draw));
+    // When "continue anyway" turns into the question, the focus moves to the question (not to the
+    // button that opens the page, so a second Enter cannot open it)
+    const draw = () => replaceKeepingFocus(root, view(model, state, actions, draw), ".pf-warning__question");
     draw();
     // Keyboard users start on "go back"; preventScroll keeps the page (or a preview) where it is
     root.querySelector(".pf-button--primary")?.focus({ preventScroll: true });
@@ -29,7 +31,7 @@ function view(model, state, actions, redraw) {
     const host = asciiHost(model.host);
     const proceed = state.confirming
         ? Card({ class: "pf-card pf-card--plain pf-warning__confirm", children: [
-            h("p", {}, t("warning.proceed.confirm")),
+            h("p", { class: "pf-warning__question", tabindex: "-1" }, t("warning.proceed.confirm")),
             Button({ label: t("warning.proceed.yes"), variant: "secondary", "data-focus": "proceed-yes", onClick: () => actions.onProceed?.() }),
         ] })
         : Button({ label: t("warning.proceed"), variant: "ghost", "data-focus": "proceed", onClick: () => { state.confirming = true; redraw(); } });
