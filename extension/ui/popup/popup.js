@@ -4,7 +4,7 @@
 import { t } from "../i18n.js";
 import { asciiHost, hasVerdict, moodFor, statusKey, withTimeout } from "../model.js";
 import { createDuck } from "../components/mascot.js";
-import { Button, Card, ReasonList, RiskMeter, StatusBadge, h } from "../components/ui.js";
+import { Button, Card, ReasonList, RiskMeter, StatusBadge, h, replaceKeepingFocus } from "../components/ui.js";
 
 const TONE = { safe: "safe", trusted: "safe", suspicious: "suspicious", danger: "danger" };
 const REPORTABLE = new Set(["suspicious", "dangerous"]);
@@ -20,7 +20,8 @@ const LOGO = new URL("../icons/icon-32.png", import.meta.url).href;
  */
 export function renderPopup(root, model, actions = {}) {
     const state = { expanded: false, report: "closed" }; // report: closed | open | sending | sent | failed
-    const draw = () => root.replaceChildren(...view(model, state, actions, draw));
+    // A control that disappears (the report button when the panel opens) hands the focus to the panel
+    const draw = () => replaceKeepingFocus(root, view(model, state, actions, draw), ".pf-report button");
     draw();
 }
 
@@ -67,12 +68,12 @@ function view(model, state, actions, redraw) {
 
     const actionsRow = h("div", { class: "pf-popup__actions" },
         Button({
-            label: t(state.expanded ? "popup.details.hide" : "popup.details"), variant: "primary",
+            label: t(state.expanded ? "popup.details.hide" : "popup.details"), variant: "primary", "data-focus": "details",
             "aria-expanded": String(state.expanded),
             onClick: () => { state.expanded = !state.expanded; redraw(); },
         }),
         state.report === "closed"
-            ? Button({ label: t("popup.report"), variant: "ghost", onClick: () => { state.report = "open"; redraw(); } })
+            ? Button({ label: t("popup.report"), variant: "ghost", "data-focus": "report", onClick: () => { state.report = "open"; redraw(); } })
             : null);
 
     return [header, hero, details, actionsRow, reportPanel(model, state, actions, redraw),
@@ -111,11 +112,11 @@ function reportPanel(model, state, actions, redraw) {
         class: "pf-card pf-card--plain pf-report",
         children: [
             h("p", { class: "pf-report__title" }, t("report.title")),
-            Button({ label: t("report.phishing"), variant: "danger", disabled: busy, onClick: send("confirmed_phishing") }),
+            Button({ label: t("report.phishing"), variant: "danger", disabled: busy, "data-focus": "report-phishing", onClick: send("confirmed_phishing") }),
             REPORTABLE.has(model.level) && !model.trusted
-                ? Button({ label: t("report.false_positive"), variant: "secondary", disabled: busy, onClick: send("false_positive") })
+                ? Button({ label: t("report.false_positive"), variant: "secondary", disabled: busy, "data-focus": "report-false-positive", onClick: send("false_positive") })
                 : null,
-            Button({ label: t("report.cancel"), variant: "ghost", disabled: busy, onClick: () => { state.report = "closed"; redraw(); } }),
+            Button({ label: t("report.cancel"), variant: "ghost", disabled: busy, "data-focus": "report-cancel", onClick: () => { state.report = "closed"; redraw(); } }),
         ],
     });
 }

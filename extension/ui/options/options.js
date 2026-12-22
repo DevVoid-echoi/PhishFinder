@@ -2,7 +2,7 @@
 // renderOptions only draws and reports changes; storing them is the bridge's job.
 import { t } from "../i18n.js";
 import { createDuck } from "../components/mascot.js";
-import { Button, Card, h } from "../components/ui.js";
+import { Button, Card, h, replaceKeepingFocus } from "../components/ui.js";
 
 export const FEATURES = ["warning_page", "facebook_badges", "page_analysis"];
 const GITHUB = "https://github.com/DevVoid-echoi/PhishFinder";
@@ -47,8 +47,9 @@ export function renderOptions(root, settings, actions = {}) {
         queue = run.catch(() => {});
         return run;
     };
-    const draw = () => root.replaceChildren(header(saved), features(state, actions, flash, draw, inOrder),
-        trusted(state, actions, flash, draw, inOrder), about());
+    // The focus stays on the switch or button just used; a removed site hands it to the input
+    const draw = () => replaceKeepingFocus(root, [header(saved), features(state, actions, flash, draw, inOrder),
+        trusted(state, actions, flash, draw, inOrder), about()], "#pf-trusted-input");
     draw();
 }
 
@@ -84,7 +85,7 @@ function features(state, actions, flash, redraw, inOrder) {
 
 function trusted(state, actions, flash, redraw, inOrder) {
     const input = h("input", {
-        class: "pf-input", type: "text", inputmode: "url", autocomplete: "off", spellcheck: "false",
+        class: "pf-input", id: "pf-trusted-input", type: "text", inputmode: "url", autocomplete: "off", spellcheck: "false",
         placeholder: t("options.trusted.placeholder"), "aria-label": t("options.trusted"),
         "aria-invalid": state.error ? "true" : "false", "aria-describedby": state.error ? "pf-trusted-error" : null,
     });
@@ -101,7 +102,7 @@ function trusted(state, actions, flash, redraw, inOrder) {
         redraw();
     };
     const form = h("form", { class: "pf-trusted__form", novalidate: true }, input,
-        Button({ label: t("options.trusted.add"), variant: "primary", type: "submit" }));
+        Button({ label: t("options.trusted.add"), variant: "primary", type: "submit", "data-focus": "trusted-add" }));
     form.addEventListener("submit", async (event) => {
         event.preventDefault();
         const host = cleanHost(state.draft);
@@ -122,7 +123,7 @@ function trusted(state, actions, flash, redraw, inOrder) {
         ? h("p", { class: "pf-options__muted pf-trusted__empty" }, t("options.trusted.empty"))
         : h("ul", { class: "pf-trusted__list" }, state.trusted.map((host) => h("li", { class: "pf-trusted__item" },
             host,
-            Button({ label: "×", variant: "ghost", "aria-label": t("options.trusted.remove", { host }),
+            Button({ label: "×", variant: "ghost", "aria-label": t("options.trusted.remove", { host }), "data-focus": `remove:${host}`,
                 onClick: () => save(state.trusted.filter((x) => x !== host)) }))));
 
     return Card({ children: [
