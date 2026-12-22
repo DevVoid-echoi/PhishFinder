@@ -46,7 +46,7 @@ function view(model, state, actions, redraw) {
             h("h1", { class: "pf-hero__title" }, t(`status.${key}.title`)),
             h("p", { class: "pf-hero__body" }, t(`status.${key}.body`)),
             key === "danger" ? h("p", { class: "pf-hero__joke" }, t("status.danger.joke")) : null,
-            key === "safe" ? h("p", { class: "pf-hero__reminder" }, t("status.safe.reminder")) : null,
+            key === "safe" || key === "offline" ? h("p", { class: "pf-hero__reminder" }, t("status.safe.reminder")) : null,
             host ? h("span", { class: "pf-hero__host", title: host }, host) : null,
             host !== model.host ? h("p", { class: "pf-hero__idn" }, t("host.idn")) : null,
         ],
@@ -62,7 +62,8 @@ function view(model, state, actions, redraw) {
             h("h2", { class: "pf-popup__section-title" }, t("reasons.title")),
             ReasonList(reasons, { limit: state.expanded ? Infinity : 3, level: model.trusted ? undefined : model.level }),
             state.expanded && reasons.length > 0 ? technical(reasons) : null,
-            model.status === "offline" ? h("p", { class: "pf-popup__note" }, t("status.local_only")) : null,
+            // A warning found offline says it was a local check; the offline card above already says so
+            model.status === "offline" && key !== "offline" ? h("p", { class: "pf-popup__note" }, t("status.local_only")) : null,
         ],
     });
 
