@@ -38,3 +38,9 @@ export async function setFeature(name, on) {
 export async function setTrusted(list) {
     await save({ trusted: list });
 }
+
+// True for an ending shared by many sites (com.vn, github.io); the background holds the suffix list
+export async function isPublicSuffix(host) {
+    if (!globalThis.chrome?.runtime?.sendMessage) return false;
+    return (await chrome.runtime.sendMessage({ type: "suffix:check", host })) === true;
+}
