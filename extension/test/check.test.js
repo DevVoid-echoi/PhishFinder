@@ -12,10 +12,11 @@ test("the server is asked about hosts outside the allowlist, never about IP addr
 });
 
 test("a trusted domain covers its subdomains, not look-alikes", () => {
-    assert.equal(isTrusted("congty.vn", ["congty.vn"]), true);
-    assert.equal(isTrusted("mail.congty.vn", ["congty.vn"]), true);
-    assert.equal(isTrusted("congty.vn.evil.xyz", ["congty.vn"]), false);
-    assert.equal(isTrusted("fakecongty.vn", ["congty.vn"]), false);
+    assert.equal(isTrusted("congty.vn", ["congty.vn"], ctx.suffixes), true);
+    assert.equal(isTrusted("mail.congty.vn", ["congty.vn"], ctx.suffixes), true);
+    assert.equal(isTrusted("congty.vn.evil.xyz", ["congty.vn"], ctx.suffixes), false);
+    assert.equal(isTrusted("fakecongty.vn", ["congty.vn"], ctx.suffixes), false);
+    assert.equal(isTrusted("shop.com.vn", ["com.vn"], ctx.suffixes), false);
 });
 
 test("the server's reasons are added to the local ones, with their params", () => {

@@ -20,6 +20,7 @@
     --pf-danger: #FF9AA2;
     --pf-danger-ink: #7E1626;    /* 5.1 on danger */
     --pf-stop: #C73744;          /* white text 5.2 */
+    --pf-on-stop: #FFFFFF;       /* text on stop red, both themes */
     --pf-safe-strong: #6FCFAB;   /* meter fills: shapes, not text */
     --pf-suspicious-strong: #F5A46A;
 
@@ -27,7 +28,8 @@
     --pf-bg: #FFFDF7;
     --pf-surface: #FFFFFF;
     --pf-surface-sunken: #F7F3E8;
-    --pf-border: #ECE6D6;
+    --pf-border: #ECE6D6;         /* card and list dividers only: 1.25:1, too light for a control */
+    --pf-control-border: #8C8678; /* inputs, secondary buttons, switches: 3.3 on sunken, 3.6 on white (WCAG 1.4.11) */
     --pf-text: #3D3A4B;          /* 10.8 on bg; never pure black */
     --pf-text-muted: #6B6779;    /* 5.4 on bg */
     --pf-on-duck: #3D3A4B;       /* 8.1 on duck: primary buttons */
@@ -58,6 +60,7 @@
     --pf-space-6: 32px;
 
     /* Shape */
+    --pf-radius-xs: 6px;         /* focus rings */
     --pf-radius-sm: 12px;
     --pf-radius-md: 16px;
     --pf-radius-lg: 20px;
@@ -90,6 +93,7 @@
         --pf-surface: #2A2737;
         --pf-surface-sunken: #24222F;
         --pf-border: #3A3648;
+        --pf-control-border: #85809A; /* 3.9 on surface, 4.4 on bg */
         --pf-text: #EDEAF5;          /* 14.0 */
         --pf-text-muted: #B4AEC6;    /* 6.8 on surface */
         --pf-on-duck: #2A2737;       /* 10.6 on duck */
@@ -119,6 +123,7 @@
     --pf-surface: #2A2737;
     --pf-surface-sunken: #24222F;
     --pf-border: #3A3648;
+    --pf-control-border: #85809A;
     --pf-text: #EDEAF5;
     --pf-text-muted: #B4AEC6;
     --pf-on-duck: #2A2737;

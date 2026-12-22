@@ -2,6 +2,7 @@
 import { checkIpHost } from "./heuristics.js";
 import { isAllowlisted } from "./lists.js";
 import { parseUrl } from "./parse.js";
+import { splitDomain } from "./psl.js";
 import { analyze } from "./scorer.js";
 
 // The hostnames the server accepts: letters, digits and hyphens, with a dot (normalize_host in Python)
@@ -13,9 +14,10 @@ export function needsServer(url, ctx) {
     return HOST_RE.test(u.hostname) && !checkIpHost(u) && !isAllowlisted(u.registered_domain, ctx.lists);
 }
 
-// trusted: the hostnames the user listed in the settings; a subdomain of one is trusted too
-export function isTrusted(host, trusted = []) {
-    return trusted.some((t) => host === t || host.endsWith(`.${t}`));
+// trusted: the hostnames the user listed in the settings; a subdomain of one is trusted too. An entry
+// that is a public suffix (com.vn, github.io) is ignored: it would trust every site under it
+export function isTrusted(host, trusted = [], suffixes) {
+    return trusted.some((t) => (host === t || host.endsWith(`.${t}`)) && splitDomain(t, suffixes).domain !== "");
 }
 
 /**
@@ -31,7 +33,7 @@ export function pageModel(url, ctx, { server = null, status = "ready", trusted =
         level: result.level,
         score: result.score,
         reasons: result.reasons,
-        trusted: isTrusted(host, trusted),
+        trusted: isTrusted(host, trusted, ctx.suffixes),
         serverChecked: server !== null,
     };
 }

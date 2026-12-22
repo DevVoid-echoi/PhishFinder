@@ -11,12 +11,14 @@
 .pf-hero__title { font-size: var(--pf-text-lg); font-weight: var(--pf-weight-bold); line-height: 1.3; }
 .pf-hero__body { font-size: var(--pf-text-sm); }
 .pf-hero__reminder { font-size: var(--pf-text-xs); font-weight: 700; padding: 6px 10px; border-radius: var(--pf-radius-sm); background: var(--pf-chip); }
-.pf-hero__joke { font-size: var(--pf-text-xs); opacity: .85; font-style: italic; }
+/* Full ink (5.1:1 on the pink card); the italics already mark it as the joke */
+.pf-hero__joke { font-size: var(--pf-text-xs); font-style: italic; }
 .pf-hero__host {
     max-width: 100%; padding: 4px 12px; border-radius: var(--pf-radius-pill);
     background: var(--pf-chip); color: var(--pf-text);
     font-size: var(--pf-text-sm); font-weight: 700; overflow-wrap: anywhere;
 }
+.pf-hero__idn { font-size: var(--pf-text-xs); font-weight: 700; }
 .pf-card--plain.pf-hero { background: var(--pf-water-light); color: var(--pf-text); }
 
 .pf-popup__section { display: grid; gap: var(--pf-space-3); text-align: left; }

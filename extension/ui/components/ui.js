@@ -19,6 +19,19 @@ export function h(tag, attrs = {}, ...children) {
     return el;
 }
 
+// Fills root with nodes and puts the keyboard focus back on the same control (found by its id or its
+// data-focus), so a redraw does not send keyboard users back to the top. fallback: a selector to
+// focus when that control is gone.
+export function replaceKeepingFocus(root, nodes, fallback) {
+    const active = root.contains(document.activeElement) ? document.activeElement : null;
+    const key = active?.id ? `#${CSS.escape(active.id)}`
+        : active?.dataset.focus ? `[data-focus="${CSS.escape(active.dataset.focus)}"]` : null;
+    root.replaceChildren(...nodes);
+    if (!active) return;
+    const next = (key && root.querySelector(key)) ?? (fallback && root.querySelector(fallback));
+    next?.focus({ preventScroll: true });
+}
+
 // variant: "primary" (one per screen), "secondary", "ghost" (text only), "danger"
 export function Button({ label, variant = "secondary", onClick, type = "button", ...attrs }) {
     return h("button", { type, class: `pf-button pf-button--${variant}`, onclick: onClick, ...attrs }, label);
@@ -30,13 +43,23 @@ export function Card({ tone = "plain", children = [], ...attrs }) {
 
 const LEVEL_TONE = { likely_safe: "safe", suspicious: "suspicious", dangerous: "danger", trusted: "safe" };
 
+// Nothing for a level the UI does not know: a raw "level.xyz" key must never reach the screen
 export function StatusBadge(level) {
-    return h("span", { class: `pf-badge pf-badge--${LEVEL_TONE[level] ?? "plain"}` }, t(`level.${level}`));
+    if (!(level in LEVEL_TONE)) return null;
+    return h("span", { class: `pf-badge pf-badge--${LEVEL_TONE[level]}` }, t(`level.${level}`));
 }
 
-// A bar from 0 to 100 in the colour of the verdict, with the number next to it
+// A bar from 0 to 100 in the colour of the verdict, with the number next to it. A score that is not a
+// number shows "—" and no bar: printing 0 or NaN next to a "dangerous" badge would contradict it.
 export function RiskMeter(score, level) {
-    const clamped = Math.max(0, Math.min(100, Math.round(score)));
+    const value = score === null || score === undefined || score === "" ? NaN : Number(score);
+    if (!Number.isFinite(value)) {
+        return h("div", { class: `pf-meter pf-meter--${LEVEL_TONE[level] ?? "plain"}` },
+            h("div", { class: "pf-meter__head" },
+                h("span", { class: "pf-meter__label" }, t("risk.label")),
+                h("span", { class: "pf-meter__value" }, t("risk.unknown"))));
+    }
+    const clamped = Math.max(0, Math.min(100, Math.round(value)));
     const fill = h("span", { class: "pf-meter__fill" });
     fill.style.width = `${clamped}%`;
     return h("div", { class: `pf-meter pf-meter--${LEVEL_TONE[level] ?? "plain"}` },
@@ -49,9 +72,13 @@ export function RiskMeter(score, level) {
         }, fill));
 }
 
-// The strongest reasons in plain words; limit=Infinity shows all of them
-export function ReasonList(reasons = [], { limit = 3 } = {}) {
-    if (reasons.length === 0) return h("p", { class: "pf-reasons__none" }, t("reasons.none"));
+// The strongest reasons in plain words; limit=Infinity shows all of them. level: the verdict, so that
+// a warning with no reasons does not say "no suspicious sign"
+export function ReasonList(reasons = [], { limit = 3, level } = {}) {
+    if (reasons.length === 0) {
+        const warned = level === "suspicious" || level === "dangerous";
+        return h("p", { class: "pf-reasons__none" }, t(warned ? "reasons.none_warned" : "reasons.none"));
+    }
     const shown = topReasons(reasons, limit);
     const list = h("ul", { class: "pf-reasons" },
         shown.map((r) => h("li", { class: `pf-reasons__item pf-reasons__item--${r.points >= 30 ? "strong" : "weak"}` }, reasonText(r))));

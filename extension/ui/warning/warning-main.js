@@ -1,10 +1,20 @@
-// Warning page entry point
-import { detectLocale, setLocale } from "../i18n.js";
+// Warning page entry point. The warning shows at once, so a background that is slow or never answers
+// cannot leave a blank page; the host (from ?host= when given) and the reasons are filled in when the
+// background answers.
+import { detectLocale, setLocale, t } from "../i18n.js";
 import { getWarningModel, goBack, proceed } from "./bridge.js";
 import { renderWarning } from "./warning.js";
 
 setLocale(detectLocale());
-const root = document.getElementById("app");
+document.title = t("title.warning");
+const host = new URLSearchParams(location.search).get("host") ?? undefined;
+let blockedUrl = null;
+const page = renderWarning(document.getElementById("app"), { host },
+    { onBack: goBack, onProceed: () => proceed(blockedUrl) });
 getWarningModel()
-    .catch(() => ({ model: {}, url: null }))
-    .then(({ model, url }) => renderWarning(root, model, { onBack: goBack, onProceed: () => proceed(url) }));
+    .then((answer) => {
+        if (!answer?.model) return;
+        blockedUrl = answer.url;
+        page.update({ host, ...answer.model });
+    })
+    .catch(() => {});

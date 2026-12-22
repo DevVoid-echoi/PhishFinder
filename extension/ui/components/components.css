@@ -12,10 +12,10 @@
 .pf-button:active { transform: scale(.98); }
 .pf-button--primary { background: var(--pf-duck); color: var(--pf-on-duck); box-shadow: var(--pf-shadow); }
 .pf-button--primary:hover { box-shadow: var(--pf-shadow-raised); }
-.pf-button--secondary { background: var(--pf-surface); color: var(--pf-text); border-color: var(--pf-border); }
+.pf-button--secondary { background: var(--pf-surface); color: var(--pf-text); border-color: var(--pf-control-border); }
 .pf-button--ghost { background: transparent; color: var(--pf-text-muted); min-height: 36px; padding: 6px 10px; text-decoration: underline; text-underline-offset: 3px; }
 .pf-button--ghost:hover { color: var(--pf-text); transform: none; }
-.pf-button--danger { background: var(--pf-stop); color: #FFFFFF; }
+.pf-button--danger { background: var(--pf-stop); color: var(--pf-on-stop); }
 .pf-button--block { width: 100%; }
 
 /* Card */

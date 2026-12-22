@@ -3,7 +3,7 @@
 import { needsServer, pageModel } from "./check.js";
 import { loadLists } from "./lists.js";
 import { loadBrands } from "./lookalike.js";
-import { loadSuffixList } from "./psl.js";
+import { loadSuffixList, splitDomain } from "./psl.js";
 import { report, reputation } from "./server.js";
 
 const DEFAULT_SETTINGS = { features: { warning_page: true, facebook_badges: true, page_analysis: false }, trusted: [] };
@@ -102,6 +102,11 @@ async function answer(message, sender) {
     }
     if (message.type === "report") {
         return report(message.host, message.shownLevel, message.verdict).catch(() => false);
+    }
+    // The settings page asks before adding a trusted site: com.vn or github.io would trust every site under it
+    if (message.type === "suffix:check") {
+        const ctx = await ctxPromise;
+        return splitDomain(message.host, ctx.suffixes).domain === "";
     }
     return null;
 }

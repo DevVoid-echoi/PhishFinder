@@ -5,7 +5,7 @@
 // All text goes in through textContent: hostnames and reasons come from web pages.
 import { t } from "../i18n.js";
 import { duckSvg } from "../components/mascot.js";
-import { reasonText, topReasons } from "../model.js";
+import { asciiHost, reasonText, topReasons } from "../model.js";
 import { BADGE_CSS, BANNER_CSS } from "./banner-styles.js";
 
 function sheet(css) {
@@ -24,12 +24,21 @@ function el(tag, className, text) {
 /**
  * model: a PageModel (ui/model.js) with level "suspicious" or "dangerous".
  * options: { onClose(), inline: false (true: in the page flow instead of fixed, for previews),
- *            parent: document.documentElement, theme: undefined | "light" | "dark" }
- * Returns { host, close() }.
+ *            parent: document.documentElement, theme: undefined | "light" | "dark",
+ *            about: "page" (the page being shown) | "link" (a link the user is about to open) }
+ * Returns { host, close() }. A page has at most one banner (previews with inline: true aside): a new
+ * one replaces the previous, whose onClose is not called since the user did not close it.
  */
+let shown = null;
+
 export function showBanner(model, options = {}) {
+    if (shown && !options.inline) {
+        shown.dataset.closed = "1";
+        shown.remove();
+    }
     const tone = model.level === "dangerous" ? "danger" : "suspicious";
     const hostEl = document.createElement("phishfinder-banner");
+    if (!options.inline) shown = hostEl;
     if (options.theme) hostEl.dataset.theme = options.theme;
     const root = hostEl.attachShadow({ mode: "closed" });
     root.adoptedStyleSheets = [sheet(BANNER_CSS)];
@@ -48,14 +57,28 @@ export function showBanner(model, options = {}) {
     const close = el("button", "close", "×");
     close.type = "button";
     close.setAttribute("aria-label", t("banner.close"));
+    // Where the keyboard was before the banner, to go back there when Esc closes it
+    const before = document.activeElement;
     const remove = () => {
+        const hadFocus = document.activeElement === hostEl;
+        hostEl.dataset.closed = "1";
         hostEl.remove();
+        if (shown === hostEl) shown = null;
+        if (hadFocus && before?.isConnected && before !== document.body) before.focus?.({ preventScroll: true });
         options.onClose?.();
     };
     close.addEventListener("click", remove);
+    box.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape") return;
+        event.stopPropagation();
+        remove();
+    });
 
-    box.append(duck, el("p", "title", t(`banner.${tone}.title`)), close, el("p", "body", t(`banner.${tone}.body`)));
-    if (model.host) box.append(el("span", "host", model.host));
+    const about = options.about === "link" ? "link" : "page";
+    box.append(duck, el("p", "title", t(`banner.${about}.${tone}.title`)), close, el("p", "body", t(`banner.${tone}.body`)));
+    const host = asciiHost(model.host);
+    if (host) box.append(el("span", "host", host));
+    if (host !== model.host) box.append(el("span", "idn", t("host.idn")));
 
     const reasons = model.reasons ?? [];
     if (reasons.length > 0) {
@@ -73,8 +96,48 @@ export function showBanner(model, options = {}) {
     }
 
     root.append(box);
-    (options.parent ?? document.documentElement).append(hostEl);
+    const parent = options.parent ?? document.documentElement;
+    parent.append(hostEl);
+    if (!options.inline) keepOnTop(hostEl, parent);
     return { host: hostEl, close: remove };
+}
+
+// The page shares its DOM with the content script, so a page that works hard enough can always remove
+// the banner; this stops the usual ways. The banner goes into the top layer (above every z-index and
+// any dialog opened before it), comes back on top when the page opens a dialog later, and is put back
+// a few times when the page takes it out (not when it only moves into or out of a dialog). A dangerous page never relies on it: it is sent to the
+// warning page before it loads.
+const MAX_RESTORES = 5;
+
+function keepOnTop(hostEl, parent) {
+    hostEl.popover = "manual";
+    let home = parent;
+    const raise = () => {
+        if (!hostEl.isConnected) return;
+        // Everything outside an open modal dialog is inert (it shows but cannot be clicked), so the
+        // banner moves into the dialog while it is open, and back when it closes
+        const modal = document.querySelector("dialog:modal");
+        const target = modal ?? home;
+        if (hostEl.parentNode !== target && target.isConnected) target.append(hostEl);
+        if (hostEl.matches(":popover-open")) hostEl.hidePopover();
+        hostEl.showPopover();
+    };
+    raise();
+    let restores = 0;
+    const observer = new MutationObserver((records) => {
+        if (hostEl.dataset.closed) return observer.disconnect();
+        if (!hostEl.isConnected) {
+            if (restores++ >= MAX_RESTORES) return observer.disconnect();
+            // Another spot each time, so a page watching one element does not catch it again at once
+            const spots = [parent, document.body, document.documentElement].filter(Boolean);
+            home = spots[restores % spots.length];
+            home.append(hostEl);
+        }
+        if (!hostEl.isConnected) return;
+        // A dialog or popover the page opened after the banner is drawn above it: raise it again
+        if (!hostEl.matches(":popover-open") || records.some((r) => r.type === "attributes" && r.target !== hostEl)) raise();
+    });
+    observer.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["open", "popover"] });
 }
 
 /**

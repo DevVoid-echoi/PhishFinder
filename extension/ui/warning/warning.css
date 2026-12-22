@@ -10,6 +10,7 @@
 .pf-warning__lead { font-size: var(--pf-text-lg); font-weight: var(--pf-weight-bold); }
 .pf-warning__site { display: grid; gap: 2px; justify-items: center; }
 .pf-warning__site-label { font-size: var(--pf-text-xs); color: var(--pf-warning-muted); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.pf-warning__idn { max-width: 40ch; text-align: center; font-size: var(--pf-text-xs); font-weight: 700; color: var(--pf-warning-muted); }
 .pf-warning__host { padding: 6px 16px; border-radius: var(--pf-radius-pill); background: var(--pf-surface); font-weight: var(--pf-weight-bold); overflow-wrap: anywhere; }
 .pf-warning__card { width: 100%; text-align: left; display: grid; gap: var(--pf-space-3); }
 .pf-warning__card-title { font-size: var(--pf-text-sm); font-weight: var(--pf-weight-bold); color: var(--pf-text-muted); }
