@@ -1,8 +1,11 @@
 /* Settings page: features, trusted sites, about */
-.pf-options { max-width: 680px; margin: 0 auto; padding: var(--pf-space-5) var(--pf-space-4) var(--pf-space-6); display: grid; gap: var(--pf-space-4); }
+/* minmax(0, 1fr) and the wrapping header let the page shrink to 320 px (400 % zoom) without a
+   horizontal scrollbar (WCAG 1.4.10) */
+.pf-options { max-width: 680px; margin: 0 auto; padding: var(--pf-space-5) var(--pf-space-4) var(--pf-space-6); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--pf-space-4); }
 
-.pf-options__header { display: flex; align-items: center; gap: var(--pf-space-3); }
+.pf-options__header { display: flex; flex-wrap: wrap; align-items: center; gap: var(--pf-space-3); }
 .pf-options__header .pf-duck { flex: none; }
+.pf-options__header > div { flex: 1 1 160px; min-width: 0; }
 .pf-options__title { font-size: var(--pf-text-xl); font-weight: var(--pf-weight-bold); }
 .pf-options__tagline { color: var(--pf-text-muted); font-size: var(--pf-text-sm); }
 .pf-options__saved { margin-left: auto; font-size: var(--pf-text-sm); font-weight: 700; color: var(--pf-safe-ink); opacity: 0; transition: opacity var(--pf-slow) ease; }
@@ -12,7 +15,7 @@
 .pf-options__muted { color: var(--pf-text-muted); font-size: var(--pf-text-sm); }
 
 /* Feature switches */
-.pf-switch-row { display: grid; grid-template-columns: 1fr auto; gap: 2px var(--pf-space-4); align-items: center; padding: var(--pf-space-3) 0; }
+.pf-switch-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--pf-space-4); align-items: center; padding: var(--pf-space-3) 0; }
 .pf-switch-row + .pf-switch-row { border-top: 1px solid var(--pf-border); }
 .pf-switch-row__title { font-weight: var(--pf-weight-bold); }
 .pf-switch-row__body { grid-column: 1; font-size: var(--pf-text-sm); color: var(--pf-text-muted); }
@@ -43,7 +46,7 @@
 .pf-trusted__error { margin-top: var(--pf-space-1); color: var(--pf-danger-value); font-size: var(--pf-text-sm); font-weight: 700; }
 .pf-trusted__list { list-style: none; margin: var(--pf-space-3) 0 0; padding: 0; display: grid; gap: var(--pf-space-2); }
 .pf-trusted__item {
-    display: flex; align-items: center; justify-content: space-between; gap: var(--pf-space-2);
+    display: flex; min-width: 0; align-items: center; justify-content: space-between; gap: var(--pf-space-2);
     padding: 6px 6px 6px 14px; border-radius: var(--pf-radius-sm); background: var(--pf-surface-sunken); font-weight: 700; overflow-wrap: anywhere;
 }
 .pf-trusted__empty { margin-top: var(--pf-space-3); }
