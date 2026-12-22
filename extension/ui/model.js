@@ -60,6 +60,14 @@ export function asciiHost(host) {
     }
 }
 
+// The answer of promise, or a rejection after ms: a background that never answers must not leave a
+// screen waiting for ever
+export function withTimeout(promise, ms) {
+    let timer;
+    const late = new Promise((resolve, reject) => { timer = setTimeout(() => reject(new Error("timeout")), ms); });
+    return Promise.race([promise, late]).finally(() => clearTimeout(timer));
+}
+
 // Strongest signs first; reasons are already sorted by points, this keeps it so for any caller
 export function topReasons(reasons = [], limit = 3) {
     return [...reasons].sort((a, b) => b.points - a.points).slice(0, limit);
