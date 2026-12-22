@@ -1,9 +1,10 @@
 // Settings page entry point
-import { detectLocale, setLocale } from "../i18n.js";
+import { detectLocale, setLocale, t } from "../i18n.js";
 import * as bridge from "./bridge.js";
 import { renderOptions } from "./options.js";
 
 setLocale(detectLocale());
+document.title = t("options.title");
 const root = document.getElementById("app");
 bridge.loadSettings()
     .catch(() => null)

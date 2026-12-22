@@ -7,6 +7,9 @@
 const vi = {
     "app.name": "PhishFinder",
     "app.tagline": "Vịt vàng canh lừa đảo cho bạn",
+    // Browser tab titles (the HTML files hold the Vietnamese ones until the script runs)
+    "title.warning": "PhishFinder: cảnh báo",
+    "title.onboarding": "Chào mừng đến với PhishFinder",
 
     // Mascot labels for screen readers
     "duck.safe": "Vịt vàng vui vẻ thả câu xuống vũng nước trong",
@@ -162,6 +165,8 @@ const vi = {
 
 const en = {
     "app.tagline": "A yellow duck watching out for scams",
+    "title.warning": "PhishFinder: warning",
+    "title.onboarding": "Welcome to PhishFinder",
     "duck.safe": "Happy yellow duck fishing in a clear puddle",
     "duck.suspicious": "Yellow duck squinting at an odd fish through a magnifier",
     "duck.danger": "Alarmed yellow duck holding up a STOP sign",
