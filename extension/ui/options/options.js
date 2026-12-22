@@ -39,8 +39,16 @@ export function renderOptions(root, settings, actions = {}) {
         clearTimeout(timer);
         timer = setTimeout(() => saved.classList.remove("is-visible"), 1600);
     };
-    const draw = () => root.replaceChildren(header(saved), features(state, actions, flash, draw),
-        trusted(state, actions, flash, draw), about());
+    // One save at a time, in the order made: the bridge reads, merges and writes the settings, so two
+    // saves running together could each write over the other's change
+    let queue = Promise.resolve();
+    const inOrder = (task) => {
+        const run = queue.then(task);
+        queue = run.catch(() => {});
+        return run;
+    };
+    const draw = () => root.replaceChildren(header(saved), features(state, actions, flash, draw, inOrder),
+        trusted(state, actions, flash, draw, inOrder), about());
     draw();
 }
 
@@ -52,14 +60,16 @@ function header(saved) {
         saved);
 }
 
-function features(state, actions, flash, redraw) {
+function features(state, actions, flash, redraw, inOrder) {
     const rows = FEATURES.map((name) => {
         const id = `pf-feature-${name}`;
         const input = h("input", { type: "checkbox", id, role: "switch", "aria-describedby": `${id}-body` });
         input.checked = Boolean(state.features[name]);
         input.addEventListener("change", async () => {
             const wanted = input.checked;
-            const ok = await Promise.resolve(actions.onFeature?.(name, wanted) ?? true).catch(() => false);
+            // Shown at once, so a redraw for another switch does not flip this one back meanwhile
+            state.features[name] = wanted;
+            const ok = await inOrder(() => actions.onFeature?.(name, wanted) ?? true).catch(() => false);
             state.features[name] = ok ? wanted : !wanted;
             if (ok) flash();
             redraw();
@@ -72,7 +82,7 @@ function features(state, actions, flash, redraw) {
     return Card({ children: [h("h2", {}, t("options.features")), ...rows] });
 }
 
-function trusted(state, actions, flash, redraw) {
+function trusted(state, actions, flash, redraw, inOrder) {
     const input = h("input", {
         class: "pf-input", type: "text", inputmode: "url", autocomplete: "off", spellcheck: "false",
         placeholder: t("options.trusted.placeholder"), "aria-label": t("options.trusted"),
@@ -80,10 +90,14 @@ function trusted(state, actions, flash, redraw) {
     });
     input.value = state.draft;
     input.addEventListener("input", () => { state.draft = input.value; });
+    // "Đã lưu" only once the list is really stored; otherwise the list goes back and says so
     const save = async (list) => {
+        const before = state.trusted;
         state.trusted = list;
-        await Promise.resolve(actions.onTrusted?.(list)).catch(() => {});
-        flash();
+        const ok = await inOrder(() => actions.onTrusted?.(list)).then(() => true, () => false);
+        state.saveFailed = !ok;
+        if (ok) flash();
+        else state.trusted = before;
         redraw();
     };
     const form = h("form", { class: "pf-trusted__form", novalidate: true }, input,
@@ -116,6 +130,7 @@ function trusted(state, actions, flash, redraw) {
         h("p", { class: "pf-options__muted" }, t("options.trusted.body")),
         form,
         state.error ? h("p", { class: "pf-trusted__error", id: "pf-trusted-error" }, t(state.error.key, state.error.params)) : null,
+        state.saveFailed ? h("p", { class: "pf-trusted__error", role: "alert" }, t("options.save_failed")) : null,
         list,
     ] });
 }

@@ -139,6 +139,7 @@ const vi = {
     "options.about.body": "PhishFinder là phần mềm mã nguồn mở (giấy phép MIT) giúp người dùng Việt Nam tránh trang lừa đảo. Mọi kiểm tra chạy trên máy bạn; máy chủ chỉ nhận tên miền.",
     "options.about.github": "Mã nguồn trên GitHub",
     "options.saved": "Đã lưu",
+    "options.save_failed": "Chưa lưu được danh sách. Bạn thử lại nhé.",
     "options.load_failed": "Không đọc được cài đặt. Thử mở lại trang này nhé.",
 
     // Onboarding
@@ -269,6 +270,7 @@ const en = {
     "options.about.body": "PhishFinder is open-source software (MIT licence) that helps people in Vietnam avoid scam pages. Every check runs on your computer; the server only receives domain names.",
     "options.about.github": "Source code on GitHub",
     "options.saved": "Saved",
+    "options.save_failed": "The list could not be saved. Please try again.",
     "options.load_failed": "Could not read the settings. Try opening this page again.",
     "onboarding.step": "Step {n} of {total}",
     "onboarding.1.title": "Hello, I'm the yellow duck!",
