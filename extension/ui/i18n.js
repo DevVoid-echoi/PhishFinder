@@ -42,6 +42,9 @@ const vi = {
     "status.error.body": "Vịt chưa đọc được kết quả cho trang này. Thử tải lại trang nhé.",
     "status.local_only": "Chỉ kiểm tra tại máy: không kết nối được máy chủ.",
 
+    // A hostname written with letters that only look Latin
+    "host.idn": "Tên miền này có chữ không thuộc bảng chữ Latin, nên vịt hiện dạng thật của nó.",
+
     // Risk meter
     "risk.label": "Mức rủi ro",
     "risk.value": "{score}/100",
@@ -155,6 +158,7 @@ const en = {
     "duck.danger": "Alarmed yellow duck holding up a STOP sign",
     "duck.scanning": "Yellow duck fishing, the float bobbing",
     "duck.offline": "Yellow duck dozing next to its rod",
+    "host.idn": "This domain has letters outside the Latin alphabet, so the duck shows its real form.",
     "level.likely_safe": "Safe",
     "level.suspicious": "Suspicious",
     "level.dangerous": "Dangerous",

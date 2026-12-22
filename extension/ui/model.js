@@ -49,6 +49,17 @@ export function reasonText(reason) {
     return has(`reason.${reason.rule}`) ? t(`reason.${reason.rule}`) : t("reason.unknown");
 }
 
+// The hostname as the browser really uses it: every non-ASCII label in its xn-- form, so a Cyrillic
+// "а" cannot pass for a Latin "a". The extension's own results are already in this form.
+export function asciiHost(host) {
+    if (!host || !/[^\x00-\x7f]/.test(host)) return host;
+    try {
+        return new URL(`http://${host}`).hostname;
+    } catch {
+        return host;
+    }
+}
+
 // Strongest signs first; reasons are already sorted by points, this keeps it so for any caller
 export function topReasons(reasons = [], limit = 3) {
     return [...reasons].sort((a, b) => b.points - a.points).slice(0, limit);

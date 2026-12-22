@@ -2,7 +2,7 @@
 // and two actions (details, report). renderPopup only draws; what happens on a click is decided by
 // the actions passed in, so the UI never talks to the background itself.
 import { t } from "../i18n.js";
-import { hasVerdict, moodFor, statusKey } from "../model.js";
+import { asciiHost, hasVerdict, moodFor, statusKey } from "../model.js";
 import { createDuck } from "../components/mascot.js";
 import { Button, Card, ReasonList, RiskMeter, StatusBadge, h } from "../components/ui.js";
 
@@ -33,6 +33,7 @@ function view(model, state, actions, redraw) {
         Button({ label: t("popup.settings"), variant: "ghost", onClick: () => actions.onOpenSettings?.() }));
 
     const badgeLevel = model.trusted ? "trusted" : model.level;
+    const host = asciiHost(model.host);
     const hero = Card({
         tone: TONE[key] ?? "plain",
         class: `pf-card pf-card--${TONE[key] ?? "plain"} pf-hero`,
@@ -43,7 +44,8 @@ function view(model, state, actions, redraw) {
             h("p", { class: "pf-hero__body" }, t(`status.${key}.body`)),
             key === "danger" ? h("p", { class: "pf-hero__joke" }, t("status.danger.joke")) : null,
             key === "safe" ? h("p", { class: "pf-hero__reminder" }, t("status.safe.reminder")) : null,
-            model.host ? h("span", { class: "pf-hero__host", title: model.host }, model.host) : null,
+            host ? h("span", { class: "pf-hero__host", title: host }, host) : null,
+            host !== model.host ? h("p", { class: "pf-hero__idn" }, t("host.idn")) : null,
         ],
     });
 

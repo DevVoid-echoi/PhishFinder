@@ -17,6 +17,7 @@
     background: var(--pf-chip); color: var(--pf-text);
     font-size: var(--pf-text-sm); font-weight: 700; overflow-wrap: anywhere;
 }
+.pf-hero__idn { font-size: var(--pf-text-xs); font-weight: 700; }
 .pf-card--plain.pf-hero { background: var(--pf-water-light); color: var(--pf-text); }
 
 .pf-popup__section { display: grid; gap: var(--pf-space-3); text-align: left; }

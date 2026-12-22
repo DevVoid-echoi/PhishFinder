@@ -5,7 +5,7 @@
 // All text goes in through textContent: hostnames and reasons come from web pages.
 import { t } from "../i18n.js";
 import { duckSvg } from "../components/mascot.js";
-import { reasonText, topReasons } from "../model.js";
+import { asciiHost, reasonText, topReasons } from "../model.js";
 import { BADGE_CSS, BANNER_CSS } from "./banner-styles.js";
 
 function sheet(css) {
@@ -56,7 +56,9 @@ export function showBanner(model, options = {}) {
     close.addEventListener("click", remove);
 
     box.append(duck, el("p", "title", t(`banner.${tone}.title`)), close, el("p", "body", t(`banner.${tone}.body`)));
-    if (model.host) box.append(el("span", "host", model.host));
+    const host = asciiHost(model.host);
+    if (host) box.append(el("span", "host", host));
+    if (host !== model.host) box.append(el("span", "idn", t("host.idn")));
 
     const reasons = model.reasons ?? [];
     if (reasons.length > 0) {

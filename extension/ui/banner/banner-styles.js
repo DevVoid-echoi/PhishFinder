@@ -63,6 +63,7 @@ export const BANNER_CSS = `${TOKENS}
 .banner--danger .title { color: var(--pf-danger-ink); }
 .body { margin: 0; grid-column: 2 / 4; }
 .host { grid-column: 2 / 4; font-weight: 700; font-size: 13px; color: var(--pf-muted); overflow-wrap: anywhere; }
+.idn { grid-column: 2 / 4; font-size: 12px; color: var(--pf-muted); }
 .close {
     grid-row: 1; grid-column: 3; width: 32px; height: 32px; border: 0; border-radius: 10px; cursor: pointer;
     background: transparent; color: var(--pf-muted); font: 700 18px/1 var(--pf-font);

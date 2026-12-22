@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { _strings, setLocale, t } from "../ui/i18n.js";
-import { hasVerdict, moodFor, reasonText, statusKey } from "../ui/model.js";
+import { asciiHost, hasVerdict, moodFor, reasonText, statusKey } from "../ui/model.js";
 import { cleanHost } from "../ui/options/options.js";
 import { data } from "./context.js";
 
@@ -66,4 +66,11 @@ test("trusted sites accept a hostname or a pasted link, nothing else", () => {
     assert.equal(cleanHost("  https://Shop.Example.com/login?a=1 "), "shop.example.com");
     assert.equal(cleanHost("congty.vn."), "congty.vn");
     for (const bad of ["", "localhost", "a b.com", "1.2.3.4", "javascript:alert(1)"]) assert.equal(cleanHost(bad), null, bad);
+});
+
+test("a host with look-alike letters is shown in its xn-- form", () => {
+    assert.equal(asciiHost("vietcomb\u0430nk.com"), "xn--vietcombnk-6qi.com");
+    assert.equal(asciiHost("xn--vietcombnk-6qi.com"), "xn--vietcombnk-6qi.com");
+    assert.equal(asciiHost("shop.example.com"), "shop.example.com");
+    assert.equal(asciiHost(undefined), undefined);
 });

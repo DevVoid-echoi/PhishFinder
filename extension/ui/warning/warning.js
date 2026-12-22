@@ -3,6 +3,7 @@
 import { t } from "../i18n.js";
 import { createDuck } from "../components/mascot.js";
 import { Button, Card, ReasonList, h } from "../components/ui.js";
+import { asciiHost } from "../model.js";
 
 /**
  * model: a PageModel (ui/model.js) for the blocked page; only host and reasons are needed.
@@ -18,6 +19,7 @@ export function renderWarning(root, model = {}, actions = {}) {
 
 function view(model, state, actions, redraw) {
     const reasons = model.reasons ?? [];
+    const host = asciiHost(model.host);
     const proceed = state.confirming
         ? Card({ class: "pf-card pf-card--plain pf-warning__confirm", children: [
             h("p", {}, t("warning.proceed.confirm")),
@@ -29,9 +31,10 @@ function view(model, state, actions, redraw) {
         createDuck("danger", t("duck.danger"), 200),
         h("h1", { class: "pf-warning__title" }, t("warning.title")),
         h("p", { class: "pf-warning__lead" }, t("warning.lead")),
-        model.host ? h("div", { class: "pf-warning__site" },
+        host ? h("div", { class: "pf-warning__site" },
             h("span", { class: "pf-warning__site-label" }, t("warning.site")),
-            h("span", { class: "pf-warning__host" }, model.host)) : null,
+            h("span", { class: "pf-warning__host" }, host),
+            host !== model.host ? h("span", { class: "pf-warning__idn" }, t("host.idn")) : null) : null,
         reasons.length > 0 ? Card({ class: "pf-card pf-card--plain pf-warning__card", children: [
             h("h2", { class: "pf-warning__card-title" }, t("reasons.title")),
             ReasonList(reasons, { limit: 4 }),
