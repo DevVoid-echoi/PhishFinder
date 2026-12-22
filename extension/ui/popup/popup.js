@@ -2,12 +2,14 @@
 // and two actions (details, report). renderPopup only draws; what happens on a click is decided by
 // the actions passed in, so the UI never talks to the background itself.
 import { t } from "../i18n.js";
-import { asciiHost, hasVerdict, moodFor, statusKey } from "../model.js";
+import { asciiHost, hasVerdict, moodFor, statusKey, withTimeout } from "../model.js";
 import { createDuck } from "../components/mascot.js";
 import { Button, Card, ReasonList, RiskMeter, StatusBadge, h } from "../components/ui.js";
 
 const TONE = { safe: "safe", trusted: "safe", suspicious: "suspicious", danger: "danger" };
 const REPORTABLE = new Set(["suspicious", "dangerous"]);
+// Longer than the background's own 15 s limit for the server, so its answer is not cut short
+const REPORT_MS = 20000;
 // Resolved from this file, so the logo also shows when the popup is drawn inside another page
 const LOGO = new URL("../icons/icon-32.png", import.meta.url).href;
 
@@ -95,7 +97,7 @@ function reportPanel(model, state, actions, redraw) {
     const send = (verdict) => async () => {
         state.report = "sending";
         redraw();
-        const ok = await Promise.resolve(actions.onReport?.(verdict)).catch(() => false);
+        const ok = await withTimeout(Promise.resolve(actions.onReport?.(verdict)), REPORT_MS).catch(() => false);
         state.report = ok ? "sent" : "failed";
         redraw();
     };
