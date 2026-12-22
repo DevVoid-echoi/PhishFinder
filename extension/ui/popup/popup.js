@@ -57,7 +57,7 @@ function view(model, state, actions, redraw) {
     const details = Card({
         class: "pf-card pf-card--plain pf-popup__section",
         children: [
-            RiskMeter(model.score ?? 0, badgeLevel),
+            RiskMeter(model.score, badgeLevel),
             h("h2", { class: "pf-popup__section-title" }, t("reasons.title")),
             ReasonList(reasons, { limit: state.expanded ? Infinity : 3 }),
             state.expanded && reasons.length > 0 ? technical(reasons) : null,

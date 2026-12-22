@@ -48,6 +48,7 @@ const vi = {
     // Risk meter
     "risk.label": "Mức rủi ro",
     "risk.value": "{score}/100",
+    "risk.unknown": "—",
 
     // Reasons, by rule name. {brand}, {days} and {suffix} are filled when the result carries them
     "reasons.title": "Vì sao vịt nghĩ vậy",
@@ -186,6 +187,7 @@ const en = {
     "status.local_only": "Checked on this computer only: the server could not be reached.",
     "risk.label": "Risk level",
     "risk.value": "{score}/100",
+    "risk.unknown": "—",
     "reasons.title": "Why the duck thinks so",
     "reasons.none": "No suspicious sign.",
     "reasons.more": "and {count} more signs",

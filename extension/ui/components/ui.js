@@ -49,9 +49,17 @@ export function StatusBadge(level) {
     return h("span", { class: `pf-badge pf-badge--${LEVEL_TONE[level]}` }, t(`level.${level}`));
 }
 
-// A bar from 0 to 100 in the colour of the verdict, with the number next to it
+// A bar from 0 to 100 in the colour of the verdict, with the number next to it. A score that is not a
+// number shows "—" and no bar: printing 0 or NaN next to a "dangerous" badge would contradict it.
 export function RiskMeter(score, level) {
-    const clamped = Math.max(0, Math.min(100, Math.round(score)));
+    const value = score === null || score === undefined || score === "" ? NaN : Number(score);
+    if (!Number.isFinite(value)) {
+        return h("div", { class: `pf-meter pf-meter--${LEVEL_TONE[level] ?? "plain"}` },
+            h("div", { class: "pf-meter__head" },
+                h("span", { class: "pf-meter__label" }, t("risk.label")),
+                h("span", { class: "pf-meter__value" }, t("risk.unknown"))));
+    }
+    const clamped = Math.max(0, Math.min(100, Math.round(value)));
     const fill = h("span", { class: "pf-meter__fill" });
     fill.style.width = `${clamped}%`;
     return h("div", { class: `pf-meter pf-meter--${LEVEL_TONE[level] ?? "plain"}` },
