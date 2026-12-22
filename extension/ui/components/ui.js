@@ -72,9 +72,13 @@ export function RiskMeter(score, level) {
         }, fill));
 }
 
-// The strongest reasons in plain words; limit=Infinity shows all of them
-export function ReasonList(reasons = [], { limit = 3 } = {}) {
-    if (reasons.length === 0) return h("p", { class: "pf-reasons__none" }, t("reasons.none"));
+// The strongest reasons in plain words; limit=Infinity shows all of them. level: the verdict, so that
+// a warning with no reasons does not say "no suspicious sign"
+export function ReasonList(reasons = [], { limit = 3, level } = {}) {
+    if (reasons.length === 0) {
+        const warned = level === "suspicious" || level === "dangerous";
+        return h("p", { class: "pf-reasons__none" }, t(warned ? "reasons.none_warned" : "reasons.none"));
+    }
     const shown = topReasons(reasons, limit);
     const list = h("ul", { class: "pf-reasons" },
         shown.map((r) => h("li", { class: `pf-reasons__item pf-reasons__item--${r.points >= 30 ? "strong" : "weak"}` }, reasonText(r))));

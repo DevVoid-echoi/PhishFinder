@@ -53,6 +53,7 @@ const vi = {
     // Reasons, by rule name. {brand}, {days} and {suffix} are filled when the result carries them
     "reasons.title": "Vì sao vịt nghĩ vậy",
     "reasons.none": "Không có dấu hiệu đáng ngờ nào.",
+    "reasons.none_warned": "Vịt chưa có lý do chi tiết cho kết quả này.",
     "reasons.more": "và {count} dấu hiệu khác",
     "reasons.technical": "Chi tiết kỹ thuật",
     "reason.check_lookalike": "Tên miền giả mạo tên một thương hiệu",
@@ -190,6 +191,7 @@ const en = {
     "risk.unknown": "—",
     "reasons.title": "Why the duck thinks so",
     "reasons.none": "No suspicious sign.",
+    "reasons.none_warned": "The duck has no detailed reason for this result yet.",
     "reasons.more": "and {count} more signs",
     "reasons.technical": "Technical details",
     "reason.check_lookalike": "The domain imitates a brand name",

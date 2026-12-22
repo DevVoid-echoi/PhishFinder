@@ -59,7 +59,7 @@ function view(model, state, actions, redraw) {
         children: [
             RiskMeter(model.score, badgeLevel),
             h("h2", { class: "pf-popup__section-title" }, t("reasons.title")),
-            ReasonList(reasons, { limit: state.expanded ? Infinity : 3 }),
+            ReasonList(reasons, { limit: state.expanded ? Infinity : 3, level: model.trusted ? undefined : model.level }),
             state.expanded && reasons.length > 0 ? technical(reasons) : null,
             model.status === "offline" ? h("p", { class: "pf-popup__note" }, t("status.local_only")) : null,
         ],
