@@ -25,11 +25,19 @@ function el(tag, className, text) {
  * model: a PageModel (ui/model.js) with level "suspicious" or "dangerous".
  * options: { onClose(), inline: false (true: in the page flow instead of fixed, for previews),
  *            parent: document.documentElement, theme: undefined | "light" | "dark" }
- * Returns { host, close() }.
+ * Returns { host, close() }. A page has at most one banner (previews with inline: true aside): a new
+ * one replaces the previous, whose onClose is not called since the user did not close it.
  */
+let shown = null;
+
 export function showBanner(model, options = {}) {
+    if (shown && !options.inline) {
+        shown.dataset.closed = "1";
+        shown.remove();
+    }
     const tone = model.level === "dangerous" ? "danger" : "suspicious";
     const hostEl = document.createElement("phishfinder-banner");
+    if (!options.inline) shown = hostEl;
     if (options.theme) hostEl.dataset.theme = options.theme;
     const root = hostEl.attachShadow({ mode: "closed" });
     root.adoptedStyleSheets = [sheet(BANNER_CSS)];
@@ -54,6 +62,7 @@ export function showBanner(model, options = {}) {
         const hadFocus = document.activeElement === hostEl;
         hostEl.dataset.closed = "1";
         hostEl.remove();
+        if (shown === hostEl) shown = null;
         if (hadFocus && before?.isConnected && before !== document.body) before.focus?.({ preventScroll: true });
         options.onClose?.();
     };
