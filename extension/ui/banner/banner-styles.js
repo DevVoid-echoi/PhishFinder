@@ -3,16 +3,34 @@
 // tokens.css cannot be loaded there without exposing the extension's files to every website.
 // Nunito is not available on web pages, so the system's rounded font is used.
 
+// Copies of the tokens.css values the banner needs, by tokens.css name; test/ui.test.js checks that
+// they still match. stop, duck and font are the same in both themes.
+export const BANNER_TOKENS = {
+    light: {
+        text: "#3D3A4B", "text-muted": "#6B6779", surface: "#FFFFFF", border: "#ECE6D6", suspicious: "#FFCBA4",
+        "suspicious-ink": "#8F4210", danger: "#FF9AA2", "danger-ink": "#7E1626", focus: "#1B5E7A",
+    },
+    dark: {
+        text: "#EDEAF5", "text-muted": "#B4AEC6", surface: "#2A2737", border: "#3A3648", suspicious: "#4A3224",
+        "suspicious-ink": "#FFCBA4", danger: "#4D2229", "danger-ink": "#FFB3B9", focus: "#A8D8EA",
+    },
+};
+const vars = (theme) => Object.entries(BANNER_TOKENS[theme]).map(([name, value]) => `--pf-${name}: ${value};`).join(" ");
+
 const TOKENS = `
 /* !important rules inside a shadow tree win over the page's, even the page's own !important: the
    page cannot hide the host or pass its fonts down to the banner */
 :host {
     all: initial !important; display: block !important; visibility: visible !important; opacity: 1 !important;
-    --pf-text: #3D3A4B; --pf-muted: #6B6779; --pf-surface: #FFFFFF; --pf-border: #ECE6D6;
-    --pf-suspicious: #FFCBA4; --pf-suspicious-ink: #8F4210; --pf-danger: #FF9AA2; --pf-danger-ink: #7E1626;
-    --pf-stop: #C73744; --pf-duck: #FFD966; --pf-focus: #1B5E7A;
+    ${vars("light")}
+    --pf-stop: #C73744; --pf-on-stop: #FFFFFF; --pf-duck: #FFD966;
     --pf-font: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
+@media (prefers-color-scheme: dark) {
+    :host { ${vars("dark")} }
+}
+:host([data-theme="light"]) { ${vars("light")} }
+:host([data-theme="dark"]) { ${vars("dark")} }
 /* Shown as a popover: the top layer is drawn above every z-index and modal dialog, and is placed
    against the screen even when the page transforms its <html> */
 :host([popover]) {
@@ -20,21 +38,6 @@ const TOKENS = `
     width: min(360px, calc(100vw - 32px)) !important; height: auto !important; max-width: none !important; max-height: none !important;
     border: 0 !important; background: transparent !important; overflow: visible !important;
     transform: none !important; filter: none !important; clip-path: none !important;
-}
-@media (prefers-color-scheme: dark) {
-    :host {
-        --pf-text: #EDEAF5; --pf-muted: #B4AEC6; --pf-surface: #2A2737; --pf-border: #3A3648;
-        --pf-suspicious: #4A3224; --pf-suspicious-ink: #FFCBA4; --pf-danger: #4D2229; --pf-danger-ink: #FFB3B9;
-        --pf-focus: #A8D8EA;
-    }
-}
-:host([data-theme="light"]) {
-    --pf-text: #3D3A4B; --pf-muted: #6B6779; --pf-surface: #FFFFFF; --pf-border: #ECE6D6;
-    --pf-suspicious: #FFCBA4; --pf-suspicious-ink: #8F4210; --pf-danger: #FF9AA2; --pf-danger-ink: #7E1626; --pf-focus: #1B5E7A;
-}
-:host([data-theme="dark"]) {
-    --pf-text: #EDEAF5; --pf-muted: #B4AEC6; --pf-surface: #2A2737; --pf-border: #3A3648;
-    --pf-suspicious: #4A3224; --pf-suspicious-ink: #FFCBA4; --pf-danger: #4D2229; --pf-danger-ink: #FFB3B9; --pf-focus: #A8D8EA;
 }
 *, *::before, *::after { box-sizing: border-box; }
 /* The host reset everything to its initial value: set the inherited text properties again */
@@ -62,11 +65,11 @@ export const BANNER_CSS = `${TOKENS}
 .banner--suspicious .title { color: var(--pf-suspicious-ink); }
 .banner--danger .title { color: var(--pf-danger-ink); }
 .body { margin: 0; grid-column: 2 / 4; }
-.host { grid-column: 2 / 4; font-weight: 700; font-size: 13px; color: var(--pf-muted); overflow-wrap: anywhere; }
-.idn { grid-column: 2 / 4; font-size: 12px; color: var(--pf-muted); }
+.host { grid-column: 2 / 4; font-weight: 700; font-size: 13px; color: var(--pf-text-muted); overflow-wrap: anywhere; }
+.idn { grid-column: 2 / 4; font-size: 12px; color: var(--pf-text-muted); }
 .close {
     grid-row: 1; grid-column: 3; width: 32px; height: 32px; border: 0; border-radius: 10px; cursor: pointer;
-    background: transparent; color: var(--pf-muted); font: 700 18px/1 var(--pf-font);
+    background: transparent; color: var(--pf-text-muted); font: 700 18px/1 var(--pf-font);
 }
 .close:hover { background: rgba(127, 127, 127, .15); color: var(--pf-text); }
 .why {
@@ -85,5 +88,5 @@ export const BADGE_CSS = `${TOKENS}
     font: 800 12px/1.6 var(--pf-font) !important; white-space: nowrap; vertical-align: middle; cursor: help; border: 0;
 }
 .badge--suspicious { background: var(--pf-suspicious); color: var(--pf-suspicious-ink); }
-.badge--dangerous { background: var(--pf-stop); color: #FFFFFF; }
+.badge--dangerous { background: var(--pf-stop); color: var(--pf-on-stop); }
 `;

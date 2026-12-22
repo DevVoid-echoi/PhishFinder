@@ -20,6 +20,7 @@
     --pf-danger: #FF9AA2;
     --pf-danger-ink: #7E1626;    /* 5.1 on danger */
     --pf-stop: #C73744;          /* white text 5.2 */
+    --pf-on-stop: #FFFFFF;       /* text on stop red, both themes */
     --pf-safe-strong: #6FCFAB;   /* meter fills: shapes, not text */
     --pf-suspicious-strong: #F5A46A;
 
@@ -59,6 +60,7 @@
     --pf-space-6: 32px;
 
     /* Shape */
+    --pf-radius-xs: 6px;         /* focus rings */
     --pf-radius-sm: 12px;
     --pf-radius-md: 16px;
     --pf-radius-lg: 20px;

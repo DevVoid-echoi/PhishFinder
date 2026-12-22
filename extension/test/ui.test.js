@@ -2,6 +2,8 @@
 // Python core or the server can return has plain words, and the duck's mood follows the verdict.
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { readFileSync } from "node:fs";
+import { BANNER_TOKENS } from "../ui/banner/banner-styles.js";
 import { _strings, setLocale, t } from "../ui/i18n.js";
 import { asciiHost, hasVerdict, moodFor, reasonText, statusKey } from "../ui/model.js";
 import { cleanHost } from "../ui/options/options.js";
@@ -74,4 +76,21 @@ test("a host with look-alike letters is shown in its xn-- form", () => {
     assert.equal(asciiHost("xn--vietcombnk-6qi.com"), "xn--vietcombnk-6qi.com");
     assert.equal(asciiHost("shop.example.com"), "shop.example.com");
     assert.equal(asciiHost(undefined), undefined);
+});
+
+test("the banner's copy of the colours matches tokens.css in both themes", () => {
+    const css = readFileSync(new URL("../ui/tokens.css", import.meta.url), "utf-8");
+    const block = (selector) => {
+        const start = css.indexOf(`${selector} {`);
+        return css.slice(start, css.indexOf("}", start));
+    };
+    const value = (text, name) => text.match(new RegExp(`--pf-${name}:\\s*(#[0-9A-Fa-f]{6})`))?.[1];
+    const blocks = { light: block(':root,\n[data-theme="light"]'), dark: block('[data-theme="dark"]') };
+    for (const [theme, tokens] of Object.entries(BANNER_TOKENS)) {
+        for (const [name, hex] of Object.entries(tokens)) {
+            // A dark value not set in the dark block is the light one
+            const expected = value(blocks[theme], name) ?? value(blocks.light, name);
+            assert.equal(hex, expected, `${theme} --pf-${name}`);
+        }
+    }
 });
