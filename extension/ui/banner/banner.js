@@ -48,12 +48,21 @@ export function showBanner(model, options = {}) {
     const close = el("button", "close", "×");
     close.type = "button";
     close.setAttribute("aria-label", t("banner.close"));
+    // Where the keyboard was before the banner, to go back there when Esc closes it
+    const before = document.activeElement;
     const remove = () => {
+        const hadFocus = document.activeElement === hostEl;
         hostEl.dataset.closed = "1";
         hostEl.remove();
+        if (hadFocus && before?.isConnected && before !== document.body) before.focus?.({ preventScroll: true });
         options.onClose?.();
     };
     close.addEventListener("click", remove);
+    box.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape") return;
+        event.stopPropagation();
+        remove();
+    });
 
     box.append(duck, el("p", "title", t(`banner.${tone}.title`)), close, el("p", "body", t(`banner.${tone}.body`)));
     const host = asciiHost(model.host);
