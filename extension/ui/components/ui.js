@@ -30,8 +30,10 @@ export function Card({ tone = "plain", children = [], ...attrs }) {
 
 const LEVEL_TONE = { likely_safe: "safe", suspicious: "suspicious", dangerous: "danger", trusted: "safe" };
 
+// Nothing for a level the UI does not know: a raw "level.xyz" key must never reach the screen
 export function StatusBadge(level) {
-    return h("span", { class: `pf-badge pf-badge--${LEVEL_TONE[level] ?? "plain"}` }, t(`level.${level}`));
+    if (!(level in LEVEL_TONE)) return null;
+    return h("span", { class: `pf-badge pf-badge--${LEVEL_TONE[level]}` }, t(`level.${level}`));
 }
 
 // A bar from 0 to 100 in the colour of the verdict, with the number next to it

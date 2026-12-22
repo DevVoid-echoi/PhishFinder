@@ -14,25 +14,29 @@
 // "offline" means the server could not be reached; level, score and reasons then hold the local result.
 import { t, has } from "./i18n.js";
 
-// The mood follows the verdict first: a dangerous page is never shown with a sleeping duck
-export function moodFor(model) {
-    if (model.status === "scanning") return "scanning";
-    if (model.status === "unsupported" || model.status === "error") return "offline";
-    if (model.trusted) return "safe";
-    if (model.level === "dangerous") return "danger";
-    if (model.level === "suspicious") return "suspicious";
-    if (model.status === "offline") return "offline";
-    return "safe";
-}
+const READY = new Set(["ready", "offline"]);
 
-// Which set of texts (status.<key>.title/body) describes the model
-export function statusKey(model) {
+// Which set of texts (status.<key>.title/body) describes the model. A warning always shows, whatever
+// the status says; "safe" needs a clear likely_safe verdict. A missing or unknown level (analyze()
+// returns { url, error } when it finds no hostname) is an error, never a green duck.
+export function statusKey(model = {}) {
     if (model.status === "scanning" || model.status === "unsupported" || model.status === "error") return model.status;
     if (model.trusted) return "trusted";
     if (model.level === "dangerous") return "danger";
     if (model.level === "suspicious") return "suspicious";
-    if (model.status === "offline") return "offline";
-    return "safe";
+    if (model.level === "likely_safe" && READY.has(model.status)) return model.status === "offline" ? "offline" : "safe";
+    return "error";
+}
+
+// The mood follows the verdict first: a dangerous page is never shown with a sleeping duck
+const MOOD = { safe: "safe", trusted: "safe", danger: "danger", suspicious: "suspicious", scanning: "scanning" };
+export function moodFor(model = {}) {
+    return MOOD[statusKey(model)] ?? "offline";
+}
+
+// True when the model carries a verdict the screens can show (a badge, a score, reasons)
+export function hasVerdict(model = {}) {
+    return ["safe", "trusted", "suspicious", "danger", "offline"].includes(statusKey(model));
 }
 
 // Plain Vietnamese for a rule; uses the brand, days or suffix when the result carries them

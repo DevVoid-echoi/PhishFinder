@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { _strings, setLocale, t } from "../ui/i18n.js";
-import { moodFor, reasonText, statusKey } from "../ui/model.js";
+import { hasVerdict, moodFor, reasonText, statusKey } from "../ui/model.js";
 import { cleanHost } from "../ui/options/options.js";
 import { data } from "./context.js";
 
@@ -36,6 +36,19 @@ test("a dangerous page never shows a sleeping duck, even offline", () => {
     assert.equal(moodFor({ status: "scanning" }), "scanning");
     assert.equal(moodFor({ status: "ready", level: "suspicious", trusted: true }), "safe");
     assert.equal(statusKey({ status: "ready", level: "dangerous" }), "danger");
+});
+
+test("only a clear likely_safe verdict shows the safe duck", () => {
+    for (const model of [{}, { status: "ready" }, { status: "ready", level: "phishing", score: 90 }, { status: "weird", level: "likely_safe" },
+        { url: "http://", error: "x" }]) {
+        assert.equal(statusKey(model), "error", JSON.stringify(model));
+        assert.equal(moodFor(model), "offline", JSON.stringify(model));
+        assert.equal(hasVerdict(model), false, JSON.stringify(model));
+    }
+    assert.equal(statusKey({ status: "ready", level: "likely_safe" }), "safe");
+    assert.equal(statusKey({ status: "offline", level: "likely_safe" }), "offline");
+    assert.equal(hasVerdict({ status: "offline", level: "dangerous" }), true);
+    assert.equal(statusKey({ status: "weird", level: "dangerous" }), "danger");
 });
 
 test("the danger message starts plain and serious", () => {

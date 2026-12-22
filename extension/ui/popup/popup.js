@@ -2,7 +2,7 @@
 // and two actions (details, report). renderPopup only draws; what happens on a click is decided by
 // the actions passed in, so the UI never talks to the background itself.
 import { t } from "../i18n.js";
-import { moodFor, statusKey } from "../model.js";
+import { hasVerdict, moodFor, statusKey } from "../model.js";
 import { createDuck } from "../components/mascot.js";
 import { Button, Card, ReasonList, RiskMeter, StatusBadge, h } from "../components/ui.js";
 
@@ -25,7 +25,7 @@ export function renderPopup(root, model, actions = {}) {
 function view(model, state, actions, redraw) {
     const key = statusKey(model);
     const mood = moodFor(model);
-    const hasVerdict = model.status === "ready" || model.status === "offline";
+    const verdict = hasVerdict(model);
 
     const header = h("header", { class: "pf-popup__header" },
         h("img", { class: "pf-popup__logo", src: LOGO, alt: "" }),
@@ -38,7 +38,7 @@ function view(model, state, actions, redraw) {
         class: `pf-card pf-card--${TONE[key] ?? "plain"} pf-hero`,
         children: [
             createDuck(mood, t(`duck.${mood}`), 132),
-            hasVerdict ? StatusBadge(badgeLevel) : null,
+            verdict ? StatusBadge(badgeLevel) : null,
             h("h1", { class: "pf-hero__title" }, t(`status.${key}.title`)),
             h("p", { class: "pf-hero__body" }, t(`status.${key}.body`)),
             key === "danger" ? h("p", { class: "pf-hero__joke" }, t("status.danger.joke")) : null,
@@ -47,7 +47,7 @@ function view(model, state, actions, redraw) {
         ],
     });
 
-    if (!hasVerdict) return [header, hero];
+    if (!verdict) return [header, hero];
 
     const reasons = model.reasons ?? [];
     const details = Card({
