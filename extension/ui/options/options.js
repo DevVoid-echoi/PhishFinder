@@ -20,7 +20,9 @@ export function cleanHost(input) {
  * settings: { features: { warning_page, facebook_badges, page_analysis }, trusted: [host, ...] }, or
  * null when they could not be read (the page then shows an error).
  * actions: { onFeature(name, on) -> Promise<boolean> (false: refused, e.g. permission denied),
- *            onTrusted(list) -> Promise<void> }
+ *            onTrusted(list) -> Promise<void>,
+ *            isPublicSuffix(host) -> Promise<boolean> (true for com.vn, gov.vn, github.io...: trusting
+ *            one would trust every site under it, so it is refused) }
  */
 export function renderOptions(root, settings, actions = {}) {
     if (!settings) {
@@ -29,7 +31,7 @@ export function renderOptions(root, settings, actions = {}) {
         ] }));
         return;
     }
-    const state = { features: { ...settings.features }, trusted: [...(settings.trusted ?? [])], error: false, draft: "" };
+    const state = { features: { ...settings.features }, trusted: [...(settings.trusted ?? [])], error: null, draft: "" };
     const saved = h("span", { class: "pf-options__saved", role: "status" }, t("options.saved"));
     let timer;
     const flash = () => {
@@ -86,11 +88,18 @@ function trusted(state, actions, flash, redraw) {
     };
     const form = h("form", { class: "pf-trusted__form", novalidate: true }, input,
         Button({ label: t("options.trusted.add"), variant: "primary", type: "submit" }));
-    form.addEventListener("submit", (event) => {
+    form.addEventListener("submit", async (event) => {
         event.preventDefault();
         const host = cleanHost(state.draft);
-        state.error = !host;
-        if (!host) return redraw();
+        if (!host) {
+            state.error = { key: "options.trusted.invalid" };
+            return redraw();
+        }
+        if (await Promise.resolve(actions.isPublicSuffix?.(host)).catch(() => false)) {
+            state.error = { key: "options.trusted.suffix", params: { host } };
+            return redraw();
+        }
+        state.error = null;
         state.draft = "";
         save([...new Set([...state.trusted, host])].sort());
     });
@@ -106,7 +115,7 @@ function trusted(state, actions, flash, redraw) {
         h("h2", {}, t("options.trusted")),
         h("p", { class: "pf-options__muted" }, t("options.trusted.body")),
         form,
-        state.error ? h("p", { class: "pf-trusted__error", id: "pf-trusted-error" }, t("options.trusted.invalid")) : null,
+        state.error ? h("p", { class: "pf-trusted__error", id: "pf-trusted-error" }, t(state.error.key, state.error.params)) : null,
         list,
     ] });
 }
