@@ -1,8 +1,8 @@
 // Popup entry point: shows the scanning duck at once, then the result for the current tab. While the
 // server is still being asked the result says "scanning", so the popup asks again every second. No
 // answer within a few seconds shows the error state instead of a duck fishing for ever.
-import { detectLocale, setLocale } from "../i18n.js";
-import { withTimeout } from "../model.js";
+import { detectLocale, setLocale, t } from "../i18n.js";
+import { statusKey, withTimeout } from "../model.js";
 import { getPopupModel, openSettings, sendReport } from "./bridge.js";
 import { renderPopup } from "./popup.js";
 
@@ -19,6 +19,16 @@ const actions = {
     onOpenSettings: openSettings,
 };
 
+// Screen readers hear the verdict once, when it changes, not the whole popup at every redraw
+const announcer = document.getElementById("pf-announce");
+let announced = "";
+function announce(model) {
+    const text = t(`status.${statusKey(model)}.title`);
+    if (!announcer || text === announced) return;
+    announced = text;
+    announcer.textContent = text;
+}
+
 async function load(tries = 0) {
     try {
         current = (await withTimeout(getPopupModel(), ANSWER_MS)) ?? { status: "error" };
@@ -32,6 +42,7 @@ async function load(tries = 0) {
     }
     if (current.status === "scanning") current = { ...current, status: "error" };
     renderPopup(root, current, actions);
+    announce(current);
 }
 
 renderPopup(root, current, actions);

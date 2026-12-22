@@ -35,10 +35,13 @@ export function renderOptions(root, settings, actions = {}) {
         return;
     }
     const state = { features: { ...settings.features }, trusted: [...(settings.trusted ?? [])], error: null, draft: "" };
-    const saved = h("span", { class: "pf-options__saved", role: "status" }, t("options.saved"));
+    // Empty until a save: the text is put in afresh each time, so screen readers announce every save
+    const saved = h("span", { class: "pf-options__saved", role: "status" });
     let timer;
     const flash = () => {
+        saved.textContent = "";
         saved.classList.add("is-visible");
+        setTimeout(() => { saved.textContent = t("options.saved"); }, 50);
         clearTimeout(timer);
         timer = setTimeout(() => saved.classList.remove("is-visible"), 1600);
     };
@@ -126,7 +129,10 @@ function trusted(state, actions, flash, redraw, inOrder) {
         ? h("p", { class: "pf-options__muted pf-trusted__empty" }, t("options.trusted.empty"))
         : h("ul", { class: "pf-trusted__list" }, state.trusted.map((host) => h("li", { class: "pf-trusted__item" },
             host,
-            Button({ label: "×", variant: "ghost", "aria-label": t("options.trusted.remove", { host }), "data-focus": `remove:${host}`,
+            // The × is only drawn; its name is the hidden text, so what is heard matches the button
+            Button({ label: [h("span", { "aria-hidden": "true" }, "×"),
+                h("span", { class: "pf-visually-hidden" }, t("options.trusted.remove", { host }))],
+                variant: "ghost", "data-focus": `remove:${host}`,
                 onClick: () => save(state.trusted.filter((x) => x !== host)) }))));
 
     return Card({ children: [
