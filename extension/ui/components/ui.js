@@ -19,6 +19,19 @@ export function h(tag, attrs = {}, ...children) {
     return el;
 }
 
+// Fills root with nodes and puts the keyboard focus back on the same control (found by its id or its
+// data-focus), so a redraw does not send keyboard users back to the top. fallback: a selector to
+// focus when that control is gone.
+export function replaceKeepingFocus(root, nodes, fallback) {
+    const active = root.contains(document.activeElement) ? document.activeElement : null;
+    const key = active?.id ? `#${CSS.escape(active.id)}`
+        : active?.dataset.focus ? `[data-focus="${CSS.escape(active.dataset.focus)}"]` : null;
+    root.replaceChildren(...nodes);
+    if (!active) return;
+    const next = (key && root.querySelector(key)) ?? (fallback && root.querySelector(fallback));
+    next?.focus({ preventScroll: true });
+}
+
 // variant: "primary" (one per screen), "secondary", "ghost" (text only), "danger"
 export function Button({ label, variant = "secondary", onClick, type = "button", ...attrs }) {
     return h("button", { type, class: `pf-button pf-button--${variant}`, onclick: onClick, ...attrs }, label);
