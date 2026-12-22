@@ -24,7 +24,8 @@ function el(tag, className, text) {
 /**
  * model: a PageModel (ui/model.js) with level "suspicious" or "dangerous".
  * options: { onClose(), inline: false (true: in the page flow instead of fixed, for previews),
- *            parent: document.documentElement, theme: undefined | "light" | "dark" }
+ *            parent: document.documentElement, theme: undefined | "light" | "dark",
+ *            about: "page" (the page being shown) | "link" (a link the user is about to open) }
  * Returns { host, close() }. A page has at most one banner (previews with inline: true aside): a new
  * one replaces the previous, whose onClose is not called since the user did not close it.
  */
@@ -73,7 +74,8 @@ export function showBanner(model, options = {}) {
         remove();
     });
 
-    box.append(duck, el("p", "title", t(`banner.${tone}.title`)), close, el("p", "body", t(`banner.${tone}.body`)));
+    const about = options.about === "link" ? "link" : "page";
+    box.append(duck, el("p", "title", t(`banner.${about}.${tone}.title`)), close, el("p", "body", t(`banner.${tone}.body`)));
     const host = asciiHost(model.host);
     if (host) box.append(el("span", "host", host));
     if (host !== model.host) box.append(el("span", "idn", t("host.idn")));
