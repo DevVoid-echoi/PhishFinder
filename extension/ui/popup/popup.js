@@ -90,8 +90,13 @@ function technical(reasons) {
 function reportPanel(model, state, actions, redraw) {
     if (state.report === "closed") return null;
     if (state.report === "sent" || state.report === "failed") {
-        return Card({ tone: state.report === "sent" ? "safe" : "suspicious", children: [
+        const tone = state.report === "sent" ? "safe" : "suspicious";
+        return Card({ class: `pf-card pf-card--${tone} pf-report`, children: [
             h("p", { class: "pf-report__done", role: "status" }, t(state.report === "sent" ? "report.thanks" : "report.failed")),
+            state.report === "failed"
+                ? Button({ label: t("report.retry"), variant: "secondary", "data-focus": "report-retry",
+                    onClick: () => { state.report = "open"; redraw(); } })
+                : null,
         ] });
     }
     const send = (verdict) => async () => {

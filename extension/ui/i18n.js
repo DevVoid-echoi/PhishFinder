@@ -93,6 +93,7 @@ const vi = {
     "report.cancel": "Thôi",
     "report.thanks": "Cảm ơn bạn! Vịt đã ghi nhận.",
     "report.failed": "Chưa gửi được, bạn thử lại sau nhé.",
+    "report.retry": "Thử lại",
 
     // Warning page
     "warning.title": "Dừng lại! Trang này có dấu hiệu lừa đảo",
@@ -226,6 +227,7 @@ const en = {
     "report.cancel": "Cancel",
     "report.thanks": "Thank you! The duck took note.",
     "report.failed": "Could not send it, please try again later.",
+    "report.retry": "Try again",
     "warning.title": "Stop! This page shows signs of a scam",
     "warning.lead": "Do not enter a password, OTP or card details on this page.",
     "warning.site": "The page you tried to open",
