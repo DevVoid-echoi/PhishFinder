@@ -4,13 +4,22 @@
 // Nunito is not available on web pages, so the system's rounded font is used.
 
 const TOKENS = `
+/* !important rules inside a shadow tree win over the page's, even the page's own !important: the
+   page cannot hide the host or pass its fonts down to the banner */
 :host {
-    all: initial;
+    all: initial !important; display: block !important; visibility: visible !important; opacity: 1 !important;
     --pf-text: #3D3A4B; --pf-muted: #6B6779; --pf-surface: #FFFFFF; --pf-border: #ECE6D6;
     --pf-suspicious: #FFCBA4; --pf-suspicious-ink: #8F4210; --pf-danger: #FF9AA2; --pf-danger-ink: #7E1626;
     --pf-stop: #C73744; --pf-duck: #FFD966; --pf-focus: #1B5E7A;
     --pf-font: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    font-family: var(--pf-font); color: var(--pf-text); line-height: 1.45;
+}
+/* Shown as a popover: the top layer is drawn above every z-index and modal dialog, and is placed
+   against the screen even when the page transforms its <html> */
+:host([popover]) {
+    position: fixed !important; inset: auto 16px 16px auto !important; margin: 0 !important; padding: 0 !important;
+    width: min(360px, calc(100vw - 32px)) !important; height: auto !important; max-width: none !important; max-height: none !important;
+    border: 0 !important; background: transparent !important; overflow: visible !important;
+    transform: none !important; filter: none !important; clip-path: none !important;
 }
 @media (prefers-color-scheme: dark) {
     :host {
@@ -28,19 +37,23 @@ const TOKENS = `
     --pf-suspicious: #4A3224; --pf-suspicious-ink: #FFCBA4; --pf-danger: #4D2229; --pf-danger-ink: #FFB3B9; --pf-focus: #A8D8EA;
 }
 *, *::before, *::after { box-sizing: border-box; }
+/* The host reset everything to its initial value: set the inherited text properties again */
+.banner, .badge {
+    font-family: var(--pf-font); font-style: normal; font-weight: 400; line-height: 1.45; letter-spacing: normal;
+    word-spacing: normal; text-align: left; text-transform: none; text-indent: 0; text-shadow: none; white-space: normal;
+}
 button:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 2px; }
 `;
 
 export const BANNER_CSS = `${TOKENS}
 .banner {
-    position: fixed; right: 16px; bottom: 16px; z-index: 2147483647;
-    width: min(360px, calc(100vw - 32px)); padding: 14px 14px 12px; border-radius: 18px;
+    position: relative; width: 100%; padding: 14px 14px 12px; border-radius: 18px;
     background: var(--pf-surface); color: var(--pf-text); font-size: 14px;
     box-shadow: 0 10px 30px rgba(61, 58, 75, .22), 0 0 0 1px var(--pf-border);
     display: grid; grid-template-columns: 56px 1fr auto; gap: 4px 12px; align-items: start;
     animation: pf-in 260ms cubic-bezier(.34, 1.56, .64, 1);
 }
-.banner--inline { position: static; animation: none; }
+.banner--inline { animation: none; }
 .banner--suspicious { border-top: 6px solid var(--pf-suspicious); }
 .banner--danger { border-top: 6px solid var(--pf-stop); }
 .duck { grid-row: span 3; width: 56px; height: 53px; }
@@ -68,7 +81,7 @@ export const BANNER_CSS = `${TOKENS}
 export const BADGE_CSS = `${TOKENS}
 .badge {
     display: inline-flex; align-items: center; margin: 0 4px; padding: 1px 8px; border-radius: 999px;
-    font: 800 12px/1.6 var(--pf-font); white-space: nowrap; vertical-align: middle; cursor: help; border: 0;
+    font: 800 12px/1.6 var(--pf-font) !important; white-space: nowrap; vertical-align: middle; cursor: help; border: 0;
 }
 .badge--suspicious { background: var(--pf-suspicious); color: var(--pf-suspicious-ink); }
 .badge--dangerous { background: var(--pf-stop); color: #FFFFFF; }

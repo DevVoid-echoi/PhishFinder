@@ -49,6 +49,7 @@ export function showBanner(model, options = {}) {
     close.type = "button";
     close.setAttribute("aria-label", t("banner.close"));
     const remove = () => {
+        hostEl.dataset.closed = "1";
         hostEl.remove();
         options.onClose?.();
     };
@@ -73,8 +74,48 @@ export function showBanner(model, options = {}) {
     }
 
     root.append(box);
-    (options.parent ?? document.documentElement).append(hostEl);
+    const parent = options.parent ?? document.documentElement;
+    parent.append(hostEl);
+    if (!options.inline) keepOnTop(hostEl, parent);
     return { host: hostEl, close: remove };
+}
+
+// The page shares its DOM with the content script, so a page that works hard enough can always remove
+// the banner; this stops the usual ways. The banner goes into the top layer (above every z-index and
+// any dialog opened before it), comes back on top when the page opens a dialog later, and is put back
+// a few times when the page takes it out (not when it only moves into or out of a dialog). A dangerous page never relies on it: it is sent to the
+// warning page before it loads.
+const MAX_RESTORES = 5;
+
+function keepOnTop(hostEl, parent) {
+    hostEl.popover = "manual";
+    let home = parent;
+    const raise = () => {
+        if (!hostEl.isConnected) return;
+        // Everything outside an open modal dialog is inert (it shows but cannot be clicked), so the
+        // banner moves into the dialog while it is open, and back when it closes
+        const modal = document.querySelector("dialog:modal");
+        const target = modal ?? home;
+        if (hostEl.parentNode !== target && target.isConnected) target.append(hostEl);
+        if (hostEl.matches(":popover-open")) hostEl.hidePopover();
+        hostEl.showPopover();
+    };
+    raise();
+    let restores = 0;
+    const observer = new MutationObserver((records) => {
+        if (hostEl.dataset.closed) return observer.disconnect();
+        if (!hostEl.isConnected) {
+            if (restores++ >= MAX_RESTORES) return observer.disconnect();
+            // Another spot each time, so a page watching one element does not catch it again at once
+            const spots = [parent, document.body, document.documentElement].filter(Boolean);
+            home = spots[restores % spots.length];
+            home.append(hostEl);
+        }
+        if (!hostEl.isConnected) return;
+        // A dialog or popover the page opened after the banner is drawn above it: raise it again
+        if (!hostEl.matches(":popover-open") || records.some((r) => r.type === "attributes" && r.target !== hostEl)) raise();
+    });
+    observer.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["open", "popover"] });
 }
 
 /**
