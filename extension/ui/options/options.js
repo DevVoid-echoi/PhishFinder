@@ -3,16 +3,19 @@
 import { t } from "../i18n.js";
 import { createDuck } from "../components/mascot.js";
 import { Button, Card, h, replaceKeepingFocus } from "../components/ui.js";
+import { asciiHost } from "../model.js";
 
 export const FEATURES = ["warning_page", "facebook_badges", "page_analysis"];
 const GITHUB = "https://github.com/DevVoid-echoi/PhishFinder";
 // A hostname as the server accepts it (lowercase letters, digits, hyphens, at least one dot)
 const HOST_RE = /^(?=.{1,253}$)([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z0-9-]{2,63}$/;
 
-// "https://Shop.Example.com/a" -> "shop.example.com"; null when it is not a hostname
+// "https://Shop.Example.com/a" -> "shop.example.com", "bánhmì.vn" -> "xn--bnhm-5na3e.vn" (the form the
+// pages' hostnames are compared in); null when it is not a hostname
 export function cleanHost(input) {
     let host = input.trim().toLowerCase();
     host = host.replace(/^[a-z][a-z0-9+.-]*:\/\//, "").split(/[/?#]/)[0].replace(/:\d+$/, "").replace(/\.$/, "");
+    host = asciiHost(host);
     return HOST_RE.test(host) ? host : null;
 }
 

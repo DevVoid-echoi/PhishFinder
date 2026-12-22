@@ -65,7 +65,8 @@ test("a safe page still reminds the user not to type an OTP from a message link"
 test("trusted sites accept a hostname or a pasted link, nothing else", () => {
     assert.equal(cleanHost("  https://Shop.Example.com/login?a=1 "), "shop.example.com");
     assert.equal(cleanHost("congty.vn."), "congty.vn");
-    for (const bad of ["", "localhost", "a b.com", "1.2.3.4", "javascript:alert(1)"]) assert.equal(cleanHost(bad), null, bad);
+    assert.equal(cleanHost("bánhmì.vn"), "xn--bnhm-5na3e.vn");
+    for (const bad of ["", "localhost", "a b.com", "1.2.3.4", "javascript:alert(1)", "ví dụ.vn"]) assert.equal(cleanHost(bad), null, bad);
 });
 
 test("a host with look-alike letters is shown in its xn-- form", () => {
