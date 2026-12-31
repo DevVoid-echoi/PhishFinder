@@ -78,7 +78,9 @@ def signals_mode(save_weights: bool) -> None:
         print(f"  {weight:+7.3f}  {rule}")
     print(f"  {model['bias']:+7.3f}  (bias)")
     url_rules = partial(analyze, use_blacklist=False, weights={})
-    scorings = {"URL rules only": url_rules, "hand-written + server": hand, "learned": learned}
+    # The weights in use compete too: new weights are saved only if they detect more than those
+    current = partial(with_server, weights=WEIGHTS)
+    scorings = {"URL rules only": url_rules, "hand-written + server": hand, "weights in use": current, "learned": learned}
     print("\nValidation days:")
     eligible = {}
     for name, fn in scorings.items():
