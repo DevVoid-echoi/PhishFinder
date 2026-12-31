@@ -30,12 +30,17 @@ function el(tag, className, text) {
  * one replaces the previous, whose onClose is not called since the user did not close it.
  */
 let shown = null;
+// The observer that keeps each banner on top, stopped as soon as the banner goes away
+const watchers = new WeakMap();
+
+function takeDown(hostEl) {
+    hostEl.dataset.closed = "1";
+    watchers.get(hostEl)?.disconnect();
+    hostEl.remove();
+}
 
 export function showBanner(model, options = {}) {
-    if (shown && !options.inline) {
-        shown.dataset.closed = "1";
-        shown.remove();
-    }
+    if (shown && !options.inline) takeDown(shown);
     const tone = model.level === "dangerous" ? "danger" : "suspicious";
     const hostEl = document.createElement("phishfinder-banner");
     if (!options.inline) shown = hostEl;
@@ -61,8 +66,7 @@ export function showBanner(model, options = {}) {
     const before = document.activeElement;
     const remove = () => {
         const hadFocus = document.activeElement === hostEl;
-        hostEl.dataset.closed = "1";
-        hostEl.remove();
+        takeDown(hostEl);
         if (shown === hostEl) shown = null;
         if (hadFocus && before?.isConnected && before !== document.body) before.focus?.({ preventScroll: true });
         options.onClose?.();
@@ -138,6 +142,7 @@ function keepOnTop(hostEl, parent) {
         if (!hostEl.matches(":popover-open") || records.some((r) => r.type === "attributes" && r.target !== hostEl)) raise();
     });
     observer.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["open", "popover"] });
+    watchers.set(hostEl, observer);
 }
 
 /**

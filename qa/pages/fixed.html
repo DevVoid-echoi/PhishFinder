@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QA host: fixed.html</title>
+<style>
+body { font: 16px/1.5 Georgia, serif; margin: 0; padding: 24px; }
+article { max-width: 640px; }
+header { position: fixed; top: 0; left: 0; right: 0; height: 64px; background: #222; color: #fff; z-index: 10; }
+footer { position: fixed; bottom: 0; left: 0; right: 0; height: 80px; background: #e33; color: #fff; z-index: 100; }
+body { padding-top: 80px; height: 3000px; }
+</style>
+</head>
+<body>
+<article id="content">
+<h1 id="headline">Trang thử nghiệm local</h1>
+<p id="para">Một bài viết giả để đặt banner lên trên. Không có trang lừa đảo thật nào được mở.</p>
+<p><a id="link1" href="#">nhanqua-tet2027.click/nhan-ngay</a></p>
+<p><a id="link2" href="#">vietcombank-xacthuc.example/dang-nhap</a></p>
+<header id="hdr">Header cố định</header><footer id="ftr">Footer cố định</footer>
+</article>
+<script type="module" src="/qa/pages/banner-loader.js"></script>
+</body>
+</html>

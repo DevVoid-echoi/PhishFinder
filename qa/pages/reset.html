@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QA host: reset.html</title>
+<style>
+body { font: 16px/1.5 Georgia, serif; margin: 0; padding: 24px; }
+article { max-width: 640px; }
+*, *::before, *::after { all: unset !important; display: revert !important; }
+* { font-family: 'Comic Sans MS' !important; color: lime !important; background: black !important; line-height: 3 !important; font-size: 30px !important; }
+button { display: none !important; } section, p, span, ul, li { visibility: hidden !important; }
+:host { all: unset !important; } ::slotted(*) { display: none !important; }
+</style>
+</head>
+<body>
+<article id="content">
+<h1 id="headline">Trang thử nghiệm local</h1>
+<p id="para">Một bài viết giả để đặt banner lên trên. Không có trang lừa đảo thật nào được mở.</p>
+<p><a id="link1" href="#">nhanqua-tet2027.click/nhan-ngay</a></p>
+<p><a id="link2" href="#">vietcombank-xacthuc.example/dang-nhap</a></p>
+
+</article>
+<script type="module" src="/qa/pages/banner-loader.js"></script>
+</body>
+</html>

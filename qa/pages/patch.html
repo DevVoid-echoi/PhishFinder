@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>QA host: patch.html</title>
+<script>
+// A hostile page: before any extension code runs, it tries to capture every shadow root that is created
+const original = Element.prototype.attachShadow;
+Element.prototype.attachShadow = function (init) {
+    const root = original.call(this, { ...init, mode: "open" });
+    window.__stolen = (window.__stolen ?? 0) + 1;
+    return root;
+};
+const originalReplace = CSSStyleSheet.prototype.replaceSync;
+CSSStyleSheet.prototype.replaceSync = function (text) { window.__stolenCss = (window.__stolenCss ?? 0) + 1; return originalReplace.call(this, text); };
+</script>
+</head>
+<body>
+<p id="para">Trang cố bắt shadow root của extension.</p>
+</body>
+</html>
